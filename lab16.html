@@ -189,6 +189,6 @@ Connection closed</pre></details>
 <h2>Common mistakes</h2><ul><li>Forgetting con.commit() after INSERT or UPDATE; the changes are lost when the connection closes.</li><li>Joining user input into SQL strings with +; always use ? placeholders.</li><li>Passing a single parameter as (4) instead of the tuple (4,).</li></ul>
 <h2>Viva questions</h2><details class="qa"><summary>Which module connects Python to SQLite?</summary><p>sqlite3, part of the standard library.</p></details><details class="qa"><summary>Difference between fetchone() and fetchall()?</summary><p>fetchone() returns the next row or None; fetchall() returns a list of all remaining rows.</p></details><details class="qa"><summary>Why use parameterized queries?</summary><p>Values are passed as data, which prevents SQL injection.</p></details>
 <nav class="pager"><a href="lab15.html">&larr; Practical 15</a><a href="labs.html">All practicals &rarr;</a></nav></main>
-<footer class="foot"><div class="wrap">Appendix to <i>Python Programming</i> by Dr. Puneet Kumar. Programs tested with Python 3.13. The Run button uses <a href="https://pyodide.org" rel="noopener">Pyodide</a> (Python in the browser).</div></footer>
+<footer class="foot"><div class="wrap">Appendix to <i>Python Programming</i> by Dr. Puneet Kumar</div></footer>
 <script src="assets/app.js"></script>
 </body></html>
