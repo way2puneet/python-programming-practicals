@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab Practical 8 · Python Programming Practicals</title>
+<meta name="description" content="Create tuples to store student (name, age, course) data and perform:">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><span class="logo" aria-hidden="true">Py</span><span><b>Python Programming</b><small>Practical Companion</small></span></a>
+<button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<nav class="nav"><a href="index.html">Home</a><a href="chapters.html">Chapter Programs</a><a href="labs.html" class=on>Lab Practicals</a><a href="setup.html">Setup</a></nav></div></header>
+<main class="wrap"><div class="crumbs"><a href="index.html">Home</a> / <a href="labs.html">Lab Practicals</a> / Practical 8</div>
+<section class="hero small lab"><p class="kicker">Lab Practical 8 of 16</p><h1>Create tuples to store student (name, age, course) data and perform:</h1><ul class="subs"><li>a. Accessing elements using indexing and slicing.</li><li>b. Demonstrate immutability by attempting to modify a tuple.</li><li>c. Create and navigate nested tuples.</li></ul>
+<p class="based">Based on Program 3.16 to Program 3.20 (Chapter 3)</p></section>
+<div class="labgrid">
+<section><h2>Aim</h2><p>To store student records in tuples, access their elements by indexing and slicing, show that a tuple cannot be modified, and work with nested tuples.</p></section>
+<section><h2>Concepts used</h2><ul><li>Tuple creation and packing/unpacking</li><li>Indexing and slicing</li><li>Immutability and TypeError</li><li>Nested tuples and double indexing</li></ul><p class="muted">This program needs no keyboard input.</p></section>
+<section class="wide"><h2>Logic</h2><ol><li>(a) Create a tuple (name, age, course), read elements by positive and negative index and take slices.</li><li>(b) Try to assign to an element inside try-except and show the TypeError; build a new tuple instead.</li><li>(c) Create a tuple of student tuples, reach inner elements with two indexes and loop with unpacking.</li></ol></section></div>
+<h2>Program</h2>
+<div class="codebox" id="lab08-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">tuples_lab.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="tuples_lab.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="c1"># Lab 8: Tuples of student data</span>
+<span class="c1"># (a) Accessing elements using indexing and slicing</span>
+<span class="n">student</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"Ravi Teja"</span><span class="p">,</span> <span class="mi">19</span><span class="p">,</span> <span class="s2">"BCA"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"(a) Student tuple  :"</span><span class="p">,</span> <span class="n">student</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"    Name           :"</span><span class="p">,</span> <span class="n">student</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"    Age            :"</span><span class="p">,</span> <span class="n">student</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"    Course         :"</span><span class="p">,</span> <span class="n">student</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"    First two      :"</span><span class="p">,</span> <span class="n">student</span><span class="p">[:</span><span class="mi">2</span><span class="p">])</span>
+<span class="n">name</span><span class="p">,</span> <span class="n">age</span><span class="p">,</span> <span class="n">course</span> <span class="o">=</span> <span class="n">student</span>          <span class="c1"># tuple unpacking</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"    Unpacked       :"</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">age</span><span class="p">,</span> <span class="s2">"|"</span><span class="p">,</span> <span class="n">course</span><span class="p">)</span>
+
+<span class="c1"># (b) Demonstrating immutability</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"(b) Trying student[1] = 20 ..."</span><span class="p">)</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">student</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mi">20</span>
+<span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"    TypeError:"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+<span class="n">student</span> <span class="o">=</span> <span class="n">student</span><span class="p">[:</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="p">(</span><span class="mi">20</span><span class="p">,)</span> <span class="o">+</span> <span class="n">student</span><span class="p">[</span><span class="mi">2</span><span class="p">:]</span>   <span class="c1"># build a new tuple</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"    New tuple      :"</span><span class="p">,</span> <span class="n">student</span><span class="p">)</span>
+
+<span class="c1"># (c) Creating and navigating nested tuples</span>
+<span class="n">students</span> <span class="o">=</span> <span class="p">((</span><span class="s2">"Ravi Teja"</span><span class="p">,</span> <span class="mi">19</span><span class="p">,</span> <span class="s2">"BCA"</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"Lakshmi"</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="s2">"B.Sc"</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"Arjun"</span><span class="p">,</span> <span class="mi">19</span><span class="p">,</span> <span class="s2">"B.Com"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"(c) Second student :"</span><span class="p">,</span> <span class="n">students</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"    Her course     :"</span><span class="p">,</span> <span class="n">students</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">2</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"    Last name      :"</span><span class="p">,</span> <span class="n">students</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">students</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"   "</span><span class="p">,</span> <span class="n">n</span><span class="o">.</span><span class="n">ljust</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="n">a</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span>
+<span class="n">record</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"Meena"</span><span class="p">,</span> <span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">2005</span><span class="p">))</span>
+<span class="n">nm</span><span class="p">,</span> <span class="p">(</span><span class="n">day</span><span class="p">,</span> <span class="n">month</span><span class="p">,</span> <span class="n">year</span><span class="p">)</span> <span class="o">=</span> <span class="n">record</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"    Born in        :"</span><span class="p">,</span> <span class="n">year</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="tuples_lab.py" data-kind="main"># Lab 8: Tuples of student data
+# (a) Accessing elements using indexing and slicing
+student = (&quot;Ravi Teja&quot;, 19, &quot;BCA&quot;)
+print(&quot;(a) Student tuple  :&quot;, student)
+print(&quot;    Name           :&quot;, student[0])
+print(&quot;    Age            :&quot;, student[1])
+print(&quot;    Course         :&quot;, student[-1])
+print(&quot;    First two      :&quot;, student[:2])
+name, age, course = student          # tuple unpacking
+print(&quot;    Unpacked       :&quot;, name, &quot;|&quot;, age, &quot;|&quot;, course)
+
+# (b) Demonstrating immutability
+print(&quot;(b) Trying student[1] = 20 ...&quot;)
+try:
+    student[1] = 20
+except TypeError as e:
+    print(&quot;    TypeError:&quot;, e)
+student = student[:1] + (20,) + student[2:]   # build a new tuple
+print(&quot;    New tuple      :&quot;, student)
+
+# (c) Creating and navigating nested tuples
+students = ((&quot;Ravi Teja&quot;, 19, &quot;BCA&quot;),
+            (&quot;Lakshmi&quot;, 20, &quot;B.Sc&quot;),
+            (&quot;Arjun&quot;, 19, &quot;B.Com&quot;))
+print(&quot;(c) Second student :&quot;, students[1])
+print(&quot;    Her course     :&quot;, students[1][2])
+print(&quot;    Last name      :&quot;, students[-1][0])
+for n, a, c in students:
+    print(&quot;   &quot;, n.ljust(10), a, c)
+record = (&quot;Meena&quot;, (12, 5, 2005))
+nm, (day, month, year) = record
+print(&quot;    Born in        :&quot;, year)
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h2>Output</h2><figure class="shot"><img src="img/lab08.png" alt="Output of Lab Practical 8" loading="lazy"><figcaption>Output of Lab Practical 8</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">(a) Student tuple  : (&#x27;Ravi Teja&#x27;, 19, &#x27;BCA&#x27;)
+    Name           : Ravi Teja
+    Age            : 19
+    Course         : BCA
+    First two      : (&#x27;Ravi Teja&#x27;, 19)
+    Unpacked       : Ravi Teja | 19 | BCA
+(b) Trying student[1] = 20 ...
+    TypeError: &#x27;tuple&#x27; object does not support item assignment
+    New tuple      : (&#x27;Ravi Teja&#x27;, 20, &#x27;BCA&#x27;)
+(c) Second student : (&#x27;Lakshmi&#x27;, 20, &#x27;B.Sc&#x27;)
+    Her course     : B.Sc
+    Last name      : Arjun
+    Ravi Teja  19 BCA
+    Lakshmi    20 B.Sc
+    Arjun      19 B.Com
+    Born in        : 2005</pre></details>
+<h2>How it works</h2><p>(a) Index 0 gives the name, 1 the age and -1 the course; the slice student[:2] returns a new tuple of the first two elements, and the tuple is unpacked into three variables. (b) The assignment student[1] = 20 raises TypeError: &#x27;tuple&#x27; object does not support item assignment, which is caught and printed. A changed version is obtained by joining slices into a new tuple. (c) students[1] is the second inner tuple and students[1][2] is its course, B.Sc. The for loop unpacks each inner tuple into three variables, and nested unpacking extracts the year 2005 from the date tuple.</p>
+<h2>Running it on your computer</h2><p>Save the program as <code>tuples_lab.py</code>. Open Command Prompt in the same folder and type <code>python tuples_lab.py</code>, or open the file in IDLE and press <b>F5</b>.</p>
+<h2>Common mistakes</h2><ul><li>Writing (19) for a one-element tuple; a trailing comma (19,) is required.</li><li>Calling append() on a tuple; tuples have only count() and index().</li><li>Unpacking into the wrong number of variables, which raises ValueError.</li></ul>
+<h2>Viva questions</h2><details class="qa"><summary>Why is a tuple called immutable?</summary><p>Its elements cannot be changed, added or removed after creation.</p></details><details class="qa"><summary>How is a one-element tuple written?</summary><p>With a trailing comma, for example (25,).</p></details><details class="qa"><summary>How do you reach an element of a nested tuple?</summary><p>With two indexes, such as t[1][2].</p></details>
+<nav class="pager"><a href="lab07.html">&larr; Practical 7</a><a href="lab09.html">Practical 9 &rarr;</a></nav></main>
+<footer class="foot"><div class="wrap">Appendix to <i>Python Programming</i> by Dr. Puneet Kumar. Programs tested with Python 3.13. The Run button uses <a href="https://pyodide.org" rel="noopener">Pyodide</a> (Python in the browser).</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

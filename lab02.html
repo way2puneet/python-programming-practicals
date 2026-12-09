@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab Practical 2 · Python Programming Practicals</title>
+<meta name="description" content="Declare and use identifiers belonging to strings, integers, floats, and booleans.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><span class="logo" aria-hidden="true">Py</span><span><b>Python Programming</b><small>Practical Companion</small></span></a>
+<button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<nav class="nav"><a href="index.html">Home</a><a href="chapters.html">Chapter Programs</a><a href="labs.html" class=on>Lab Practicals</a><a href="setup.html">Setup</a></nav></div></header>
+<main class="wrap"><div class="crumbs"><a href="index.html">Home</a> / <a href="labs.html">Lab Practicals</a> / Practical 2</div>
+<section class="hero small lab"><p class="kicker">Lab Practical 2 of 16</p><h1>Declare and use identifiers belonging to strings, integers, floats, and booleans.</h1>
+<p class="based">Based on Program 1.4 and Program 1.5 (Chapter 1)</p></section>
+<div class="labgrid">
+<section><h2>Aim</h2><p>To declare variables (identifiers) of the str, int, float and bool data types, use them in expressions and display their values and types.</p></section>
+<section><h2>Concepts used</h2><ul><li>Variables and identifiers</li><li>Data types str, int, float and bool</li><li>type() function</li><li>Arithmetic and comparison operators</li><li>Multiple assignment</li></ul><p class="muted">This program needs no keyboard input.</p></section>
+<section class="wide"><h2>Logic</h2><ol><li>Assign a name, a roll number, a percentage and a pass status to four meaningful identifiers.</li><li>Display each value together with its data type using type().</li><li>Use the variables in calculations and comparisons.</li><li>Reassign one variable to show that Python is dynamically typed.</li></ol></section></div>
+<h2>Program</h2>
+<div class="codebox" id="lab02-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">identifiers.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="identifiers.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="c1"># Lab 2: Identifiers of type str, int, float and bool</span>
+<span class="n">student_name</span> <span class="o">=</span> <span class="s2">"Lakshmi Prasanna"</span>      <span class="c1"># string</span>
+<span class="n">roll_no</span> <span class="o">=</span> <span class="mi">45</span>                           <span class="c1"># integer</span>
+<span class="n">percentage</span> <span class="o">=</span> <span class="mf">82.75</span>                     <span class="c1"># float</span>
+<span class="n">is_passed</span> <span class="o">=</span> <span class="kc">True</span>                       <span class="c1"># boolean</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Name       :"</span><span class="p">,</span> <span class="n">student_name</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">student_name</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Roll No    :"</span><span class="p">,</span> <span class="n">roll_no</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">roll_no</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Percentage :"</span><span class="p">,</span> <span class="n">percentage</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">percentage</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Passed     :"</span><span class="p">,</span> <span class="n">is_passed</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">is_passed</span><span class="p">))</span>
+
+<span class="c1"># using the identifiers in expressions</span>
+<span class="n">next_roll</span> <span class="o">=</span> <span class="n">roll_no</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="n">marks_out_of_600</span> <span class="o">=</span> <span class="n">percentage</span> <span class="o">*</span> <span class="mi">600</span> <span class="o">/</span> <span class="mi">100</span>
+<span class="n">distinction</span> <span class="o">=</span> <span class="n">percentage</span> <span class="o">&gt;=</span> <span class="mi">75</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Next roll number   :"</span><span class="p">,</span> <span class="n">next_roll</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Marks out of 600   :"</span><span class="p">,</span> <span class="n">marks_out_of_600</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Distinction?       :"</span><span class="p">,</span> <span class="n">distinction</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Name in capitals   :"</span><span class="p">,</span> <span class="n">student_name</span><span class="o">.</span><span class="n">upper</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Passed + 1         :"</span><span class="p">,</span> <span class="n">is_passed</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+
+<span class="c1"># the same identifier can later refer to a value of another type</span>
+<span class="n">roll_no</span> <span class="o">=</span> <span class="s2">"21BCA045"</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Roll No is now     :"</span><span class="p">,</span> <span class="n">roll_no</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">roll_no</span><span class="p">))</span>
+</code></pre><textarea class="src" hidden data-name="identifiers.py" data-kind="main"># Lab 2: Identifiers of type str, int, float and bool
+student_name = &quot;Lakshmi Prasanna&quot;      # string
+roll_no = 45                           # integer
+percentage = 82.75                     # float
+is_passed = True                       # boolean
+
+print(&quot;Name       :&quot;, student_name, type(student_name))
+print(&quot;Roll No    :&quot;, roll_no, type(roll_no))
+print(&quot;Percentage :&quot;, percentage, type(percentage))
+print(&quot;Passed     :&quot;, is_passed, type(is_passed))
+
+# using the identifiers in expressions
+next_roll = roll_no + 1
+marks_out_of_600 = percentage * 600 / 100
+distinction = percentage &gt;= 75
+print(&quot;Next roll number   :&quot;, next_roll)
+print(&quot;Marks out of 600   :&quot;, marks_out_of_600)
+print(&quot;Distinction?       :&quot;, distinction)
+print(&quot;Name in capitals   :&quot;, student_name.upper())
+print(&quot;Passed + 1         :&quot;, is_passed + 1)
+
+# the same identifier can later refer to a value of another type
+roll_no = &quot;21BCA045&quot;
+print(&quot;Roll No is now     :&quot;, roll_no, type(roll_no))
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h2>Output</h2><figure class="shot"><img src="img/lab02.png" alt="Output of Lab Practical 2" loading="lazy"><figcaption>Output of Lab Practical 2</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Name       : Lakshmi Prasanna &lt;class &#x27;str&#x27;&gt;
+Roll No    : 45 &lt;class &#x27;int&#x27;&gt;
+Percentage : 82.75 &lt;class &#x27;float&#x27;&gt;
+Passed     : True &lt;class &#x27;bool&#x27;&gt;
+Next roll number   : 46
+Marks out of 600   : 496.5
+Distinction?       : True
+Name in capitals   : LAKSHMI PRASANNA
+Passed + 1         : 2
+Roll No is now     : 21BCA045 &lt;class &#x27;str&#x27;&gt;</pre></details>
+<h2>How it works</h2><p>Python decides the type of each variable from the value assigned to it, so no declaration is needed. type() reports str for the name, int for the roll number, float for the percentage and bool for True. The expression roll_no + 1 gives 46, and 82.75 * 600 / 100 gives 496.5. The comparison percentage &gt;= 75 produces the Boolean value True. The method upper() converts the string to capital letters. Since True behaves like 1 in arithmetic, is_passed + 1 gives 2. Finally, roll_no is reassigned a string, and type() now reports str, which shows that Python is dynamically typed.</p>
+<h2>Running it on your computer</h2><p>Save the program as <code>identifiers.py</code>. Open Command Prompt in the same folder and type <code>python identifiers.py</code>, or open the file in IDLE and press <b>F5</b>.</p>
+<h2>Common mistakes</h2><ul><li>Starting an identifier with a digit, such as 1st_name, which is a syntax error.</li><li>Writing true or false in small letters; the Boolean literals are True and False.</li><li>Using a space in a name such as roll no instead of roll_no.</li></ul>
+<h2>Viva questions</h2><details class="qa"><summary>What is an identifier?</summary><p>A name given to a variable, function, module or other object in a program.</p></details><details class="qa"><summary>Is Python statically or dynamically typed?</summary><p>Dynamically typed: the type is decided at run time from the value assigned.</p></details><details class="qa"><summary>What is the value of True + True?</summary><p>2, because True behaves like 1 in arithmetic.</p></details>
+<nav class="pager"><a href="lab01.html">&larr; Practical 1</a><a href="lab03.html">Practical 3 &rarr;</a></nav></main>
+<footer class="foot"><div class="wrap">Appendix to <i>Python Programming</i> by Dr. Puneet Kumar. Programs tested with Python 3.13. The Run button uses <a href="https://pyodide.org" rel="noopener">Pyodide</a> (Python in the browser).</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab Practical 14 · Python Programming Practicals</title>
+<meta name="description" content="Write a Python program to copy the contents of one file into another in reverse order.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><span class="logo" aria-hidden="true">Py</span><span><b>Python Programming</b><small>Practical Companion</small></span></a>
+<button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<nav class="nav"><a href="index.html">Home</a><a href="chapters.html">Chapter Programs</a><a href="labs.html" class=on>Lab Practicals</a><a href="setup.html">Setup</a></nav></div></header>
+<main class="wrap"><div class="crumbs"><a href="index.html">Home</a> / <a href="labs.html">Lab Practicals</a> / Practical 14</div>
+<section class="hero small lab"><p class="kicker">Lab Practical 14 of 16</p><h1>Write a Python program to copy the contents of one file into another in reverse order.</h1>
+<p class="based">Based on Program 6.5, Program 6.10 and Program 6.6 (Chapter 6)</p></section>
+<div class="labgrid">
+<section><h2>Aim</h2><p>To read a text file and write its contents into another file in reverse order: the lines in reverse order, and also the whole text reversed character by character.</p></section>
+<section><h2>Concepts used</h2><ul><li>open() with modes &#x27;w&#x27; and &#x27;r&#x27;</li><li>with statement</li><li>readlines() and read()</li><li>writelines() and write()</li><li>Slicing with [::-1]</li></ul><p class="muted">This program needs no keyboard input.</p></section>
+<section class="wide"><h2>Logic</h2><ol><li>Create a source file source.txt with four lines.</li><li>Read all its lines with readlines().</li><li>Reverse the list of lines and write it to reverse_lines.txt.</li><li>Read the whole text with read(), reverse it and write it to reverse_text.txt.</li><li>Display the contents of all three files.</li></ol></section></div>
+<h2>Program</h2>
+<div class="codebox" id="lab14-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">reverse_copy.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="reverse_copy.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="c1"># Lab 14: Copy the contents of one file into another in reverse order</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"source.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"Line 1: Python</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"Line 2: is</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"Line 3: easy</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"Line 4: to learn</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="c1"># reverse order of lines</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"source.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">src</span><span class="p">:</span>
+    <span class="n">lines</span> <span class="o">=</span> <span class="n">src</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"reverse_lines.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">dest</span><span class="p">:</span>
+    <span class="n">dest</span><span class="o">.</span><span class="n">writelines</span><span class="p">(</span><span class="n">lines</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+
+<span class="c1"># reverse order of characters</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"source.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">src</span><span class="p">:</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">src</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"reverse_text.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">dest</span><span class="p">:</span>
+    <span class="n">dest</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"source.txt"</span><span class="p">,</span> <span class="s2">"reverse_lines.txt"</span><span class="p">,</span> <span class="s2">"reverse_text.txt"</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"---"</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="s2">"---"</span><span class="p">)</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(),</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Lines copied:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">))</span>
+</code></pre><textarea class="src" hidden data-name="reverse_copy.py" data-kind="main"># Lab 14: Copy the contents of one file into another in reverse order
+with open(&quot;source.txt&quot;, &quot;w&quot;) as f:
+    f.write(&quot;Line 1: Python\n&quot;)
+    f.write(&quot;Line 2: is\n&quot;)
+    f.write(&quot;Line 3: easy\n&quot;)
+    f.write(&quot;Line 4: to learn\n&quot;)
+
+# reverse order of lines
+with open(&quot;source.txt&quot;, &quot;r&quot;) as src:
+    lines = src.readlines()
+with open(&quot;reverse_lines.txt&quot;, &quot;w&quot;) as dest:
+    dest.writelines(lines[::-1])
+
+# reverse order of characters
+with open(&quot;source.txt&quot;, &quot;r&quot;) as src:
+    text = src.read()
+with open(&quot;reverse_text.txt&quot;, &quot;w&quot;) as dest:
+    dest.write(text.rstrip(&quot;\n&quot;)[::-1] + &quot;\n&quot;)
+
+for name in [&quot;source.txt&quot;, &quot;reverse_lines.txt&quot;, &quot;reverse_text.txt&quot;]:
+    print(&quot;---&quot;, name, &quot;---&quot;)
+    with open(name, &quot;r&quot;) as f:
+        print(f.read(), end=&quot;&quot;)
+print(&quot;Lines copied:&quot;, len(lines))
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h2>Output</h2><figure class="shot"><img src="img/lab14.png" alt="Output of Lab Practical 14" loading="lazy"><figcaption>Output of Lab Practical 14</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">--- source.txt ---
+Line 1: Python
+Line 2: is
+Line 3: easy
+Line 4: to learn
+--- reverse_lines.txt ---
+Line 4: to learn
+Line 3: easy
+Line 2: is
+Line 1: Python
+--- reverse_text.txt ---
+nrael ot :4 eniL
+ysae :3 eniL
+si :2 eniL
+nohtyP :1 eniL
+Lines copied: 4</pre></details>
+<h2>How it works</h2><p>The program first creates source.txt with four lines. readlines() returns the lines as a list, each ending with \n, and the slice lines[::-1] reverses that list, so writelines() writes Line 4 first and Line 1 last into reverse_lines.txt. For the second copy, read() returns the whole file as one string; the final newline is removed, the string is reversed with [::-1] and written to reverse_text.txt. The loop then opens each file in read mode and prints its contents. The with statement closes every file automatically.</p>
+<h2>Running it on your computer</h2><p>Save the program as <code>reverse_copy.py</code>. Open Command Prompt in the same folder and type <code>python reverse_copy.py</code>, or open the file in IDLE and press <b>F5</b>. The program creates three text files in the current folder. Run it from a folder in which you are allowed to create files. To use your own file, delete the first block and change &quot;source.txt&quot; to its name.</p>
+<h2>Common mistakes</h2><ul><li>Opening the destination file in &#x27;r&#x27; mode; it must be opened in &#x27;w&#x27; (or &#x27;a&#x27;) mode for writing.</li><li>Reversing the text with the last newline included, which puts an empty line at the top.</li><li>Forgetting to close files when the with statement is not used.</li></ul>
+<h2>Viva questions</h2><details class="qa"><summary>What does readlines() return?</summary><p>A list of strings, one per line, each keeping its newline.</p></details><details class="qa"><summary>What happens if a file opened in &#x27;w&#x27; mode already exists?</summary><p>Its old content is erased.</p></details><details class="qa"><summary>Why is the with statement preferred?</summary><p>It closes the file automatically, even if an error occurs.</p></details>
+<nav class="pager"><a href="lab13.html">&larr; Practical 13</a><a href="lab15.html">Practical 15 &rarr;</a></nav></main>
+<footer class="foot"><div class="wrap">Appendix to <i>Python Programming</i> by Dr. Puneet Kumar. Programs tested with Python 3.13. The Run button uses <a href="https://pyodide.org" rel="noopener">Pyodide</a> (Python in the browser).</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

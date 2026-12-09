@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 1: Basics of Python Programming · Python Programming Practicals</title>
+<meta name="description" content="Programs 1.1 to 1.21 of Chapter 1, Basics of Python Programming, with code, output and Run button.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><span class="logo" aria-hidden="true">Py</span><span><b>Python Programming</b><small>Practical Companion</small></span></a>
+<button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<nav class="nav"><a href="index.html">Home</a><a href="chapters.html" class=on>Chapter Programs</a><a href="labs.html">Lab Practicals</a><a href="setup.html">Setup</a></nav></div></header>
+<main class="wrap"><div class="crumbs" id="top"><a href="index.html">Home</a> / <a href="chapters.html">Chapter Programs</a> / Chapter 1</div>
+<section class="hero small"><p class="kicker">Chapter 1 &middot; 21 programs</p><h1>Basics of Python Programming</h1>
+<p>Every program of Chapter 1 with its code, the real output and a Run button. Programs 1.1 to 1.21.</p></section>
+<div class="layout"><aside class="toc"><details open><summary>Programs in this chapter</summary><ol><li><a href="#p1-1"><b>1.1</b> Display a Welcome Message</a></li><li><a href="#p1-2"><b>1.2</b> Display Numeric Literals in Different Forms</a></li><li><a href="#p1-3"><b>1.3</b> Display Text Using String Literals and Escape Sequences</a></li><li><a href="#p1-4"><b>1.4</b> Store and Display Student Details Using Variables</a></li><li><a href="#p1-5"><b>1.5</b> Display the Data Type of Different Values</a></li><li><a href="#p1-6"><b>1.6</b> Display Output Using sep and end</a></li><li><a href="#p1-7"><b>1.7</b> Read the Name and City of a Student</a></li><li><a href="#p1-8"><b>1.8</b> Add Two Numbers Entered by the User</a></li><li><a href="#p1-9"><b>1.9</b> Calculate Simple Interest Using Comments</a></li><li><a href="#p1-10"><b>1.10</b> Check Keywords Using the keyword Module</a></li><li><a href="#p1-11"><b>1.11</b> Show a Block Formed by Indentation</a></li><li><a href="#p1-12"><b>1.12</b> Perform Arithmetic Operations on Two Numbers</a></li><li><a href="#p1-13"><b>1.13</b> Update Values Using Assignment Operators</a></li><li><a href="#p1-14"><b>1.14</b> Check Scholarship Eligibility Using Logical Operators</a></li><li><a href="#p1-15"><b>1.15</b> Demonstrate Bitwise Operators</a></li><li><a href="#p1-16"><b>1.16</b> Evaluate a Compound Expression Step by Step</a></li><li><a href="#p1-17"><b>1.17</b> Demonstrate Concatenation and Repetition of Strings</a></li><li><a href="#p1-18"><b>1.18</b> Extract Parts of a Roll Number Using Indexing and Slicing</a></li><li><a href="#p1-19"><b>1.19</b> Search and Compare Strings</a></li><li><a href="#p1-20"><b>1.20</b> Demonstrate Implicit Type Conversion</a></li><li><a href="#p1-21"><b>1.21</b> Calculate the Percentage of Marks Using Explicit Type Conversion</a></li></ol></details></aside>
+<div class="main"><article class="prog" id="p1-1">
+<p class="kicker">Program 1.1</p><h2>Program to Display a Welcome Message</h2>
+<p class="intro">Program 1.1 is a small script that is used to show both ways of running a script.</p>
+<div class="codebox" id="p1-1-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_1_1.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_1_1.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="nb">print</span><span class="p">(</span><span class="s2">"Welcome to Python Programming"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Sum of 25 and 15 is"</span><span class="p">,</span> <span class="mi">25</span> <span class="o">+</span> <span class="mi">15</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_1_1.py" data-kind="main">print(&quot;Welcome to Python Programming&quot;)
+print(&quot;Sum of 25 and 15 is&quot;, 25 + 15)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p1-1.png" alt="Output of Program 1.1" loading="lazy"><figcaption>Output of Program 1.1</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Welcome to Python Programming
+Sum of 25 and 15 is 40</pre></details>
+<h3>How the program works</h3><p>The first statement displays the text written inside the quotation marks. The second statement displays the text Sum of 25 and 15 is and then the result of 25 + 15, so the second line of output ends with 40.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_1_1.py</code>. Open Command Prompt in that folder and type <code>python program_1_1.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p1-2">
+<p class="kicker">Program 1.2</p><h2>Program to Display Numeric Literals in Different Forms</h2>
+<p class="intro">All these forms of numeric literals are displayed in Program 1.2.</p>
+<div class="codebox" id="p1-2-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_1_2.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_1_2.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="nb">print</span><span class="p">(</span><span class="mi">25</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="mb">0b11001</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="mo">0o31</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="mh">0x19</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">1_25_000</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="mf">3.75</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="mf">2.5e3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="mf">1.5E-2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">3</span> <span class="o">+</span> <span class="mi">4</span><span class="n">j</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_1_2.py" data-kind="main">print(25)
+print(0b11001)
+print(0o31)
+print(0x19)
+print(1_25_000)
+print(3.75)
+print(2.5e3)
+print(1.5E-2)
+print(3 + 4j)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p1-2.png" alt="Output of Program 1.2" loading="lazy"><figcaption>Output of Program 1.2</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">25
+25
+25
+25
+125000
+3.75
+2500.0
+0.015
+(3+4j)</pre></details>
+<h3>How the program works</h3><p>The first four lines of output are all 25, because the binary literal 0b11001, the octal literal 0o31 and the hexadecimal literal 0x19 all represent the decimal number 25, and print() always displays an integer in decimal form. The literal 1_25_000 is displayed as 125000 without the underscores. The exponent forms 2.5e3 and 1.5E-2 are displayed as 2500.0 and 0.015, and the complex literal is displayed in parentheses as (3+4j).</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_1_2.py</code>. Open Command Prompt in that folder and type <code>python program_1_2.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p1-3">
+<p class="kicker">Program 1.3</p><h2>Program to Display Text Using String Literals and Escape Sequences</h2>
+<p class="intro">A string literal preceded by the letter r or R is called a raw string. In a raw string, a backslash is treated as an ordinary character and not as the start of an escape sequence. Raw strings are useful for writing Windows folder paths, because a path such as &quot;C:\new\test&quot; would otherwise contain the escape sequences \n and \t. The different forms of string literals and the common escape sequences are shown in Program 1.3.</p>
+<div class="codebox" id="p1-3-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_1_3.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_1_3.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="nb">print</span><span class="p">(</span><span class="s1">'Python is easy'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Ravi's college is in Guntur"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'He said, "Welcome"'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"""Name : Ravi</span>
+<span class="s2">City : Tirupati"""</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Roll No</span><span class="se">\t</span><span class="s2">Name</span><span class="se">\t</span><span class="s2">Marks"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"101</span><span class="se">\t</span><span class="s2">Ravi</span><span class="se">\t</span><span class="s2">86"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"First line</span><span class="se">\n</span><span class="s2">Second line"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Folder: C:</span><span class="se">\\</span><span class="s2">PythonPrograms"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'It</span><span class="se">\'</span><span class="s1">s a holiday'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">r</span><span class="s2">"C:\new\test"</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_1_3.py" data-kind="main">print(&#x27;Python is easy&#x27;)
+print(&quot;Ravi&#x27;s college is in Guntur&quot;)
+print(&#x27;He said, &quot;Welcome&quot;&#x27;)
+print(&quot;&quot;&quot;Name : Ravi
+City : Tirupati&quot;&quot;&quot;)
+print(&quot;Roll No\tName\tMarks&quot;)
+print(&quot;101\tRavi\t86&quot;)
+print(&quot;First line\nSecond line&quot;)
+print(&quot;Folder: C:\\PythonPrograms&quot;)
+print(&#x27;It\&#x27;s a holiday&#x27;)
+print(r&quot;C:\new\test&quot;)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p1-3.png" alt="Output of Program 1.3" loading="lazy"><figcaption>Output of Program 1.3</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Python is easy
+Ravi&#x27;s college is in Guntur
+He said, &quot;Welcome&quot;
+Name : Ravi
+City : Tirupati
+Roll No	Name	Marks
+101	Ravi	86
+First line
+Second line
+Folder: C:\PythonPrograms
+It&#x27;s a holiday
+C:\new\test</pre></details>
+<h3>How the program works</h3><p>The first three lines of output show strings written in single and double quotes, including a string that contains a single quote and one that contains double quotes. The triple-quoted string produces two lines, Name : Ravi and City : Tirupati, exactly as typed. Each \t moves the following text to the next tab position, so Name and Ravi begin in the same column, as do Marks and 86. The \n splits First line and Second line into two lines, \\ displays one backslash, and \&#x27; displays the apostrophe in It&#x27;s. The raw string in the last line displays C:\new\test exactly as written, with no new line or tab.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_1_3.py</code>. Open Command Prompt in that folder and type <code>python program_1_3.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p1-4">
+<p class="kicker">Program 1.4</p><h2>Program to Store and Display Student Details Using Variables</h2>
+<p class="intro">Program 1.4 shows the creation, use and reassignment of variables in a complete program.</p>
+<div class="codebox" id="p1-4-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_1_4.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_1_4.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">roll_no</span> <span class="o">=</span> <span class="mi">101</span>
+<span class="n">name</span> <span class="o">=</span> <span class="s2">"Ravi"</span>
+<span class="n">marks</span> <span class="o">=</span> <span class="mf">86.5</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Roll No:"</span><span class="p">,</span> <span class="n">roll_no</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Name:"</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Marks:"</span><span class="p">,</span> <span class="n">marks</span><span class="p">)</span>
+<span class="n">marks</span> <span class="o">=</span> <span class="mi">90</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Revised Marks:"</span><span class="p">,</span> <span class="n">marks</span><span class="p">)</span>
+<span class="n">city</span><span class="p">,</span> <span class="n">state</span> <span class="o">=</span> <span class="s2">"Vijayawada"</span><span class="p">,</span> <span class="s2">"Andhra Pradesh"</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"City:"</span><span class="p">,</span> <span class="n">city</span><span class="p">,</span> <span class="s2">"State:"</span><span class="p">,</span> <span class="n">state</span><span class="p">)</span>
+<span class="n">total</span> <span class="o">=</span> <span class="n">fine</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Total:"</span><span class="p">,</span> <span class="n">total</span><span class="p">,</span> <span class="s2">"Fine:"</span><span class="p">,</span> <span class="n">fine</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_1_4.py" data-kind="main">roll_no = 101
+name = &quot;Ravi&quot;
+marks = 86.5
+print(&quot;Roll No:&quot;, roll_no)
+print(&quot;Name:&quot;, name)
+print(&quot;Marks:&quot;, marks)
+marks = 90
+print(&quot;Revised Marks:&quot;, marks)
+city, state = &quot;Vijayawada&quot;, &quot;Andhra Pradesh&quot;
+print(&quot;City:&quot;, city, &quot;State:&quot;, state)
+total = fine = 0
+print(&quot;Total:&quot;, total, &quot;Fine:&quot;, fine)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p1-4.png" alt="Output of Program 1.4" loading="lazy"><figcaption>Output of Program 1.4</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Roll No: 101
+Name: Ravi
+Marks: 86.5
+Revised Marks: 90
+City: Vijayawada State: Andhra Pradesh
+Total: 0 Fine: 0</pre></details>
+<h3>How the program works</h3><p>The first three assignments create the variables roll_no, name and marks, and the next three print() statements display their values 101, Ravi and 86.5. The assignment marks = 90 makes marks refer to a new value, so the fourth line shows 90 as the revised marks. One statement then assigns Vijayawada to city and Andhra Pradesh to state, and the last line shows that total = fine = 0 has given the value 0 to both names.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_1_4.py</code>. Open Command Prompt in that folder and type <code>python program_1_4.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p1-5">
+<p class="kicker">Program 1.5</p><h2>Program to Display the Data Type of Different Values</h2>
+<p class="intro">Program 1.5 uses the type() function to display the data type of values belonging to each numeric type, as well as the Boolean and string types described next.</p>
+<div class="codebox" id="p1-5-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_1_5.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_1_5.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">roll_no</span> <span class="o">=</span> <span class="mi">101</span>
+<span class="n">percentage</span> <span class="o">=</span> <span class="mf">86.75</span>
+<span class="n">signal</span> <span class="o">=</span> <span class="mi">3</span> <span class="o">+</span> <span class="mi">4</span><span class="n">j</span>
+<span class="n">passed</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">name</span> <span class="o">=</span> <span class="s2">"Lakshmi"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">roll_no</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">roll_no</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">percentage</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">percentage</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">signal</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">signal</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">passed</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">passed</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">name</span><span class="p">))</span>
+</code></pre><textarea class="src" hidden data-name="program_1_5.py" data-kind="main">roll_no = 101
+percentage = 86.75
+signal = 3 + 4j
+passed = True
+name = &quot;Lakshmi&quot;
+print(roll_no, type(roll_no))
+print(percentage, type(percentage))
+print(signal, type(signal))
+print(passed, type(passed))
+print(name, type(name))</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p1-5.png" alt="Output of Program 1.5" loading="lazy"><figcaption>Output of Program 1.5</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">101 &lt;class &#x27;int&#x27;&gt;
+86.75 &lt;class &#x27;float&#x27;&gt;
+(3+4j) &lt;class &#x27;complex&#x27;&gt;
+True &lt;class &#x27;bool&#x27;&gt;
+Lakshmi &lt;class &#x27;str&#x27;&gt;</pre></details>
+<h3>How the program works</h3><p>Each print() statement displays the value of a variable followed by the result of type() for that variable. The word class in the output means the type of the object, so 101 belongs to int, 86.75 to float, (3+4j) to complex, True to bool and Lakshmi to str. No type was declared anywhere in the program; Python decided each type from the value assigned.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_1_5.py</code>. Open Command Prompt in that folder and type <code>python program_1_5.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p1-6">
+<p class="kicker">Program 1.6</p><h2>Program to Display Output Using sep and end</h2>
+<p class="intro">Both sep and end are written by name at the end of the parentheses, after the values. Program 1.6 shows their effect.</p>
+<div class="codebox" id="p1-6-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_1_6.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_1_6.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="nb">print</span><span class="p">(</span><span class="s2">"Name:"</span><span class="p">,</span> <span class="s2">"Ravi"</span><span class="p">,</span> <span class="s2">"Roll No:"</span><span class="p">,</span> <span class="mi">101</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"15"</span><span class="p">,</span> <span class="s2">"08"</span><span class="p">,</span> <span class="s2">"2025"</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"-"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"Vijayawada"</span><span class="p">,</span> <span class="s2">"Tirupati"</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">" | "</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Total fee:"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">" "</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="mi">45000</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Report"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">"..."</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Done"</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_1_6.py" data-kind="main">print(&quot;Name:&quot;, &quot;Ravi&quot;, &quot;Roll No:&quot;, 101)
+print(&quot;15&quot;, &quot;08&quot;, &quot;2025&quot;, sep=&quot;-&quot;)
+print(&quot;Guntur&quot;, &quot;Vijayawada&quot;, &quot;Tirupati&quot;, sep=&quot; | &quot;)
+print(&quot;Total fee:&quot;, end=&quot; &quot;)
+print(45000)
+print(&quot;Report&quot;, end=&quot;...&quot;)
+print(&quot;Done&quot;)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p1-6.png" alt="Output of Program 1.6" loading="lazy"><figcaption>Output of Program 1.6</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Name: Ravi Roll No: 101
+15-08-2025
+Guntur | Vijayawada | Tirupati
+Total fee: 45000
+Report...Done</pre></details>
+<h3>How the program works</h3><p>In the first line, four values are displayed with the default single space between them. Setting sep=&quot;-&quot; joins 15, 08 and 2025 with hyphens to form a date, and sep=&quot; | &quot; places a vertical bar between the three city names. Because end=&quot; &quot; replaces the usual new line with a space, the value 45000 printed by the next statement appears on the same line as Total fee:. In the same way, end=&quot;...&quot; makes Done appear immediately after Report....</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_1_6.py</code>. Open Command Prompt in that folder and type <code>python program_1_6.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p1-7">
+<p class="kicker">Program 1.7</p><h2>Program to Read the Name and City of a Student</h2>
+<p class="intro">The prompt message tells the user what to type, and the value typed by the user is stored in the variable on the left. A short program that reads two strings from the user is given in Program 1.7.</p>
+<div class="codebox" id="p1-7-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_1_7.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_1_7.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">name</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Enter your name: "</span><span class="p">)</span>
+<span class="n">city</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Enter your city: "</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Hello"</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Welcome to the college,"</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="s2">"from"</span><span class="p">,</span> <span class="n">city</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_1_7.py" data-kind="main">name = input(&quot;Enter your name: &quot;)
+city = input(&quot;Enter your city: &quot;)
+print(&quot;Hello&quot;, name)
+print(&quot;Welcome to the college,&quot;, name, &quot;from&quot;, city)</textarea><textarea class="stdin-default" hidden>Sravani
+Visakhapatnam</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox"><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p1-7.png" alt="Output of Program 1.7" loading="lazy"><figcaption>Output of Program 1.7</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Enter your name: Sravani
+Enter your city: Visakhapatnam
+Hello Sravani
+Welcome to the college, Sravani from Visakhapatnam</pre></details>
+<h3>How the program works</h3><p>The first input() displays the prompt Enter your name:, and the user types Sravani, which is stored in name. In the same way, Visakhapatnam is stored in city. The two print() statements then display these stored values together with the fixed text, producing the last two lines of output.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_1_7.py</code>. Open Command Prompt in that folder and type <code>python program_1_7.py</code>, or open the file in IDLE and press F5. Type each value after its prompt and press Enter.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p1-8">
+<p class="kicker">Program 1.8</p><h2>Program to Add Two Numbers Entered by the User</h2>
+<p class="intro">The input() function always returns the typed value as a string, even when the user types digits. If the value is to be used as a number, it must be converted with int() for whole numbers or float() for decimal numbers. Forgetting this conversion is one of the most common mistakes of beginners, as Program 1.8 shows.</p>
+<div class="codebox" id="p1-8-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_1_8.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_1_8.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">first</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the first number: "</span><span class="p">)</span>
+<span class="n">second</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the second number: "</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Type of first:"</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">first</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Without conversion:"</span><span class="p">,</span> <span class="n">first</span> <span class="o">+</span> <span class="n">second</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"With conversion:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">first</span><span class="p">)</span> <span class="o">+</span> <span class="nb">int</span><span class="p">(</span><span class="n">second</span><span class="p">))</span>
+</code></pre><textarea class="src" hidden data-name="program_1_8.py" data-kind="main">first = input(&quot;Enter the first number: &quot;)
+second = input(&quot;Enter the second number: &quot;)
+print(&quot;Type of first:&quot;, type(first))
+print(&quot;Without conversion:&quot;, first + second)
+print(&quot;With conversion:&quot;, int(first) + int(second))</textarea><textarea class="stdin-default" hidden>25
+40</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox"><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p1-8.png" alt="Output of Program 1.8" loading="lazy"><figcaption>Output of Program 1.8</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Enter the first number: 25
+Enter the second number: 40
+Type of first: &lt;class &#x27;str&#x27;&gt;
+Without conversion: 2540
+With conversion: 65</pre></details>
+<h3>How the program works</h3><p>The user types 25 and 40, but the third line of output shows that first holds a value of type str. When + is used between two strings, it joins them, so the fourth line shows 2540 instead of a sum. In the last statement, int() converts the strings &quot;25&quot; and &quot;40&quot; into the integers 25 and 40, and + then adds them to give 65.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_1_8.py</code>. Open Command Prompt in that folder and type <code>python program_1_8.py</code>, or open the file in IDLE and press F5. Type each value after its prompt and press Enter.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p1-9">
+<p class="kicker">Program 1.9</p><h2>Program to Calculate Simple Interest Using Comments</h2>
+<p class="intro">All four kinds of use appear in Program 1.9, which calculates the simple interest on a bank deposit.</p>
+<div class="codebox" id="p1-9-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_1_9.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_1_9.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="c1"># Program to calculate simple interest on a bank deposit</span>
+<span class="c1"># Formula: simple interest = (principal * rate * time) / 100</span>
+
+<span class="n">principal</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the principal amount: "</span><span class="p">))</span>  <span class="c1"># amount in rupees</span>
+<span class="n">rate</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the rate of interest: "</span><span class="p">))</span>       <span class="c1"># percent per year</span>
+<span class="n">time</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the time in years: "</span><span class="p">))</span>
+
+<span class="n">interest</span> <span class="o">=</span> <span class="p">(</span><span class="n">principal</span> <span class="o">*</span> <span class="n">rate</span> <span class="o">*</span> <span class="n">time</span><span class="p">)</span> <span class="o">/</span> <span class="mi">100</span>
+<span class="c1"># print("Debug:", principal, rate, time)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Simple interest:"</span><span class="p">,</span> <span class="n">interest</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_1_9.py" data-kind="main"># Program to calculate simple interest on a bank deposit
+# Formula: simple interest = (principal * rate * time) / 100
+
+principal = float(input(&quot;Enter the principal amount: &quot;))  # amount in rupees
+rate = float(input(&quot;Enter the rate of interest: &quot;))       # percent per year
+time = float(input(&quot;Enter the time in years: &quot;))
+
+interest = (principal * rate * time) / 100
+# print(&quot;Debug:&quot;, principal, rate, time)
+print(&quot;Simple interest:&quot;, interest)</textarea><textarea class="stdin-default" hidden>50000
+7.5
+3</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox"><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p1-9.png" alt="Output of Program 1.9" loading="lazy"><figcaption>Output of Program 1.9</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Enter the principal amount: 50000
+Enter the rate of interest: 7.5
+Enter the time in years: 3
+Simple interest: 11250.0</pre></details>
+<h3>How the program works</h3><p>The two full-line comments at the top and the inline comments after the first two input() statements are ignored, so they produce no output. The user enters a principal of ₹50,000, a rate of 7.5 per cent and a time of 3 years, which float() converts into decimal numbers. The formula gives 50000 × 7.5 × 3 / 100 = 11250.0. The print() statement that begins with # has been commented out, so no Debug line appears in the output.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_1_9.py</code>. Open Command Prompt in that folder and type <code>python program_1_9.py</code>, or open the file in IDLE and press F5. Type each value after its prompt and press Enter.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p1-10">
+<p class="kicker">Program 1.10</p><h2>Program to Check Keywords Using the keyword Module</h2>
+<p class="intro">Python provides a standard module named keyword that holds the list of keywords and can test whether a word is a keyword. The statement import keyword makes this module available to the program. Program 1.10 uses this module.</p>
+<div class="codebox" id="p1-10-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_1_10.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_1_10.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">keyword</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Number of keywords:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">keyword</span><span class="o">.</span><span class="n">kwlist</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Is while a keyword?"</span><span class="p">,</span> <span class="n">keyword</span><span class="o">.</span><span class="n">iskeyword</span><span class="p">(</span><span class="s2">"while"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Is While a keyword?"</span><span class="p">,</span> <span class="n">keyword</span><span class="o">.</span><span class="n">iskeyword</span><span class="p">(</span><span class="s2">"While"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Is total a keyword?"</span><span class="p">,</span> <span class="n">keyword</span><span class="o">.</span><span class="n">iskeyword</span><span class="p">(</span><span class="s2">"total"</span><span class="p">))</span>
+</code></pre><textarea class="src" hidden data-name="program_1_10.py" data-kind="main">import keyword
+print(&quot;Number of keywords:&quot;, len(keyword.kwlist))
+print(&quot;Is while a keyword?&quot;, keyword.iskeyword(&quot;while&quot;))
+print(&quot;Is While a keyword?&quot;, keyword.iskeyword(&quot;While&quot;))
+print(&quot;Is total a keyword?&quot;, keyword.iskeyword(&quot;total&quot;))</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p1-10.png" alt="Output of Program 1.10" loading="lazy"><figcaption>Output of Program 1.10</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Number of keywords: 35
+Is while a keyword? True
+Is While a keyword? False
+Is total a keyword? False</pre></details>
+<h3>How the program works</h3><p>The name keyword.kwlist refers to the list of all keywords, and len() counts its items, giving 35. The function keyword.iskeyword() returns True only for an exact keyword, so it returns True for while, False for While because of the capital W, and False for total, which is an ordinary identifier.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_1_10.py</code>. Open Command Prompt in that folder and type <code>python program_1_10.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p1-11">
+<p class="kicker">Program 1.11</p><h2>Program to Show a Block Formed by Indentation</h2>
+<p class="intro">The if statement used in Program 1.11 executes its block only when the condition written after if is True. Here, it is used only to show how indentation forms a block.</p>
+<div class="codebox" id="p1-11-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_1_11.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_1_11.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">marks</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the marks: "</span><span class="p">))</span>
+<span class="k">if</span> <span class="n">marks</span> <span class="o">&gt;=</span> <span class="mi">40</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Result: Pass"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Well done,"</span><span class="p">,</span> <span class="s2">"keep it up"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Marks entered:"</span><span class="p">,</span> <span class="n">marks</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_1_11.py" data-kind="main">marks = int(input(&quot;Enter the marks: &quot;))
+if marks &gt;= 40:
+    print(&quot;Result: Pass&quot;)
+    print(&quot;Well done,&quot;, &quot;keep it up&quot;)
+print(&quot;Marks entered:&quot;, marks)</textarea><textarea class="stdin-default" hidden>72</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox"><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p1-11.png" alt="Output of Program 1.11" loading="lazy"><figcaption>Output of Program 1.11</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Enter the marks: 72
+Result: Pass
+Well done, keep it up
+Marks entered: 72</pre></details>
+<h3>How the program works</h3><p>The two indented print() statements form the block of the if statement. Since 72 is greater than or equal to 40, the condition is True, so both lines of the block are displayed. The last statement is not indented, so it is outside the block and always runs, displaying Marks entered: 72. When the same program is run with 35, the condition is False, the block is skipped and only Marks entered: 35 is displayed.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_1_11.py</code>. Open Command Prompt in that folder and type <code>python program_1_11.py</code>, or open the file in IDLE and press F5. Type each value after its prompt and press Enter.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p1-12">
+<p class="kicker">Program 1.12</p><h2>Program to Perform Arithmetic Operations on Two Numbers</h2>
+<p class="intro">Dividing −17 by 5 gives the true quotient −3.4, and the largest whole number not greater than −3.4 is −4. The last statement shows a common use of // and % together: 135 minutes contain 2 complete hours, and the remaining 15 minutes are the remainder. All seven arithmetic operators are applied to two numbers entered by the user in Program 1.12.</p>
+<div class="codebox" id="p1-12-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_1_12.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_1_12.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">a</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the first number: "</span><span class="p">))</span>
+<span class="n">b</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the second number: "</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Addition:"</span><span class="p">,</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Subtraction:"</span><span class="p">,</span> <span class="n">a</span> <span class="o">-</span> <span class="n">b</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Multiplication:"</span><span class="p">,</span> <span class="n">a</span> <span class="o">*</span> <span class="n">b</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Division:"</span><span class="p">,</span> <span class="n">a</span> <span class="o">/</span> <span class="n">b</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Floor division:"</span><span class="p">,</span> <span class="n">a</span> <span class="o">//</span> <span class="n">b</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Modulus:"</span><span class="p">,</span> <span class="n">a</span> <span class="o">%</span> <span class="n">b</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Exponent:"</span><span class="p">,</span> <span class="n">a</span> <span class="o">**</span> <span class="n">b</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_1_12.py" data-kind="main">a = int(input(&quot;Enter the first number: &quot;))
+b = int(input(&quot;Enter the second number: &quot;))
+print(&quot;Addition:&quot;, a + b)
+print(&quot;Subtraction:&quot;, a - b)
+print(&quot;Multiplication:&quot;, a * b)
+print(&quot;Division:&quot;, a / b)
+print(&quot;Floor division:&quot;, a // b)
+print(&quot;Modulus:&quot;, a % b)
+print(&quot;Exponent:&quot;, a ** b)</textarea><textarea class="stdin-default" hidden>17
+5</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox"><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p1-12.png" alt="Output of Program 1.12" loading="lazy"><figcaption>Output of Program 1.12</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Enter the first number: 17
+Enter the second number: 5
+Addition: 22
+Subtraction: 12
+Multiplication: 85
+Division: 3.4
+Floor division: 3
+Modulus: 2
+Exponent: 1419857</pre></details>
+<h3>How the program works</h3><p>With 17 and 5 as input, the sum, difference and product are 22, 12 and 85. True division gives the float 3.4, while floor division keeps only the whole part, 3. Since 5 goes into 17 three times with 2 left over, the modulus is 2. The last line is 17 raised to the power 5, which is 17 × 17 × 17 × 17 × 17 = 1419857.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_1_12.py</code>. Open Command Prompt in that folder and type <code>python program_1_12.py</code>, or open the file in IDLE and press F5. Type each value after its prompt and press Enter.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p1-13">
+<p class="kicker">Program 1.13</p><h2>Program to Update Values Using Assignment Operators</h2>
+<p class="intro">Here, x &amp;= 10 stores the bitwise AND of 12 and 10, which is 8, and x |= 5 then stores the bitwise OR of 8 and 5, which is 13. Compound assignment operators make programs shorter and clearer, especially when a running total or a balance is updated many times. The variable must already have a value before a compound operator is used on it. Program 1.13 applies the arithmetic forms of these operators to familiar quantities.</p>
+<div class="codebox" id="p1-13-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_1_13.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_1_13.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">balance</span> <span class="o">=</span> <span class="mi">10000</span>
+<span class="n">balance</span> <span class="o">+=</span> <span class="mi">2500</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After deposit:"</span><span class="p">,</span> <span class="n">balance</span><span class="p">)</span>
+<span class="n">balance</span> <span class="o">-=</span> <span class="mi">4000</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After withdrawal:"</span><span class="p">,</span> <span class="n">balance</span><span class="p">)</span>
+<span class="n">balance</span> <span class="o">*=</span> <span class="mi">2</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After doubling:"</span><span class="p">,</span> <span class="n">balance</span><span class="p">)</span>
+<span class="n">bill</span> <span class="o">=</span> <span class="mi">5000</span>
+<span class="n">bill</span> <span class="o">/=</span> <span class="mi">4</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Share of each of 4 friends:"</span><span class="p">,</span> <span class="n">bill</span><span class="p">)</span>
+<span class="n">pages</span> <span class="o">=</span> <span class="mi">125</span>
+<span class="n">pages</span> <span class="o">//=</span> <span class="mi">10</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Complete bundles of 10 pages:"</span><span class="p">,</span> <span class="n">pages</span><span class="p">)</span>
+<span class="n">seats</span> <span class="o">=</span> <span class="mi">75</span>
+<span class="n">seats</span> <span class="o">%=</span> <span class="mi">20</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Seats in the last row:"</span><span class="p">,</span> <span class="n">seats</span><span class="p">)</span>
+<span class="n">base</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">base</span> <span class="o">**=</span> <span class="mi">4</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"3 raised to the power 4:"</span><span class="p">,</span> <span class="n">base</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_1_13.py" data-kind="main">balance = 10000
+balance += 2500
+print(&quot;After deposit:&quot;, balance)
+balance -= 4000
+print(&quot;After withdrawal:&quot;, balance)
+balance *= 2
+print(&quot;After doubling:&quot;, balance)
+bill = 5000
+bill /= 4
+print(&quot;Share of each of 4 friends:&quot;, bill)
+pages = 125
+pages //= 10
+print(&quot;Complete bundles of 10 pages:&quot;, pages)
+seats = 75
+seats %= 20
+print(&quot;Seats in the last row:&quot;, seats)
+base = 3
+base **= 4
+print(&quot;3 raised to the power 4:&quot;, base)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p1-13.png" alt="Output of Program 1.13" loading="lazy"><figcaption>Output of Program 1.13</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">After deposit: 12500
+After withdrawal: 8500
+After doubling: 17000
+Share of each of 4 friends: 1250.0
+Complete bundles of 10 pages: 12
+Seats in the last row: 15
+3 raised to the power 4: 81</pre></details>
+<h3>How the program works</h3><p>A balance of ₹10,000 becomes ₹12,500 after += 2500, then ₹8,500 after -= 4000, and ₹17,000 after *= 2. A bill of ₹5,000 divided by /= 4 gives 1250.0, a float because / was used. Of 125 pages, //= 10 keeps 12 complete bundles, and of 75 seats arranged in rows of 20, %= 20 leaves 15 seats in the last row. Finally, **= 4 changes 3 into 3 × 3 × 3 × 3 = 81.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_1_13.py</code>. Open Command Prompt in that folder and type <code>python program_1_13.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p1-14">
+<p class="kicker">Program 1.14</p><h2>Program to Check Scholarship Eligibility Using Logical Operators</h2>
+<p class="intro">With 0 and 25, the first operand 0 is false, so and returns 0 without looking at 25. In 10 and 25, the first operand is true, so the result depends on the second, and 25 is returned. Since an empty string counts as false, &quot;&quot; or &quot;Guest&quot; returns &#x27;Guest&#x27;, which is a common way of supplying a default value. Program 1.14 uses logical operators to decide the eligibility of a student for two benefits.</p>
+<div class="codebox" id="p1-14-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_1_14.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_1_14.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">marks</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the percentage of marks: "</span><span class="p">))</span>
+<span class="n">income</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the annual family income: "</span><span class="p">))</span>
+<span class="n">sports</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Played for the college team (yes/no): "</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"yes"</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Merit scholarship:"</span><span class="p">,</span> <span class="n">marks</span> <span class="o">&gt;=</span> <span class="mi">85</span> <span class="ow">and</span> <span class="n">income</span> <span class="o">&lt;=</span> <span class="mi">250000</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Fee concession:"</span><span class="p">,</span> <span class="n">marks</span> <span class="o">&gt;=</span> <span class="mi">85</span> <span class="ow">or</span> <span class="n">sports</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Merit scholarship refused:"</span><span class="p">,</span> <span class="ow">not</span> <span class="p">(</span><span class="n">marks</span> <span class="o">&gt;=</span> <span class="mi">85</span> <span class="ow">and</span> <span class="n">income</span> <span class="o">&lt;=</span> <span class="mi">250000</span><span class="p">))</span>
+</code></pre><textarea class="src" hidden data-name="program_1_14.py" data-kind="main">marks = int(input(&quot;Enter the percentage of marks: &quot;))
+income = int(input(&quot;Enter the annual family income: &quot;))
+sports = input(&quot;Played for the college team (yes/no): &quot;) == &quot;yes&quot;
+print(&quot;Merit scholarship:&quot;, marks &gt;= 85 and income &lt;= 250000)
+print(&quot;Fee concession:&quot;, marks &gt;= 85 or sports)
+print(&quot;Merit scholarship refused:&quot;, not (marks &gt;= 85 and income &lt;= 250000))</textarea><textarea class="stdin-default" hidden>88
+300000
+yes</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox"><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p1-14.png" alt="Output of Program 1.14" loading="lazy"><figcaption>Output of Program 1.14</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Enter the percentage of marks: 88
+Enter the annual family income: 300000
+Played for the college team (yes/no): yes
+Merit scholarship: False
+Fee concession: True
+Merit scholarship refused: True</pre></details>
+<h3>How the program works</h3><p>The comparison == &quot;yes&quot; stores True in sports, because the user typed yes. For the merit scholarship, marks &gt;= 85 is True, but an income of ₹3,00,000 is more than ₹2,50,000, so and gives False. For the fee concession, at least one condition is True, so or gives True. Reversing the merit result with not in the last line gives True.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_1_14.py</code>. Open Command Prompt in that folder and type <code>python program_1_14.py</code>, or open the file in IDLE and press F5. Type each value after its prompt and press Enter.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p1-15">
+<p class="kicker">Program 1.15</p><h2>Program to Demonstrate Bitwise Operators</h2>
+<p class="intro">The bitwise OR operator is the vertical bar symbol, so the OR of a and b is written a | b in a program. The first three results can be checked by placing the bits of 12 and 10 one below the other. For AND, only the leftmost position has 1 in both, giving 1000, which is 8. For OR, every position except the rightmost has at least one 1, giving 1110, which is 14. For XOR, the two middle positions differ, giving 0110, which is 6. Shifting left by one place doubles a number and shifting right by one place halves it, ignoring any remainder, so 12 &lt;&lt; 2 is 12 × 4 = 48 and 12 &gt;&gt; 2 is 12 ÷ 4 = 3. Program 1.15 confirms these results; the built-in function bin() used in it displays an integer in binary form with the prefix 0b.</p>
+<div class="codebox" id="p1-15-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_1_15.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_1_15.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">a</span> <span class="o">=</span> <span class="mi">12</span>
+<span class="n">b</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Binary of a:"</span><span class="p">,</span> <span class="nb">bin</span><span class="p">(</span><span class="n">a</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Binary of b:"</span><span class="p">,</span> <span class="nb">bin</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"a &amp; b ="</span><span class="p">,</span> <span class="n">a</span> <span class="o">&amp;</span> <span class="n">b</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"a | b ="</span><span class="p">,</span> <span class="n">a</span> <span class="o">|</span> <span class="n">b</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"a ^ b ="</span><span class="p">,</span> <span class="n">a</span> <span class="o">^</span> <span class="n">b</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"~a ="</span><span class="p">,</span> <span class="o">~</span><span class="n">a</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"a &lt;&lt; 2 ="</span><span class="p">,</span> <span class="n">a</span> <span class="o">&lt;&lt;</span> <span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"a &gt;&gt; 2 ="</span><span class="p">,</span> <span class="n">a</span> <span class="o">&gt;&gt;</span> <span class="mi">2</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_1_15.py" data-kind="main">a = 12
+b = 10
+print(&quot;Binary of a:&quot;, bin(a))
+print(&quot;Binary of b:&quot;, bin(b))
+print(&quot;a &amp; b =&quot;, a &amp; b)
+print(&quot;a | b =&quot;, a | b)
+print(&quot;a ^ b =&quot;, a ^ b)
+print(&quot;~a =&quot;, ~a)
+print(&quot;a &lt;&lt; 2 =&quot;, a &lt;&lt; 2)
+print(&quot;a &gt;&gt; 2 =&quot;, a &gt;&gt; 2)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p1-15.png" alt="Output of Program 1.15" loading="lazy"><figcaption>Output of Program 1.15</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Binary of a: 0b1100
+Binary of b: 0b1010
+a &amp; b = 8
+a | b = 14
+a ^ b = 6
+~a = -13
+a &lt;&lt; 2 = 48
+a &gt;&gt; 2 = 3</pre></details>
+<h3>How the program works</h3><p>The first two lines show that 12 and 10 are 1100 and 1010 in binary. Comparing these bits position by position gives 1000 for AND, 1110 for OR and 0110 for XOR, which appear as 8, 14 and 6. By the rule -(a + 1), ~12 is −13. Shifting 1100 two places to the left gives 110000, which is 48, and shifting it two places to the right gives 11, which is 3.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_1_15.py</code>. Open Command Prompt in that folder and type <code>python program_1_15.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p1-16">
+<p class="kicker">Program 1.16</p><h2>Program to Evaluate a Compound Expression Step by Step</h2>
+<p class="intro">Strictly speaking, Python works out the complete left side of and before it starts the right side, because of short-circuit evaluation; the final value, however, is the same as in these steps. Program 1.16 performs each step separately and then evaluates the whole expression directly to confirm the result.</p>
+<div class="codebox" id="p1-16-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_1_16.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_1_16.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">step1</span> <span class="o">=</span> <span class="mi">5</span> <span class="o">*</span> <span class="mi">4</span>
+<span class="n">step2</span> <span class="o">=</span> <span class="n">step1</span> <span class="o">//</span> <span class="mi">3</span>
+<span class="n">step3</span> <span class="o">=</span> <span class="mi">18</span> <span class="o">%</span> <span class="mi">4</span>
+<span class="n">step4</span> <span class="o">=</span> <span class="mi">25</span> <span class="o">+</span> <span class="n">step2</span>
+<span class="n">left</span> <span class="o">=</span> <span class="n">step4</span> <span class="o">&gt;</span> <span class="mi">30</span>
+<span class="n">right</span> <span class="o">=</span> <span class="n">step3</span> <span class="o">==</span> <span class="mi">2</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"5 * 4 ="</span><span class="p">,</span> <span class="n">step1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"20 // 3 ="</span><span class="p">,</span> <span class="n">step2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"18 % 4 ="</span><span class="p">,</span> <span class="n">step3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"25 + 6 ="</span><span class="p">,</span> <span class="n">step4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"31 &gt; 30 is"</span><span class="p">,</span> <span class="n">left</span><span class="p">,</span> <span class="s2">"and 2 == 2 is"</span><span class="p">,</span> <span class="n">right</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Final value:"</span><span class="p">,</span> <span class="n">left</span> <span class="ow">and</span> <span class="n">right</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Direct evaluation:"</span><span class="p">,</span> <span class="mi">25</span> <span class="o">+</span> <span class="mi">5</span> <span class="o">*</span> <span class="mi">4</span> <span class="o">//</span> <span class="mi">3</span> <span class="o">&gt;</span> <span class="mi">30</span> <span class="ow">and</span> <span class="mi">18</span> <span class="o">%</span> <span class="mi">4</span> <span class="o">==</span> <span class="mi">2</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_1_16.py" data-kind="main">step1 = 5 * 4
+step2 = step1 // 3
+step3 = 18 % 4
+step4 = 25 + step2
+left = step4 &gt; 30
+right = step3 == 2
+print(&quot;5 * 4 =&quot;, step1)
+print(&quot;20 // 3 =&quot;, step2)
+print(&quot;18 % 4 =&quot;, step3)
+print(&quot;25 + 6 =&quot;, step4)
+print(&quot;31 &gt; 30 is&quot;, left, &quot;and 2 == 2 is&quot;, right)
+print(&quot;Final value:&quot;, left and right)
+print(&quot;Direct evaluation:&quot;, 25 + 5 * 4 // 3 &gt; 30 and 18 % 4 == 2)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p1-16.png" alt="Output of Program 1.16" loading="lazy"><figcaption>Output of Program 1.16</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">5 * 4 = 20
+20 // 3 = 6
+18 % 4 = 2
+25 + 6 = 31
+31 &gt; 30 is True and 2 == 2 is True
+Final value: True
+Direct evaluation: True</pre></details>
+<h3>How the program works</h3><p>The first four lines of output give the intermediate results 20, 6, 2 and 31, exactly as in steps 1 to 4. The fifth line shows that both comparisons are True, and the sixth line shows that and combines them into True. In the final line, the original expression is evaluated in a single statement and also gives True, which confirms that Python followed the same order of precedence.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_1_16.py</code>. Open Command Prompt in that folder and type <code>python program_1_16.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p1-17">
+<p class="kicker">Program 1.17</p><h2>Program to Demonstrate Concatenation and Repetition of Strings</h2>
+<p class="intro">Repetition is the joining of a string with itself a given number of times. It is performed with the * operator between a string and an integer, in either order. For example, &quot;=&quot; * 30 gives a line of thirty equal signs, and 3 * &quot;Ha&quot; gives &quot;HaHaHa&quot;. Repetition is commonly used to draw lines and borders in printed reports. Both operations are used in Program 1.17.</p>
+<div class="codebox" id="p1-17-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_1_17.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_1_17.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">first</span> <span class="o">=</span> <span class="s2">"Andhra"</span>
+<span class="n">second</span> <span class="o">=</span> <span class="s2">"Pradesh"</span>
+<span class="n">state</span> <span class="o">=</span> <span class="n">first</span> <span class="o">+</span> <span class="s2">" "</span> <span class="o">+</span> <span class="n">second</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">30</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Train No. "</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="mi">12727</span><span class="p">)</span> <span class="o">+</span> <span class="s2">" Godavari Express"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">30</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Ha"</span> <span class="o">*</span> <span class="mi">3</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_1_17.py" data-kind="main">first = &quot;Andhra&quot;
+second = &quot;Pradesh&quot;
+state = first + &quot; &quot; + second
+print(state)
+print(&quot;=&quot; * 30)
+print(&quot;Train No. &quot; + str(12727) + &quot; Godavari Express&quot;)
+print(&quot;=&quot; * 30)
+print(&quot;Ha&quot; * 3)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p1-17.png" alt="Output of Program 1.17" loading="lazy"><figcaption>Output of Program 1.17</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Andhra Pradesh
+==============================
+Train No. 12727 Godavari Express
+==============================
+HaHaHa</pre></details>
+<h3>How the program works</h3><p>Three strings, Andhra, a space and Pradesh, are concatenated to give Andhra Pradesh in the first line. The expression &quot;=&quot; * 30 produces the line of thirty equal signs printed above and below the train details. In the third line, str(12727) converts the train number into a string so that it can be concatenated with the text on both sides. The last line repeats Ha three times.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_1_17.py</code>. Open Command Prompt in that folder and type <code>python program_1_17.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p1-18">
+<p class="kicker">Program 1.18</p><h2>Program to Extract Parts of a Roll Number Using Indexing and Slicing</h2>
+<p class="intro">Indexing and slicing are often used to take out fixed parts of a code, as Program 1.18 does with a college roll number in which the first two characters are the year of joining, the next three are the course and the rest is the serial number.</p>
+<div class="codebox" id="p1-18-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_1_18.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_1_18.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">roll</span> <span class="o">=</span> <span class="s2">"23BCA045"</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Roll number:"</span><span class="p">,</span> <span class="n">roll</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"First character:"</span><span class="p">,</span> <span class="n">roll</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Last character:"</span><span class="p">,</span> <span class="n">roll</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Year of joining: 20"</span> <span class="o">+</span> <span class="n">roll</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">2</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Course:"</span><span class="p">,</span> <span class="n">roll</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="mi">5</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Serial number:"</span><span class="p">,</span> <span class="n">roll</span><span class="p">[</span><span class="mi">5</span><span class="p">:])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Every second character:"</span><span class="p">,</span> <span class="n">roll</span><span class="p">[::</span><span class="mi">2</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Reversed:"</span><span class="p">,</span> <span class="n">roll</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+</code></pre><textarea class="src" hidden data-name="program_1_18.py" data-kind="main">roll = &quot;23BCA045&quot;
+print(&quot;Roll number:&quot;, roll)
+print(&quot;First character:&quot;, roll[0])
+print(&quot;Last character:&quot;, roll[-1])
+print(&quot;Year of joining: 20&quot; + roll[0:2])
+print(&quot;Course:&quot;, roll[2:5])
+print(&quot;Serial number:&quot;, roll[5:])
+print(&quot;Every second character:&quot;, roll[::2])
+print(&quot;Reversed:&quot;, roll[::-1])</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p1-18.png" alt="Output of Program 1.18" loading="lazy"><figcaption>Output of Program 1.18</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Roll number: 23BCA045
+First character: 2
+Last character: 5
+Year of joining: 2023
+Course: BCA
+Serial number: 045
+Every second character: 2BA4
+Reversed: 540ACB32</pre></details>
+<h3>How the program works</h3><p>Index 0 gives the first character 2, and index −1 gives the last character 5. The slice roll[0:2] gives 23, which is concatenated with 20 to display the year 2023. Characters at indexes 2, 3 and 4 form BCA, and roll[5:] takes everything from index 5 to the end, giving 045. With a step of 2, the characters at indexes 0, 2, 4 and 6 give 2BA4, and a step of −1 displays the whole roll number in reverse.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_1_18.py</code>. Open Command Prompt in that folder and type <code>python program_1_18.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p1-19">
+<p class="kicker">Program 1.19</p><h2>Program to Search and Compare Strings</h2>
+<p class="intro">Since the code of A is 65 and that of a is 97, every capital letter is smaller than every small letter, which is why &quot;Zebra&quot; &lt; &quot;apple&quot; is True. Comparing &quot;10&quot; with &quot;9&quot; looks only at the first characters, 1 and 9, so the string &quot;10&quot; is smaller even though the number 10 is larger. When one string is the beginning of another, as Gun is of Guntur, the longer string is greater. Program 1.19 applies membership and comparison to values entered by the user.</p>
+<div class="codebox" id="p1-19-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_1_19.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_1_19.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">address</span> <span class="o">=</span> <span class="s2">"12-5-34, MG Road, Vijayawada"</span>
+<span class="n">city</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the city to search: "</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"City found in address:"</span><span class="p">,</span> <span class="n">city</span> <span class="ow">in</span> <span class="n">address</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"PIN code missing:"</span><span class="p">,</span> <span class="s2">"520"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">address</span><span class="p">)</span>
+<span class="n">name1</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the first name: "</span><span class="p">)</span>
+<span class="n">name2</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the second name: "</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Names are equal:"</span><span class="p">,</span> <span class="n">name1</span> <span class="o">==</span> <span class="n">name2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"First name comes earlier:"</span><span class="p">,</span> <span class="n">name1</span> <span class="o">&lt;</span> <span class="n">name2</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_1_19.py" data-kind="main">address = &quot;12-5-34, MG Road, Vijayawada&quot;
+city = input(&quot;Enter the city to search: &quot;)
+print(&quot;City found in address:&quot;, city in address)
+print(&quot;PIN code missing:&quot;, &quot;520&quot; not in address)
+name1 = input(&quot;Enter the first name: &quot;)
+name2 = input(&quot;Enter the second name: &quot;)
+print(&quot;Names are equal:&quot;, name1 == name2)
+print(&quot;First name comes earlier:&quot;, name1 &lt; name2)</textarea><textarea class="stdin-default" hidden>Vijayawada
+Kiran
+Anil</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox"><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p1-19.png" alt="Output of Program 1.19" loading="lazy"><figcaption>Output of Program 1.19</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Enter the city to search: Vijayawada
+City found in address: True
+PIN code missing: True
+Enter the first name: Kiran
+Enter the second name: Anil
+Names are equal: False
+First name comes earlier: False</pre></details>
+<h3>How the program works</h3><p>The city Vijayawada occurs in the address, so in gives True. The PIN code prefix 520 does not occur anywhere in the address, so not in also gives True. Kiran and Anil are different strings, so == gives False. Since A comes before K in character order, Kiran is not smaller than Anil, and the last line shows False.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_1_19.py</code>. Open Command Prompt in that folder and type <code>python program_1_19.py</code>, or open the file in IDLE and press F5. Type each value after its prompt and press Enter.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p1-20">
+<p class="kicker">Program 1.20</p><h2>Program to Demonstrate Implicit Type Conversion</h2>
+<p class="intro">All four kinds of automatic numeric conversion take place in Program 1.20.</p>
+<div class="codebox" id="p1-20-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_1_20.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_1_20.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">quantity</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="n">price</span> <span class="o">=</span> <span class="mf">45.50</span>
+<span class="n">total</span> <span class="o">=</span> <span class="n">quantity</span> <span class="o">*</span> <span class="n">price</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Total:"</span><span class="p">,</span> <span class="n">total</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">total</span><span class="p">))</span>
+<span class="n">passed</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">count</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">+</span> <span class="n">passed</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Count:"</span><span class="p">,</span> <span class="n">count</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">count</span><span class="p">))</span>
+<span class="n">z</span> <span class="o">=</span> <span class="mi">5</span> <span class="o">+</span> <span class="p">(</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">3</span><span class="n">j</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Complex sum:"</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">z</span><span class="p">))</span>
+<span class="n">average</span> <span class="o">=</span> <span class="mi">240</span> <span class="o">/</span> <span class="mi">3</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Average:"</span><span class="p">,</span> <span class="n">average</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">average</span><span class="p">))</span>
+</code></pre><textarea class="src" hidden data-name="program_1_20.py" data-kind="main">quantity = 3
+price = 45.50
+total = quantity * price
+print(&quot;Total:&quot;, total, type(total))
+passed = True
+count = 10 + passed
+print(&quot;Count:&quot;, count, type(count))
+z = 5 + (2 + 3j)
+print(&quot;Complex sum:&quot;, z, type(z))
+average = 240 / 3
+print(&quot;Average:&quot;, average, type(average))</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p1-20.png" alt="Output of Program 1.20" loading="lazy"><figcaption>Output of Program 1.20</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Total: 136.5 &lt;class &#x27;float&#x27;&gt;
+Count: 11 &lt;class &#x27;int&#x27;&gt;
+Complex sum: (7+3j) &lt;class &#x27;complex&#x27;&gt;
+Average: 80.0 &lt;class &#x27;float&#x27;&gt;</pre></details>
+<h3>How the program works</h3><p>The integer 3 is converted to 3.0 before it is multiplied by 45.50, so the total is the float 136.5. Adding True to 10 treats True as 1, which gives the integer 11. When 5 is added to 2 + 3j, the integer becomes a complex number and the result is (7+3j). Although 240 is exactly divisible by 3, the / operator gives the float 80.0.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_1_20.py</code>. Open Command Prompt in that folder and type <code>python program_1_20.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p1-21">
+<p class="kicker">Program 1.21</p><h2>Program to Calculate the Percentage of Marks Using Explicit Type Conversion</h2>
+<p class="intro">Conversion of the string &quot;25&quot; gives the integer 25, but &quot;12.5&quot; cannot be read as a whole number, so Python reports a ValueError. Converting the integer 7 to a float gives 7.0. The result of bool(&quot;No&quot;) is True, because any non-empty string counts as true, whatever its words may mean. Explicit conversion is used most often with the values returned by input(), as in Program 1.21.</p>
+<div class="codebox" id="p1-21-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_1_21.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_1_21.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">name</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the student name: "</span><span class="p">)</span>
+<span class="n">total</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the total marks obtained: "</span><span class="p">)</span>
+<span class="n">max_marks</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the maximum marks: "</span><span class="p">)</span>
+<span class="n">percentage</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">total</span><span class="p">)</span> <span class="o">/</span> <span class="nb">int</span><span class="p">(</span><span class="n">max_marks</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Percentage:"</span><span class="p">,</span> <span class="n">percentage</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Whole number part:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">percentage</span><span class="p">))</span>
+<span class="n">report</span> <span class="o">=</span> <span class="n">name</span> <span class="o">+</span> <span class="s2">" scored "</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">percentage</span><span class="p">))</span> <span class="o">+</span> <span class="s2">" per cent"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">report</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_1_21.py" data-kind="main">name = input(&quot;Enter the student name: &quot;)
+total = input(&quot;Enter the total marks obtained: &quot;)
+max_marks = input(&quot;Enter the maximum marks: &quot;)
+percentage = float(total) / int(max_marks) * 100
+print(&quot;Percentage:&quot;, percentage)
+print(&quot;Whole number part:&quot;, int(percentage))
+report = name + &quot; scored &quot; + str(int(percentage)) + &quot; per cent&quot;
+print(report)</textarea><textarea class="stdin-default" hidden>Harika
+432.5
+500</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox"><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p1-21.png" alt="Output of Program 1.21" loading="lazy"><figcaption>Output of Program 1.21</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Enter the student name: Harika
+Enter the total marks obtained: 432.5
+Enter the maximum marks: 500
+Percentage: 86.5
+Whole number part: 86
+Harika scored 86 per cent</pre></details>
+<h3>How the program works</h3><p>All three values are read as strings. The string 432.5 contains a decimal point, so float() converts it to 432.5, while int() converts 500 to 500; the percentage is 432.5 ÷ 500 × 100 = 86.5. Applying int() to 86.5 keeps only the whole number part, 86. To build the final sentence with +, this integer is converted back into a string with str(), giving Harika scored 86 per cent.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_1_21.py</code>. Open Command Prompt in that folder and type <code>python program_1_21.py</code>, or open the file in IDLE and press F5. Type each value after its prompt and press Enter.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article>
+<nav class="pager"><span></span><a href="ch2.html">Chapter 2 &rarr;</a></nav></div></div></main>
+<footer class="foot"><div class="wrap">Appendix to <i>Python Programming</i> by Dr. Puneet Kumar. Programs tested with Python 3.13. The Run button uses <a href="https://pyodide.org" rel="noopener">Pyodide</a> (Python in the browser).</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

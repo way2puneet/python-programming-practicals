@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab Practical 7 · Python Programming Practicals</title>
+<meta name="description" content="Program to apply list methods: append(), extend(), insert(), remove(), pop(), sort().">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><span class="logo" aria-hidden="true">Py</span><span><b>Python Programming</b><small>Practical Companion</small></span></a>
+<button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<nav class="nav"><a href="index.html">Home</a><a href="chapters.html">Chapter Programs</a><a href="labs.html" class=on>Lab Practicals</a><a href="setup.html">Setup</a></nav></div></header>
+<main class="wrap"><div class="crumbs"><a href="index.html">Home</a> / <a href="labs.html">Lab Practicals</a> / Practical 7</div>
+<section class="hero small lab"><p class="kicker">Lab Practical 7 of 16</p><h1>Program to apply list methods: append(), extend(), insert(), remove(), pop(), sort().</h1>
+<p class="based">Based on Program 3.15 (Chapter 3)</p></section>
+<div class="labgrid">
+<section><h2>Aim</h2><p>To apply the list methods append(), extend(), insert(), remove(), pop() and sort() and observe how each one changes the list.</p></section>
+<section><h2>Concepts used</h2><ul><li>Mutable lists</li><li>List methods</li><li>Difference between append() and extend()</li><li>pop() returning the removed element</li></ul><p class="muted">This program needs no keyboard input.</p></section>
+<section class="wide"><h2>Logic</h2><ol><li>Create a list of fruits.</li><li>Add one item with append() and several items with extend().</li><li>Insert an item at a position with insert().</li><li>Remove an item by value with remove() and by index with pop().</li><li>Sort the list in ascending and descending order.</li></ol></section></div>
+<h2>Program</h2>
+<div class="codebox" id="lab07-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">list_methods.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="list_methods.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="c1"># Lab 7: List methods append(), extend(), insert(), remove(), pop(), sort()</span>
+<span class="n">fruits</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Mango"</span><span class="p">,</span> <span class="s2">"Banana"</span><span class="p">,</span> <span class="s2">"Guava"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Initial list       :"</span><span class="p">,</span> <span class="n">fruits</span><span class="p">)</span>
+
+<span class="n">fruits</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Apple"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After append()     :"</span><span class="p">,</span> <span class="n">fruits</span><span class="p">)</span>
+
+<span class="n">fruits</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="s2">"Papaya"</span><span class="p">,</span> <span class="s2">"Grapes"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After extend()     :"</span><span class="p">,</span> <span class="n">fruits</span><span class="p">)</span>
+
+<span class="n">fruits</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"Orange"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After insert(1,..) :"</span><span class="p">,</span> <span class="n">fruits</span><span class="p">)</span>
+
+<span class="n">fruits</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="s2">"Banana"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After remove()     :"</span><span class="p">,</span> <span class="n">fruits</span><span class="p">)</span>
+
+<span class="n">last</span> <span class="o">=</span> <span class="n">fruits</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"pop() removed      :"</span><span class="p">,</span> <span class="n">last</span><span class="p">)</span>
+<span class="n">second</span> <span class="o">=</span> <span class="n">fruits</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"pop(1) removed     :"</span><span class="p">,</span> <span class="n">second</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After pop()        :"</span><span class="p">,</span> <span class="n">fruits</span><span class="p">)</span>
+
+<span class="n">fruits</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After sort()       :"</span><span class="p">,</span> <span class="n">fruits</span><span class="p">)</span>
+<span class="n">fruits</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Descending order   :"</span><span class="p">,</span> <span class="n">fruits</span><span class="p">)</span>
+
+<span class="n">numbers</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+<span class="n">numbers</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"append([3, 4])     :"</span><span class="p">,</span> <span class="n">numbers</span><span class="p">,</span> <span class="s2">"length"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">numbers</span><span class="p">))</span>
+<span class="n">numbers</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+<span class="n">numbers</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"extend([3, 4])     :"</span><span class="p">,</span> <span class="n">numbers</span><span class="p">,</span> <span class="s2">"length"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">numbers</span><span class="p">))</span>
+</code></pre><textarea class="src" hidden data-name="list_methods.py" data-kind="main"># Lab 7: List methods append(), extend(), insert(), remove(), pop(), sort()
+fruits = [&quot;Mango&quot;, &quot;Banana&quot;, &quot;Guava&quot;]
+print(&quot;Initial list       :&quot;, fruits)
+
+fruits.append(&quot;Apple&quot;)
+print(&quot;After append()     :&quot;, fruits)
+
+fruits.extend([&quot;Papaya&quot;, &quot;Grapes&quot;])
+print(&quot;After extend()     :&quot;, fruits)
+
+fruits.insert(1, &quot;Orange&quot;)
+print(&quot;After insert(1,..) :&quot;, fruits)
+
+fruits.remove(&quot;Banana&quot;)
+print(&quot;After remove()     :&quot;, fruits)
+
+last = fruits.pop()
+print(&quot;pop() removed      :&quot;, last)
+second = fruits.pop(1)
+print(&quot;pop(1) removed     :&quot;, second)
+print(&quot;After pop()        :&quot;, fruits)
+
+fruits.sort()
+print(&quot;After sort()       :&quot;, fruits)
+fruits.sort(reverse=True)
+print(&quot;Descending order   :&quot;, fruits)
+
+numbers = [1, 2]
+numbers.append([3, 4])
+print(&quot;append([3, 4])     :&quot;, numbers, &quot;length&quot;, len(numbers))
+numbers = [1, 2]
+numbers.extend([3, 4])
+print(&quot;extend([3, 4])     :&quot;, numbers, &quot;length&quot;, len(numbers))
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h2>Output</h2><figure class="shot"><img src="img/lab07.png" alt="Output of Lab Practical 7" loading="lazy"><figcaption>Output of Lab Practical 7</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Initial list       : [&#x27;Mango&#x27;, &#x27;Banana&#x27;, &#x27;Guava&#x27;]
+After append()     : [&#x27;Mango&#x27;, &#x27;Banana&#x27;, &#x27;Guava&#x27;, &#x27;Apple&#x27;]
+After extend()     : [&#x27;Mango&#x27;, &#x27;Banana&#x27;, &#x27;Guava&#x27;, &#x27;Apple&#x27;, &#x27;Papaya&#x27;, &#x27;Grapes&#x27;]
+After insert(1,..) : [&#x27;Mango&#x27;, &#x27;Orange&#x27;, &#x27;Banana&#x27;, &#x27;Guava&#x27;, &#x27;Apple&#x27;, &#x27;Papaya&#x27;, &#x27;Grapes&#x27;]
+After remove()     : [&#x27;Mango&#x27;, &#x27;Orange&#x27;, &#x27;Guava&#x27;, &#x27;Apple&#x27;, &#x27;Papaya&#x27;, &#x27;Grapes&#x27;]
+pop() removed      : Grapes
+pop(1) removed     : Orange
+After pop()        : [&#x27;Mango&#x27;, &#x27;Guava&#x27;, &#x27;Apple&#x27;, &#x27;Papaya&#x27;]
+After sort()       : [&#x27;Apple&#x27;, &#x27;Guava&#x27;, &#x27;Mango&#x27;, &#x27;Papaya&#x27;]
+Descending order   : [&#x27;Papaya&#x27;, &#x27;Mango&#x27;, &#x27;Guava&#x27;, &#x27;Apple&#x27;]
+append([3, 4])     : [1, 2, [3, 4]] length 3
+extend([3, 4])     : [1, 2, 3, 4] length 4</pre></details>
+<h2>How it works</h2><p>append(&quot;Apple&quot;) adds one element at the end, while extend() adds each element of the given list separately. insert(1, &quot;Orange&quot;) places Orange before index 1. remove(&quot;Banana&quot;) deletes the first element whose value is Banana. pop() with no argument removes and returns the last element, Grapes, and pop(1) removes and returns the element at index 1, Orange. sort() arranges the remaining fruits alphabetically, and sort(reverse=True) arranges them in descending order. The last four lines show the key difference: append() adds the whole list [3, 4] as one element, whereas extend() adds 3 and 4 separately.</p>
+<h2>Running it on your computer</h2><p>Save the program as <code>list_methods.py</code>. Open Command Prompt in the same folder and type <code>python list_methods.py</code>, or open the file in IDLE and press <b>F5</b>.</p>
+<h2>Common mistakes</h2><ul><li>Using append() to join two lists and getting a nested list.</li><li>Calling remove() with a value that is not in the list; it raises ValueError.</li><li>Calling pop() on an empty list, which raises IndexError.</li></ul>
+<h2>Viva questions</h2><details class="qa"><summary>Which list method returns the removed element?</summary><p>pop().</p></details><details class="qa"><summary>How does insert(i, x) work?</summary><p>It inserts x before index i.</p></details><details class="qa"><summary>Difference between remove() and pop()?</summary><p>remove() deletes by value; pop() deletes by index and returns the element.</p></details>
+<nav class="pager"><a href="lab06.html">&larr; Practical 6</a><a href="lab08.html">Practical 8 &rarr;</a></nav></main>
+<footer class="foot"><div class="wrap">Appendix to <i>Python Programming</i> by Dr. Puneet Kumar. Programs tested with Python 3.13. The Run button uses <a href="https://pyodide.org" rel="noopener">Pyodide</a> (Python in the browser).</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

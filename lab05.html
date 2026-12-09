@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab Practical 5 · Python Programming Practicals</title>
+<meta name="description" content="Write a program to reverse the string, count vowels and words.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><span class="logo" aria-hidden="true">Py</span><span><b>Python Programming</b><small>Practical Companion</small></span></a>
+<button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<nav class="nav"><a href="index.html">Home</a><a href="chapters.html">Chapter Programs</a><a href="labs.html" class=on>Lab Practicals</a><a href="setup.html">Setup</a></nav></div></header>
+<main class="wrap"><div class="crumbs"><a href="index.html">Home</a> / <a href="labs.html">Lab Practicals</a> / Practical 5</div>
+<section class="hero small lab"><p class="kicker">Lab Practical 5 of 16</p><h1>Write a program to reverse the string, count vowels and words.</h1>
+<p class="based">Based on Program 2.14 and Program 3.8 (Chapter 2 and Chapter 3)</p></section>
+<div class="labgrid">
+<section><h2>Aim</h2><p>To reverse a string, count the vowels in it and count the number of words in it.</p></section>
+<section><h2>Concepts used</h2><ul><li>Slicing with a negative step [::-1]</li><li>for loop over a string</li><li>Membership operator in</li><li>split() and len()</li></ul><p class="muted">Input used for the output below: <code>Python makes programming simple and enjoyable</code></p></section>
+<section class="wide"><h2>Logic</h2><ol><li>Read a sentence from the user.</li><li>Reverse it with the slice [::-1].</li><li>Visit every character and add 1 to a counter when it is a vowel.</li><li>Split the sentence into words with split() and count them with len().</li><li>Also reverse the order of the words and check for a palindrome.</li></ol></section></div>
+<h2>Program</h2>
+<div class="codebox" id="lab05-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">reverse_count.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="reverse_count.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="c1"># Lab 5: Reverse a string, count vowels and words</span>
+<span class="n">sentence</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Enter a sentence: "</span><span class="p">)</span>
+
+<span class="n">reversed_text</span> <span class="o">=</span> <span class="n">sentence</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+
+<span class="n">vowels</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">sentence</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">ch</span> <span class="ow">in</span> <span class="s2">"aeiouAEIOU"</span><span class="p">:</span>
+        <span class="n">vowels</span> <span class="o">=</span> <span class="n">vowels</span> <span class="o">+</span> <span class="mi">1</span>
+
+<span class="n">words</span> <span class="o">=</span> <span class="n">sentence</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Reversed string   :"</span><span class="p">,</span> <span class="n">reversed_text</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Number of vowels  :"</span><span class="p">,</span> <span class="n">vowels</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Number of words   :"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">words</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Words in reverse  :"</span><span class="p">,</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">words</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Each word reversed:"</span><span class="p">,</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">w</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">words</span><span class="p">))</span>
+
+<span class="n">word</span> <span class="o">=</span> <span class="s2">"Malayalam"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="s2">"is a palindrome:"</span><span class="p">,</span> <span class="n">word</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="n">word</span><span class="o">.</span><span class="n">lower</span><span class="p">()[::</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+</code></pre><textarea class="src" hidden data-name="reverse_count.py" data-kind="main"># Lab 5: Reverse a string, count vowels and words
+sentence = input(&quot;Enter a sentence: &quot;)
+
+reversed_text = sentence[::-1]
+
+vowels = 0
+for ch in sentence:
+    if ch in &quot;aeiouAEIOU&quot;:
+        vowels = vowels + 1
+
+words = sentence.split()
+
+print(&quot;Reversed string   :&quot;, reversed_text)
+print(&quot;Number of vowels  :&quot;, vowels)
+print(&quot;Number of words   :&quot;, len(words))
+print(&quot;Words in reverse  :&quot;, &quot; &quot;.join(words[::-1]))
+print(&quot;Each word reversed:&quot;, &quot; &quot;.join(w[::-1] for w in words))
+
+word = &quot;Malayalam&quot;
+print(word, &quot;is a palindrome:&quot;, word.lower() == word.lower()[::-1])
+</textarea><textarea class="stdin-default" hidden>Python makes programming simple and enjoyable</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox"><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h2>Output</h2><figure class="shot"><img src="img/lab05.png" alt="Output of Lab Practical 5" loading="lazy"><figcaption>Output of Lab Practical 5</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Enter a sentence: Python makes programming simple and enjoyable
+Reversed string   : elbayojne dna elpmis gnimmargorp sekam nohtyP
+Number of vowels  : 13
+Number of words   : 6
+Words in reverse  : enjoyable and simple programming makes Python
+Each word reversed: nohtyP sekam gnimmargorp elpmis dna elbayojne
+Malayalam is a palindrome: True</pre></details>
+<h2>How it works</h2><p>The slice sentence[::-1] reads the string from the last character to the first, giving the reversed string. The loop visits each character and increases vowels whenever the character is found in &quot;aeiouAEIOU&quot;; the sentence has 13 vowels. split() without an argument breaks the sentence at spaces into a list of six words, so len(words) is 6. words[::-1] reverses the order of the words and &quot; &quot;.join() joins them with spaces. Finally, a word is a palindrome when it equals its own reverse; Malayalam satisfies this after converting to small letters.</p>
+<h2>Running it on your computer</h2><p>Save the program as <code>reverse_count.py</code>. Open Command Prompt in the same folder and type <code>python reverse_count.py</code>, or open the file in IDLE and press <b>F5</b>. Type each value after its prompt and press Enter. Type a sentence in the Input box (one line) before pressing Run.</p>
+<h2>Common mistakes</h2><ul><li>Counting only small vowels; capital letters such as A and E must be included.</li><li>Using split(&quot; &quot;), which creates empty words when there are two spaces together.</li><li>Writing sentence.reverse(); strings have no reverse() method.</li></ul>
+<h2>Viva questions</h2><details class="qa"><summary>How do you reverse a string in Python?</summary><p>With the slice s[::-1].</p></details><details class="qa"><summary>What does split() without an argument do?</summary><p>Splits at any run of whitespace and ignores extra spaces.</p></details><details class="qa"><summary>Why can a list be reversed with reverse() but not a string?</summary><p>A list is mutable; a string is immutable and has no reverse() method.</p></details>
+<nav class="pager"><a href="lab04.html">&larr; Practical 4</a><a href="lab06.html">Practical 6 &rarr;</a></nav></main>
+<footer class="foot"><div class="wrap">Appendix to <i>Python Programming</i> by Dr. Puneet Kumar. Programs tested with Python 3.13. The Run button uses <a href="https://pyodide.org" rel="noopener">Pyodide</a> (Python in the browser).</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

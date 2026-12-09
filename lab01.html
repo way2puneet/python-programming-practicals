@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab Practical 1 · Python Programming Practicals</title>
+<meta name="description" content="Display a welcome message using print().">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><span class="logo" aria-hidden="true">Py</span><span><b>Python Programming</b><small>Practical Companion</small></span></a>
+<button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<nav class="nav"><a href="index.html">Home</a><a href="chapters.html">Chapter Programs</a><a href="labs.html" class=on>Lab Practicals</a><a href="setup.html">Setup</a></nav></div></header>
+<main class="wrap"><div class="crumbs"><a href="index.html">Home</a> / <a href="labs.html">Lab Practicals</a> / Practical 1</div>
+<section class="hero small lab"><p class="kicker">Lab Practical 1 of 16</p><h1>Display a welcome message using print().</h1>
+<p class="based">Based on Program 1.1 and Program 1.6 (Chapter 1)</p></section>
+<div class="labgrid">
+<section><h2>Aim</h2><p>To display a welcome message on the screen with the print() function and to control its layout with the sep and end parameters.</p></section>
+<section><h2>Concepts used</h2><ul><li>print() function</li><li>String literals</li><li>Escape sequences \n and \t</li><li>sep and end parameters</li><li>String repetition with *</li></ul><p class="muted">This program needs no keyboard input.</p></section>
+<section class="wide"><h2>Logic</h2><ol><li>Print a border line made by repeating the = character.</li><li>Print the welcome message and the name of the college.</li><li>Use sep to join several values with a chosen separator.</li><li>Use end to keep the next output on the same line.</li><li>Use \n and \t to start a new line and to leave a tab space.</li></ol></section></div>
+<h2>Program</h2>
+<div class="codebox" id="lab01-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">welcome.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="welcome.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="c1"># Lab 1: Display a welcome message using print()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">40</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Welcome to Python Programming"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Government Degree College, Guntur"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">40</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Course"</span><span class="p">,</span> <span class="s2">"BCA"</span><span class="p">,</span> <span class="s2">"Semester IV"</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">" | "</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Lab session starts"</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">" ... "</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"now!"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Subject:</span><span class="se">\t</span><span class="s2">Python</span><span class="se">\n</span><span class="s2">Lab No.:</span><span class="se">\t</span><span class="s2">1"</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="welcome.py" data-kind="main"># Lab 1: Display a welcome message using print()
+print(&quot;=&quot; * 40)
+print(&quot;Welcome to Python Programming&quot;)
+print(&quot;Government Degree College, Guntur&quot;)
+print(&quot;=&quot; * 40)
+print(&quot;Course&quot;, &quot;BCA&quot;, &quot;Semester IV&quot;, sep=&quot; | &quot;)
+print(&quot;Lab session starts&quot;, end=&quot; ... &quot;)
+print(&quot;now!&quot;)
+print(&quot;Subject:\tPython\nLab No.:\t1&quot;)
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h2>Output</h2><figure class="shot"><img src="img/lab01.png" alt="Output of Lab Practical 1" loading="lazy"><figcaption>Output of Lab Practical 1</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">========================================
+Welcome to Python Programming
+Government Degree College, Guntur
+========================================
+Course | BCA | Semester IV
+Lab session starts ... now!
+Subject:	Python
+Lab No.:	1</pre></details>
+<h2>How it works</h2><p>The expression &quot;=&quot; * 40 repeats the = sign forty times and draws a border above and below the message. Each ordinary print() call displays its text and then moves to a new line. In the sixth line, sep=&quot; | &quot; places a vertical bar between the three values instead of the usual single space. In the seventh line, end=&quot; ... &quot; replaces the usual new line, so the word now! printed by the next statement appears on the same line. In the last statement, \t inserts a tab after each label and \n starts the second label on a new line.</p>
+<h2>Running it on your computer</h2><p>Save the program as <code>welcome.py</code>. Open Command Prompt in the same folder and type <code>python welcome.py</code>, or open the file in IDLE and press <b>F5</b>.</p>
+<h2>Common mistakes</h2><ul><li>Writing print &quot;Welcome&quot; without parentheses; Python 3 reports a SyntaxError.</li><li>Typing a capital P in Print(); Python names are case-sensitive, so Print is not defined.</li><li>Forgetting the closing quotation mark, which gives an unterminated string literal error.</li></ul>
+<h2>Viva questions</h2><details class="qa"><summary>What does the sep parameter of print() do?</summary><p>It is the string placed between the values; its default is a single space.</p></details><details class="qa"><summary>What is the default value of end?</summary><p>The new line character \n, so the next print() starts on a new line.</p></details><details class="qa"><summary>Which escape sequence inserts a tab?</summary><p>\t inserts a horizontal tab.</p></details>
+<nav class="pager"><a href="labs.html">&larr; All practicals</a><a href="lab02.html">Practical 2 &rarr;</a></nav></main>
+<footer class="foot"><div class="wrap">Appendix to <i>Python Programming</i> by Dr. Puneet Kumar. Programs tested with Python 3.13. The Run button uses <a href="https://pyodide.org" rel="noopener">Pyodide</a> (Python in the browser).</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

@@ -1,0 +1,1432 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 4: Functions and Modules · Python Programming Practicals</title>
+<meta name="description" content="Programs 4.1 to 4.34 of Chapter 4, Functions and Modules, with code, output and Run button.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><span class="logo" aria-hidden="true">Py</span><span><b>Python Programming</b><small>Practical Companion</small></span></a>
+<button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<nav class="nav"><a href="index.html">Home</a><a href="chapters.html" class=on>Chapter Programs</a><a href="labs.html">Lab Practicals</a><a href="setup.html">Setup</a></nav></div></header>
+<main class="wrap"><div class="crumbs" id="top"><a href="index.html">Home</a> / <a href="chapters.html">Chapter Programs</a> / Chapter 4</div>
+<section class="hero small"><p class="kicker">Chapter 4 &middot; 34 programs</p><h1>Functions and Modules</h1>
+<p>Every program of Chapter 4 with its code, the real output and a Run button. Programs 4.1 to 4.34.</p></section>
+<div class="layout"><aside class="toc"><details open><summary>Programs in this chapter</summary><ol><li><a href="#p4-1"><b>4.1</b> Define a Function with a Docstring</a></li><li><a href="#p4-2"><b>4.2</b> Show the Flow of Control during a Function Call</a></li><li><a href="#p4-3"><b>4.3</b> Call a Function Many Times with Different Arguments</a></li><li><a href="#p4-4"><b>4.4</b> Call One Function from Another Function</a></li><li><a href="#p4-5"><b>4.5</b> Show That a Local Variable Cannot Be Used outside Its Function</a></li><li><a href="#p4-6"><b>4.6</b> Read Global Variables inside a Function</a></li><li><a href="#p4-7"><b>4.7</b> Use a Variable with the Same Name inside and outside a Function</a></li><li><a href="#p4-8"><b>4.8</b> Change a Global Variable Using the global Keyword</a></li><li><a href="#p4-9"><b>4.9</b> Show the Error Caused by Changing a Global Variable without global</a></li><li><a href="#p4-10"><b>4.10</b> Compare the Lifetime of a Local and a Global Variable</a></li><li><a href="#p4-11"><b>4.11</b> Return the Percentage of Marks from a Function</a></li><li><a href="#p4-12"><b>4.12</b> Return Multiple Values from a Function</a></li><li><a href="#p4-13"><b>4.13</b> Show Multiple return Statements and a Function That Returns None</a></li><li><a href="#p4-14"><b>4.14</b> Show Required Arguments</a></li><li><a href="#p4-15"><b>4.15</b> Show Keyword Arguments</a></li><li><a href="#p4-16"><b>4.16</b> Show Default Arguments</a></li><li><a href="#p4-17"><b>4.17</b> Show Arbitrary Positional Arguments Using *args</a></li><li><a href="#p4-18"><b>4.18</b> Show Arbitrary Keyword Arguments Using **kwargs</a></li><li><a href="#p4-19"><b>4.19</b> Create and Call Lambda Functions</a></li><li><a href="#p4-20"><b>4.20</b> Use Lambda Functions with map(), filter() and sorted()</a></li><li><a href="#p4-21"><b>4.21</b> Find the Factorial of a Number Using Recursion</a></li><li><a href="#p4-22"><b>4.22</b> Print the Fibonacci Series Using Recursion</a></li><li><a href="#p4-23"><b>4.23</b> Find the Sum of Digits of a Number Using Recursion</a></li><li><a href="#p4-24"><b>4.24</b> Use the math Module with the import Statement</a></li><li><a href="#p4-25"><b>4.25</b> Import Selected Names Using from...import</a></li><li><a href="#p4-26"><b>4.26</b> Import a Module and a Function with an Alias</a></li><li><a href="#p4-27"><b>4.27</b> Import and Use a User-Defined Module</a></li><li><a href="#p4-28"><b>4.28</b> Show the Use of __name__ in a Module</a></li><li><a href="#p4-29"><b>4.29</b> Import Modules from a User-Defined Package</a></li><li><a href="#p4-30"><b>4.30</b> Use Several Standard Library Modules</a></li><li><a href="#p4-31"><b>4.31</b> Show the Use of the globals() Function</a></li><li><a href="#p4-32"><b>4.32</b> Show the Use of the locals() Function</a></li><li><a href="#p4-33"><b>4.33</b> Show Function Redefinition</a></li><li><a href="#p4-34"><b>4.34</b> Show That Python Does Not Support Function Overloading</a></li></ol></details></aside>
+<div class="main"><article class="prog" id="p4-1">
+<p class="kicker">Program 4.1</p><h2>Program to Define a Function with a Docstring</h2>
+<p class="intro">Writing a function definition only creates the function; the statements inside the body are not executed at that moment. They are executed only when the function is called by writing its name followed by parentheses, as the last but one line of Program 4.1 does.</p>
+<div class="codebox" id="p4-1-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_4_1.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_4_1.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">show_college</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Display the name and city of the college."""</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Government Degree College"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Guntur, Andhra Pradesh"</span><span class="p">)</span>
+
+<span class="n">show_college</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">show_college</span><span class="o">.</span><span class="vm">__doc__</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_4_1.py" data-kind="main">def show_college():
+    &quot;&quot;&quot;Display the name and city of the college.&quot;&quot;&quot;
+    print(&quot;Government Degree College&quot;)
+    print(&quot;Guntur, Andhra Pradesh&quot;)
+
+show_college()
+print(show_college.__doc__)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-1.png" alt="Output of Program 4.1" loading="lazy"><figcaption>Output of Program 4.1</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Government Degree College
+Guntur, Andhra Pradesh
+Display the name and city of the college.</pre></details>
+<h3>How the program works</h3><p>Lines 1 to 4 define the function show_college(), but nothing is printed while they are read. The call show_college() executes the two print() statements in the body, which produce the first two lines of the output. The last statement prints the __doc__ attribute of the function, so the docstring &quot;Display the name and city of the college.&quot; appears as the third line.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_4_1.py</code>. Open Command Prompt in that folder and type <code>python program_4_1.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p4-2">
+<p class="kicker">Program 4.2</p><h2>Program to Show the Flow of Control during a Function Call</h2>
+<p class="intro">Fig. 4.3 shows these steps for the function used in Program 4.2. Printed messages before, inside and after the function make the movement of control visible in the output.</p>
+<div class="codebox" id="p4-2-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_4_2.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_4_2.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">greet</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Inside the function"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Welcome,"</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Program starts"</span><span class="p">)</span>
+<span class="n">greet</span><span class="p">(</span><span class="s2">"Ravi"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Program ends"</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_4_2.py" data-kind="main">def greet(name):
+    print(&quot;Inside the function&quot;)
+    print(&quot;Welcome,&quot;, name)
+
+print(&quot;Program starts&quot;)
+greet(&quot;Ravi&quot;)
+print(&quot;Program ends&quot;)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-2.png" alt="Output of Program 4.2" loading="lazy"><figcaption>Output of Program 4.2</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Program starts
+Inside the function
+Welcome, Ravi
+Program ends</pre></details>
+<h3>How the program works</h3><p>Python first reads the definition of greet() without executing it, so the first line printed comes from print(&quot;Program starts&quot;). The call greet(&quot;Ravi&quot;) gives the value &quot;Ravi&quot; to the parameter name and sends control into the body, which prints &quot;Inside the function&quot; and &quot;Welcome, Ravi&quot;. Control then comes back to the main program, and the last statement prints &quot;Program ends&quot;.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_4_2.py</code>. Open Command Prompt in that folder and type <code>python program_4_2.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p4-3">
+<p class="kicker">Program 4.3</p><h2>Program to Call a Function Many Times with Different Arguments</h2>
+<p class="intro">The main benefit of a function is that it can be called as many times as needed, with different arguments in each call. Program 4.3 uses one function to find the floor area of three rooms of a hostel.</p>
+<div class="codebox" id="p4-3-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_4_3.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_4_3.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">room_area</span><span class="p">(</span><span class="n">length</span><span class="p">,</span> <span class="n">breadth</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Room of"</span><span class="p">,</span> <span class="n">length</span><span class="p">,</span> <span class="s2">"ft x"</span><span class="p">,</span> <span class="n">breadth</span><span class="p">,</span> <span class="s2">"ft has area"</span><span class="p">,</span> <span class="n">length</span> <span class="o">*</span> <span class="n">breadth</span><span class="p">,</span> <span class="s2">"sq. ft"</span><span class="p">)</span>
+
+<span class="n">room_area</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="n">room_area</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span>
+<span class="n">room_area</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">14</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_4_3.py" data-kind="main">def room_area(length, breadth):
+    print(&quot;Room of&quot;, length, &quot;ft x&quot;, breadth, &quot;ft has area&quot;, length * breadth, &quot;sq. ft&quot;)
+
+room_area(12, 10)
+room_area(15, 12)
+room_area(20, 14)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-3.png" alt="Output of Program 4.3" loading="lazy"><figcaption>Output of Program 4.3</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Room of 12 ft x 10 ft has area 120 sq. ft
+Room of 15 ft x 12 ft has area 180 sq. ft
+Room of 20 ft x 14 ft has area 280 sq. ft</pre></details>
+<h3>How the program works</h3><p>Each of the three calls runs the same body with a new pair of values. In the first call, length is 12 and breadth is 10, so the area printed is 120; the second and third calls give 15 × 12 = 180 and 20 × 14 = 280. Only one print() statement is written, yet three lines appear in the output.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_4_3.py</code>. Open Command Prompt in that folder and type <code>python program_4_3.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p4-4">
+<p class="kicker">Program 4.4</p><h2>Program to Call One Function from Another Function</h2>
+<p class="intro">A function can also call another function from inside its body. When the inner function finishes, control returns to the statement after the call inside the outer function, and the outer function continues from there. Program 4.4 prints a fee receipt in which the border line is drawn by a separate function.</p>
+<div class="codebox" id="p4-4-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_4_4.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_4_4.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">print_line</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">30</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">print_receipt</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">fee</span><span class="p">):</span>
+    <span class="n">print_line</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Student  :"</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Fee paid : ₹"</span><span class="p">,</span> <span class="n">fee</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
+    <span class="n">print_line</span><span class="p">()</span>
+
+<span class="n">print_receipt</span><span class="p">(</span><span class="s2">"Lakshmi"</span><span class="p">,</span> <span class="mi">15000</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_4_4.py" data-kind="main">def print_line():
+    print(&quot;-&quot; * 30)
+
+def print_receipt(name, fee):
+    print_line()
+    print(&quot;Student  :&quot;, name)
+    print(&quot;Fee paid : ₹&quot;, fee, sep=&quot;&quot;)
+    print_line()
+
+print_receipt(&quot;Lakshmi&quot;, 15000)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-4.png" alt="Output of Program 4.4" loading="lazy"><figcaption>Output of Program 4.4</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">------------------------------
+Student  : Lakshmi
+Fee paid : ₹15000
+------------------------------</pre></details>
+<h3>How the program works</h3><p>The main program makes only one call, print_receipt(&quot;Lakshmi&quot;, 15000). Inside print_receipt(), the first statement calls print_line(), which prints a row of 30 hyphens, and control then returns to print the student&#x27;s name and the fee of ₹15,000. The last statement of print_receipt() calls print_line() a second time, which draws the lower border.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_4_4.py</code>. Open Command Prompt in that folder and type <code>python program_4_4.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p4-5">
+<p class="kicker">Program 4.5</p><h2>Program to Show That a Local Variable Cannot Be Used outside Its Function</h2>
+<p class="intro">Any attempt to use a local variable outside its function produces a NameError, as Program 4.5 shows. The program file is named local_scope.py, and the file name appears in the error report.</p>
+<div class="codebox" id="p4-5-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">local_scope.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="local_scope.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">calculate_fee</span><span class="p">():</span>
+    <span class="n">tuition</span> <span class="o">=</span> <span class="mi">12000</span>
+    <span class="n">library</span> <span class="o">=</span> <span class="mi">1500</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Total fee inside the function: ₹"</span><span class="p">,</span> <span class="n">tuition</span> <span class="o">+</span> <span class="n">library</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
+
+<span class="n">calculate_fee</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tuition</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="local_scope.py" data-kind="main">def calculate_fee():
+    tuition = 12000
+    library = 1500
+    print(&quot;Total fee inside the function: ₹&quot;, tuition + library, sep=&quot;&quot;)
+
+calculate_fee()
+print(tuition)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-5.png" alt="Output of Program 4.5" loading="lazy"><figcaption>Output of Program 4.5</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Total fee inside the function: ₹13500
+Traceback (most recent call last):
+  File &quot;local_scope.py&quot;, line 7, in &lt;module&gt;
+    print(tuition)
+          ^^^^^^^
+NameError: name &#x27;tuition&#x27; is not defined</pre></details>
+<h3>How the program works</h3><p>Inside calculate_fee(), the local variables tuition and library hold 12000 and 1500, and their sum, ₹13,500, is printed as the first line. After the call ends, line 7 tries to print tuition from the main program. That name does not exist outside the function, so Python reports a NameError and points to line 7.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>local_scope.py</code>. Open Command Prompt in that folder and type <code>python local_scope.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p4-6">
+<p class="kicker">Program 4.6</p><h2>Program to Read Global Variables inside a Function</h2>
+<p class="intro">A global variable is a variable that is created outside all functions, in the main part of the program, and can be read anywhere in the program, including inside the functions. Global variables are commonly used for values that several functions need, such as the name of a college or a fixed rate of interest.</p>
+<div class="codebox" id="p4-6-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_4_6.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_4_6.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">college</span> <span class="o">=</span> <span class="s2">"Andhra Degree College"</span>
+<span class="n">city</span> <span class="o">=</span> <span class="s2">"Visakhapatnam"</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">show_details</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"College:"</span><span class="p">,</span> <span class="n">college</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"City   :"</span><span class="p">,</span> <span class="n">city</span><span class="p">)</span>
+
+<span class="n">show_details</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Outside the function, city ="</span><span class="p">,</span> <span class="n">city</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_4_6.py" data-kind="main">college = &quot;Andhra Degree College&quot;
+city = &quot;Visakhapatnam&quot;
+
+def show_details():
+    print(&quot;College:&quot;, college)
+    print(&quot;City   :&quot;, city)
+
+show_details()
+print(&quot;Outside the function, city =&quot;, city)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-6.png" alt="Output of Program 4.6" loading="lazy"><figcaption>Output of Program 4.6</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">College: Andhra Degree College
+City   : Visakhapatnam
+Outside the function, city = Visakhapatnam</pre></details>
+<h3>How the program works</h3><p>The variables college and city are created outside the function, so they are global. The function show_details() has no variables of its own, and it reads both global variables to print the first two lines. In the main program, the final print() uses the same global variable city.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_4_6.py</code>. Open Command Prompt in that folder and type <code>python program_4_6.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p4-7">
+<p class="kicker">Program 4.7</p><h2>Program to Use a Variable with the Same Name inside and outside a Function</h2>
+<p class="intro">A function may also contain a local variable that has the same name as a global variable. Assignment inside a function always creates a local variable unless Python is told otherwise. As a result, the local variable hides the global variable inside that function, and the global variable outside remains unchanged.</p>
+<div class="codebox" id="p4-7-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_4_7.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_4_7.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">city</span> <span class="o">=</span> <span class="s2">"Vijayawada"</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">change_city</span><span class="p">():</span>
+    <span class="n">city</span> <span class="o">=</span> <span class="s2">"Tirupati"</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Inside the function :"</span><span class="p">,</span> <span class="n">city</span><span class="p">)</span>
+
+<span class="n">change_city</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Outside the function:"</span><span class="p">,</span> <span class="n">city</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_4_7.py" data-kind="main">city = &quot;Vijayawada&quot;
+
+def change_city():
+    city = &quot;Tirupati&quot;
+    print(&quot;Inside the function :&quot;, city)
+
+change_city()
+print(&quot;Outside the function:&quot;, city)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-7.png" alt="Output of Program 4.7" loading="lazy"><figcaption>Output of Program 4.7</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Inside the function : Tirupati
+Outside the function: Vijayawada</pre></details>
+<h3>How the program works</h3><p>The statement city = &quot;Tirupati&quot; inside change_city() creates a new local variable named city, so the function prints &quot;Tirupati&quot;. Two variables named city exist at that moment, one local and one global. Once the function ends, its local variable disappears, and the main program prints the global value &quot;Vijayawada&quot;, which was never changed.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_4_7.py</code>. Open Command Prompt in that folder and type <code>python program_4_7.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p4-8">
+<p class="kicker">Program 4.8</p><h2>Program to Change a Global Variable Using the global Keyword</h2>
+<p class="intro">When a function must change the value of a global variable, the variable is declared with the keyword global inside the function before it is used. The global keyword tells Python that the name refers to the global variable, so that an assignment changes the global variable instead of creating a local one. The syntax is:</p>
+<div class="codebox" id="p4-8-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_4_8.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_4_8.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">balance</span> <span class="o">=</span> <span class="mi">5000</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">deposit</span><span class="p">(</span><span class="n">amount</span><span class="p">):</span>
+    <span class="k">global</span> <span class="n">balance</span>
+    <span class="n">balance</span> <span class="o">=</span> <span class="n">balance</span> <span class="o">+</span> <span class="n">amount</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Deposited ₹"</span><span class="p">,</span> <span class="n">amount</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
+
+<span class="n">deposit</span><span class="p">(</span><span class="mi">2000</span><span class="p">)</span>
+<span class="n">deposit</span><span class="p">(</span><span class="mi">1500</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Final balance: ₹"</span><span class="p">,</span> <span class="n">balance</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_4_8.py" data-kind="main">balance = 5000
+
+def deposit(amount):
+    global balance
+    balance = balance + amount
+    print(&quot;Deposited ₹&quot;, amount, sep=&quot;&quot;)
+
+deposit(2000)
+deposit(1500)
+print(&quot;Final balance: ₹&quot;, balance, sep=&quot;&quot;)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-8.png" alt="Output of Program 4.8" loading="lazy"><figcaption>Output of Program 4.8</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Deposited ₹2000
+Deposited ₹1500
+Final balance: ₹8500</pre></details>
+<h3>How the program works</h3><p>The statement global balance makes balance inside deposit() refer to the global variable. The first call adds ₹2,000 to ₹5,000, and the second call adds ₹1,500 to the new value of ₹7,000. The main program therefore prints a final balance of ₹8,500.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_4_8.py</code>. Open Command Prompt in that folder and type <code>python program_4_8.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p4-9">
+<p class="kicker">Program 4.9</p><h2>Program to Show the Error Caused by Changing a Global Variable without global</h2>
+<p class="intro">If the global statement is left out and the function assigns a new value to a variable that it also reads, Python treats the variable as local for the whole function body. The variable is then read on the right side of the assignment before any local value has been given to it, and Program 4.9 (saved as unbound_error.py) shows the error that results.</p>
+<div class="codebox" id="p4-9-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">unbound_error.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="unbound_error.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">balance</span> <span class="o">=</span> <span class="mi">5000</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">withdraw</span><span class="p">(</span><span class="n">amount</span><span class="p">):</span>
+    <span class="n">balance</span> <span class="o">=</span> <span class="n">balance</span> <span class="o">-</span> <span class="n">amount</span>
+
+<span class="n">withdraw</span><span class="p">(</span><span class="mi">1000</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="unbound_error.py" data-kind="main">balance = 5000
+
+def withdraw(amount):
+    balance = balance - amount
+
+withdraw(1000)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-9.png" alt="Output of Program 4.9" loading="lazy"><figcaption>Output of Program 4.9</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Traceback (most recent call last):
+  File &quot;unbound_error.py&quot;, line 6, in &lt;module&gt;
+    withdraw(1000)
+    ~~~~~~~~^^^^^^
+  File &quot;unbound_error.py&quot;, line 4, in withdraw
+    balance = balance - amount
+              ^^^^^^^
+UnboundLocalError: cannot access local variable &#x27;balance&#x27; where it is not associated with a value</pre></details>
+<h3>How the program works</h3><p>Because balance is assigned inside withdraw(), Python decides that balance is a local variable of the function. When line 4 tries to calculate balance - amount, the local balance has no value yet, so Python stops with an UnboundLocalError. The traceback lists the call on line 6 first and then line 4 inside withdraw(), where the error actually occurred. In older versions of Python 3, the last line of this message is worded as &quot;local variable &#x27;balance&#x27; referenced before assignment&quot;.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>unbound_error.py</code>. Open Command Prompt in that folder and type <code>python unbound_error.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p4-10">
+<p class="kicker">Program 4.10</p><h2>Program to Compare the Lifetime of a Local and a Global Variable</h2>
+<p class="intro">Since a local variable is destroyed at the end of every call, it does not remember its value from one call to the next. Each call starts with a fresh set of local variables. A global variable, on the other hand, keeps its value between calls, as Program 4.10 shows.</p>
+<div class="codebox" id="p4-10-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_4_10.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_4_10.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">total_calls</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">visit</span><span class="p">():</span>
+    <span class="k">global</span> <span class="n">total_calls</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="n">count</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="n">total_calls</span> <span class="o">=</span> <span class="n">total_calls</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Local count ="</span><span class="p">,</span> <span class="n">count</span><span class="p">,</span> <span class="s2">"   Global total_calls ="</span><span class="p">,</span> <span class="n">total_calls</span><span class="p">)</span>
+
+<span class="n">visit</span><span class="p">()</span>
+<span class="n">visit</span><span class="p">()</span>
+<span class="n">visit</span><span class="p">()</span>
+</code></pre><textarea class="src" hidden data-name="program_4_10.py" data-kind="main">total_calls = 0
+
+def visit():
+    global total_calls
+    count = 0
+    count = count + 1
+    total_calls = total_calls + 1
+    print(&quot;Local count =&quot;, count, &quot;   Global total_calls =&quot;, total_calls)
+
+visit()
+visit()
+visit()</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-10.png" alt="Output of Program 4.10" loading="lazy"><figcaption>Output of Program 4.10</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Local count = 1    Global total_calls = 1
+Local count = 1    Global total_calls = 2
+Local count = 1    Global total_calls = 3</pre></details>
+<h3>How the program works</h3><p>In every call, the local variable count is created again with the value 0 and increased to 1, so the local count printed is always 1. The global variable total_calls is created only once, before the first call, and is never destroyed between calls. Its value therefore grows from 1 to 2 to 3 across the three calls.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_4_10.py</code>. Open Command Prompt in that folder and type <code>python program_4_10.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p4-11">
+<p class="kicker">Program 4.11</p><h2>Program to Return the Percentage of Marks from a Function</h2>
+<p class="intro">The expression after return is evaluated, and its value takes the place of the function call in the calling statement. The returned value can then be stored in a variable, printed, or used in a larger expression, as Program 4.11 shows.</p>
+<div class="codebox" id="p4-11-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_4_11.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_4_11.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">percentage</span><span class="p">(</span><span class="n">obtained</span><span class="p">,</span> <span class="n">maximum</span><span class="p">):</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">obtained</span> <span class="o">/</span> <span class="n">maximum</span> <span class="o">*</span> <span class="mi">100</span>
+    <span class="k">return</span> <span class="n">result</span>
+
+<span class="n">p</span> <span class="o">=</span> <span class="n">percentage</span><span class="p">(</span><span class="mi">432</span><span class="p">,</span> <span class="mi">600</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Percentage of Ravi  :"</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Percentage of Sita  :"</span><span class="p">,</span> <span class="n">percentage</span><span class="p">(</span><span class="mi">510</span><span class="p">,</span> <span class="mi">600</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Average of the two  :"</span><span class="p">,</span> <span class="p">(</span><span class="n">p</span> <span class="o">+</span> <span class="n">percentage</span><span class="p">(</span><span class="mi">510</span><span class="p">,</span> <span class="mi">600</span><span class="p">))</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_4_11.py" data-kind="main">def percentage(obtained, maximum):
+    result = obtained / maximum * 100
+    return result
+
+p = percentage(432, 600)
+print(&quot;Percentage of Ravi  :&quot;, p)
+print(&quot;Percentage of Sita  :&quot;, percentage(510, 600))
+print(&quot;Average of the two  :&quot;, (p + percentage(510, 600)) / 2)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-11.png" alt="Output of Program 4.11" loading="lazy"><figcaption>Output of Program 4.11</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Percentage of Ravi  : 72.0
+Percentage of Sita  : 85.0
+Average of the two  : 78.5</pre></details>
+<h3>How the program works</h3><p>The call percentage(432, 600) calculates 432 / 600 × 100 = 72.0 and returns it, and the value is stored in p. The second print() uses the call directly as an argument, so 510 / 600 × 100 = 85.0 is printed without being stored. The third line uses the returned values inside an arithmetic expression, and (72.0 + 85.0) / 2 gives 78.5.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_4_11.py</code>. Open Command Prompt in that folder and type <code>python program_4_11.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p4-12">
+<p class="kicker">Program 4.12</p><h2>Program to Return Multiple Values from a Function</h2>
+<p class="intro">A function can return more than one value by writing the values after return, separated by commas. Python packs these values into a single tuple and returns the tuple. The caller may keep the tuple as it is or unpack it into separate variables in one assignment.</p>
+<div class="codebox" id="p4-12-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_4_12.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_4_12.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">analyse</span><span class="p">(</span><span class="n">marks</span><span class="p">):</span>
+    <span class="n">highest</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">marks</span><span class="p">)</span>
+    <span class="n">lowest</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">marks</span><span class="p">)</span>
+    <span class="n">average</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">marks</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">marks</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">highest</span><span class="p">,</span> <span class="n">lowest</span><span class="p">,</span> <span class="n">average</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="n">analyse</span><span class="p">([</span><span class="mi">78</span><span class="p">,</span> <span class="mi">65</span><span class="p">,</span> <span class="mi">92</span><span class="p">,</span> <span class="mi">54</span><span class="p">,</span> <span class="mi">81</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Returned value:"</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Type          :"</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">result</span><span class="p">))</span>
+
+<span class="n">high</span><span class="p">,</span> <span class="n">low</span><span class="p">,</span> <span class="n">avg</span> <span class="o">=</span> <span class="n">analyse</span><span class="p">([</span><span class="mi">78</span><span class="p">,</span> <span class="mi">65</span><span class="p">,</span> <span class="mi">92</span><span class="p">,</span> <span class="mi">54</span><span class="p">,</span> <span class="mi">81</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Highest ="</span><span class="p">,</span> <span class="n">high</span><span class="p">,</span> <span class="s2">" Lowest ="</span><span class="p">,</span> <span class="n">low</span><span class="p">,</span> <span class="s2">" Average ="</span><span class="p">,</span> <span class="n">avg</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_4_12.py" data-kind="main">def analyse(marks):
+    highest = max(marks)
+    lowest = min(marks)
+    average = sum(marks) / len(marks)
+    return highest, lowest, average
+
+result = analyse([78, 65, 92, 54, 81])
+print(&quot;Returned value:&quot;, result)
+print(&quot;Type          :&quot;, type(result))
+
+high, low, avg = analyse([78, 65, 92, 54, 81])
+print(&quot;Highest =&quot;, high, &quot; Lowest =&quot;, low, &quot; Average =&quot;, avg)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-12.png" alt="Output of Program 4.12" loading="lazy"><figcaption>Output of Program 4.12</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Returned value: (92, 54, 74.0)
+Type          : &lt;class &#x27;tuple&#x27;&gt;
+Highest = 92  Lowest = 54  Average = 74.0</pre></details>
+<h3>How the program works</h3><p>For the marks 78, 65, 92, 54 and 81, the function finds the highest mark 92, the lowest mark 54 and the average 370 / 5 = 74.0. When the result is stored in one variable, the first two lines show that the three values arrive together as the tuple (92, 54, 74.0). The second call unpacks the tuple into high, low and avg, which are printed separately on the last line.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_4_12.py</code>. Open Command Prompt in that folder and type <code>python program_4_12.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p4-13">
+<p class="kicker">Program 4.13</p><h2>Program to Show Multiple return Statements and a Function That Returns None</h2>
+<p class="intro">A function may contain more than one return statement, usually in different branches of an if statement. The first return that is executed ends the function at once, and any statements after it in that call are skipped. When a function has no return statement, or reaches a return written without an expression, it returns the special value None, which means &quot;no value&quot;.</p>
+<div class="codebox" id="p4-13-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_4_13.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_4_13.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">grade</span><span class="p">(</span><span class="n">marks</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">marks</span> <span class="o">&gt;=</span> <span class="mi">75</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"Distinction"</span>
+    <span class="k">if</span> <span class="n">marks</span> <span class="o">&gt;=</span> <span class="mi">60</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"First Class"</span>
+    <span class="k">if</span> <span class="n">marks</span> <span class="o">&gt;=</span> <span class="mi">50</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"Second Class"</span>
+    <span class="k">return</span> <span class="s2">"Fail"</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">show_message</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Hello,"</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">grade</span><span class="p">(</span><span class="mi">82</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">grade</span><span class="p">(</span><span class="mi">64</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">grade</span><span class="p">(</span><span class="mi">41</span><span class="p">))</span>
+
+<span class="n">value</span> <span class="o">=</span> <span class="n">show_message</span><span class="p">(</span><span class="s2">"Anil"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Value returned by show_message():"</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_4_13.py" data-kind="main">def grade(marks):
+    if marks &gt;= 75:
+        return &quot;Distinction&quot;
+    if marks &gt;= 60:
+        return &quot;First Class&quot;
+    if marks &gt;= 50:
+        return &quot;Second Class&quot;
+    return &quot;Fail&quot;
+
+def show_message(name):
+    print(&quot;Hello,&quot;, name)
+
+print(grade(82))
+print(grade(64))
+print(grade(41))
+
+value = show_message(&quot;Anil&quot;)
+print(&quot;Value returned by show_message():&quot;, value)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-13.png" alt="Output of Program 4.13" loading="lazy"><figcaption>Output of Program 4.13</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Distinction
+First Class
+Fail
+Hello, Anil
+Value returned by show_message(): None</pre></details>
+<h3>How the program works</h3><p>For 82 marks, the first condition is true, so grade() returns &quot;Distinction&quot; and the remaining tests are never checked. For 64 marks, the second return is reached, and for 41 marks no condition is true, so the last return gives &quot;Fail&quot;. The function show_message() prints &quot;Hello, Anil&quot; but has no return statement, so the value stored in value and printed on the last line is None.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_4_13.py</code>. Open Command Prompt in that folder and type <code>python program_4_13.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p4-14">
+<p class="kicker">Program 4.14</p><h2>Program to Show Required Arguments</h2>
+<p class="intro">Required arguments are arguments that must be passed to a function in the same number and in the same order as the parameters in the function definition. They are also called positional arguments, because the first argument goes to the first parameter, the second argument goes to the second parameter, and so on. If a required argument is missing, Python stops with a TypeError. Program 4.14, saved as ticket_fare.py, shows a correct call followed by a call with a missing argument.</p>
+<div class="codebox" id="p4-14-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">ticket_fare.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="ticket_fare.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">ticket_fare</span><span class="p">(</span><span class="n">distance</span><span class="p">,</span> <span class="n">rate</span><span class="p">):</span>
+    <span class="n">fare</span> <span class="o">=</span> <span class="n">distance</span> <span class="o">*</span> <span class="n">rate</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Distance:"</span><span class="p">,</span> <span class="n">distance</span><span class="p">,</span> <span class="s2">"km  Rate: ₹"</span><span class="p">,</span> <span class="n">rate</span><span class="p">,</span> <span class="s2">"per km  Fare: ₹"</span><span class="p">,</span> <span class="n">fare</span><span class="p">)</span>
+
+<span class="n">ticket_fare</span><span class="p">(</span><span class="mi">350</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">ticket_fare</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="ticket_fare.py" data-kind="main">def ticket_fare(distance, rate):
+    fare = distance * rate
+    print(&quot;Distance:&quot;, distance, &quot;km  Rate: ₹&quot;, rate, &quot;per km  Fare: ₹&quot;, fare)
+
+ticket_fare(350, 2)
+ticket_fare(2)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-14.png" alt="Output of Program 4.14" loading="lazy"><figcaption>Output of Program 4.14</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Distance: 350 km  Rate: ₹ 2 per km  Fare: ₹ 700
+Traceback (most recent call last):
+  File &quot;ticket_fare.py&quot;, line 6, in &lt;module&gt;
+    ticket_fare(2)
+    ~~~~~~~~~~~^^^
+TypeError: ticket_fare() missing 1 required positional argument: &#x27;rate&#x27;</pre></details>
+<h3>How the program works</h3><p>In the first call, 350 goes to distance and 2 goes to rate by position, and the fare of 350 × 2 = ₹700 is printed. The second call supplies only one value, which is given to distance. Nothing is left for rate, so Python reports that one required positional argument, rate, is missing.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>ticket_fare.py</code>. Open Command Prompt in that folder and type <code>python ticket_fare.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p4-15">
+<p class="kicker">Program 4.15</p><h2>Program to Show Keyword Arguments</h2>
+<p class="intro">Keyword arguments are arguments passed in the form parameter_name=value, so that each value is matched with a parameter by its name instead of its position. Since the name identifies the parameter, keyword arguments may be written in any order. They also make a call easier to read, because the meaning of each value is visible in the call itself.</p>
+<div class="codebox" id="p4-15-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_4_15.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_4_15.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">student_info</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">roll_no</span><span class="p">,</span> <span class="n">city</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Name:"</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="s2">"| Roll No:"</span><span class="p">,</span> <span class="n">roll_no</span><span class="p">,</span> <span class="s2">"| City:"</span><span class="p">,</span> <span class="n">city</span><span class="p">)</span>
+
+<span class="n">student_info</span><span class="p">(</span><span class="s2">"Kiran"</span><span class="p">,</span> <span class="mi">101</span><span class="p">,</span> <span class="s2">"Guntur"</span><span class="p">)</span>
+<span class="n">student_info</span><span class="p">(</span><span class="n">roll_no</span><span class="o">=</span><span class="mi">102</span><span class="p">,</span> <span class="n">city</span><span class="o">=</span><span class="s2">"Tirupati"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Meena"</span><span class="p">)</span>
+<span class="n">student_info</span><span class="p">(</span><span class="s2">"Rahul"</span><span class="p">,</span> <span class="n">city</span><span class="o">=</span><span class="s2">"Chennai"</span><span class="p">,</span> <span class="n">roll_no</span><span class="o">=</span><span class="mi">103</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_4_15.py" data-kind="main">def student_info(name, roll_no, city):
+    print(&quot;Name:&quot;, name, &quot;| Roll No:&quot;, roll_no, &quot;| City:&quot;, city)
+
+student_info(&quot;Kiran&quot;, 101, &quot;Guntur&quot;)
+student_info(roll_no=102, city=&quot;Tirupati&quot;, name=&quot;Meena&quot;)
+student_info(&quot;Rahul&quot;, city=&quot;Chennai&quot;, roll_no=103)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-15.png" alt="Output of Program 4.15" loading="lazy"><figcaption>Output of Program 4.15</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Name: Kiran | Roll No: 101 | City: Guntur
+Name: Meena | Roll No: 102 | City: Tirupati
+Name: Rahul | Roll No: 103 | City: Chennai</pre></details>
+<h3>How the program works</h3><p>The first call passes all three values by position. In the second call, every value is passed by name in a different order, yet &quot;Meena&quot;, 102 and &quot;Tirupati&quot; still reach name, roll_no and city correctly. The third call mixes both forms: &quot;Rahul&quot; goes to name by position, and the other two values are matched by name.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_4_15.py</code>. Open Command Prompt in that folder and type <code>python program_4_15.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p4-16">
+<p class="kicker">Program 4.16</p><h2>Program to Show Default Arguments</h2>
+<p class="intro">A default argument is a parameter that is given a value in the function definition, in the form parameter=value, so that the call may leave it out. When the call supplies a value for such a parameter, the supplied value is used; when the call leaves it out, the default value is used. Default arguments are useful when a parameter has one common value, such as a standard rate of interest or the usual coach class of a train ticket.</p>
+<div class="codebox" id="p4-16-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_4_16.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_4_16.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">simple_interest</span><span class="p">(</span><span class="n">principal</span><span class="p">,</span> <span class="n">years</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="mf">7.5</span><span class="p">):</span>
+    <span class="n">interest</span> <span class="o">=</span> <span class="n">principal</span> <span class="o">*</span> <span class="n">years</span> <span class="o">*</span> <span class="n">rate</span> <span class="o">/</span> <span class="mi">100</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Principal ="</span><span class="p">,</span> <span class="n">principal</span><span class="p">,</span> <span class="s2">" Years ="</span><span class="p">,</span> <span class="n">years</span><span class="p">,</span> <span class="s2">" Rate ="</span><span class="p">,</span> <span class="n">rate</span><span class="p">,</span> <span class="s2">" Interest ="</span><span class="p">,</span> <span class="n">interest</span><span class="p">)</span>
+
+<span class="n">simple_interest</span><span class="p">(</span><span class="mi">50000</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">simple_interest</span><span class="p">(</span><span class="mi">50000</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">9</span><span class="p">)</span>
+<span class="n">simple_interest</span><span class="p">(</span><span class="mi">80000</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_4_16.py" data-kind="main">def simple_interest(principal, years, rate=7.5):
+    interest = principal * years * rate / 100
+    print(&quot;Principal =&quot;, principal, &quot; Years =&quot;, years, &quot; Rate =&quot;, rate, &quot; Interest =&quot;, interest)
+
+simple_interest(50000, 2)
+simple_interest(50000, 2, 9)
+simple_interest(80000, 3, rate=6)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-16.png" alt="Output of Program 4.16" loading="lazy"><figcaption>Output of Program 4.16</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Principal = 50000  Years = 2  Rate = 7.5  Interest = 7500.0
+Principal = 50000  Years = 2  Rate = 9  Interest = 9000.0
+Principal = 80000  Years = 3  Rate = 6  Interest = 14400.0</pre></details>
+<h3>How the program works</h3><p>The first call gives no rate, so the default rate of 7.5 is used and the interest on ₹50,000 for 2 years is 50000 × 2 × 7.5 / 100 = 7500.0. Supplying 9 as the third argument in the next call replaces the default and gives 9000.0. In the third call, the rate is supplied as the keyword argument rate=6, and the interest on ₹80,000 for 3 years is 14400.0.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_4_16.py</code>. Open Command Prompt in that folder and type <code>python program_4_16.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p4-17">
+<p class="kicker">Program 4.17</p><h2>Program to Show Arbitrary Positional Arguments Using *args</h2>
+<p class="intro">A parameter written with one asterisk before its name, such as *marks, collects all the extra positional arguments of a call into a tuple. By common practice the parameter is often named *args, but any valid name may follow the asterisk. Inside the function, the parameter is used as an ordinary tuple, without the asterisk.</p>
+<div class="codebox" id="p4-17-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_4_17.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_4_17.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">total_marks</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="o">*</span><span class="n">marks</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Name:"</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Marks received as:"</span><span class="p">,</span> <span class="n">marks</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Total:"</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">marks</span><span class="p">),</span> <span class="s2">" Subjects:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">marks</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">()</span>
+
+<span class="n">total_marks</span><span class="p">(</span><span class="s2">"Priya"</span><span class="p">,</span> <span class="mi">78</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span>
+<span class="n">total_marks</span><span class="p">(</span><span class="s2">"Suresh"</span><span class="p">,</span> <span class="mi">66</span><span class="p">,</span> <span class="mi">72</span><span class="p">,</span> <span class="mi">58</span><span class="p">,</span> <span class="mi">81</span><span class="p">,</span> <span class="mi">69</span><span class="p">)</span>
+<span class="n">total_marks</span><span class="p">(</span><span class="s2">"Asha"</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_4_17.py" data-kind="main">def total_marks(name, *marks):
+    print(&quot;Name:&quot;, name)
+    print(&quot;Marks received as:&quot;, marks)
+    print(&quot;Total:&quot;, sum(marks), &quot; Subjects:&quot;, len(marks))
+    print()
+
+total_marks(&quot;Priya&quot;, 78, 85, 90)
+total_marks(&quot;Suresh&quot;, 66, 72, 58, 81, 69)
+total_marks(&quot;Asha&quot;)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-17.png" alt="Output of Program 4.17" loading="lazy"><figcaption>Output of Program 4.17</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Name: Priya
+Marks received as: (78, 85, 90)
+Total: 253  Subjects: 3
+
+Name: Suresh
+Marks received as: (66, 72, 58, 81, 69)
+Total: 346  Subjects: 5
+
+Name: Asha
+Marks received as: ()
+Total: 0  Subjects: 0</pre></details>
+<h3>How the program works</h3><p>In each call, the first argument goes to the ordinary parameter name, and all the remaining values are collected into the tuple marks. Priya&#x27;s three marks form the tuple (78, 85, 90) with a total of 253, and Suresh&#x27;s five marks total 346. Asha&#x27;s call has no extra values, so marks is the empty tuple (), and both the total and the number of subjects are 0. The empty print() at the end of the function prints the blank line that separates the records.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_4_17.py</code>. Open Command Prompt in that folder and type <code>python program_4_17.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p4-18">
+<p class="kicker">Program 4.18</p><h2>Program to Show Arbitrary Keyword Arguments Using **kwargs</h2>
+<p class="intro">A parameter written with two asterisks before its name, such as **details, collects all the extra keyword arguments of a call into a dictionary. Each keyword becomes a key of the dictionary, and the value written after the equals sign becomes the value of that key. By common practice the parameter is often named **kwargs, short for keyword arguments.</p>
+<div class="codebox" id="p4-18-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_4_18.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_4_18.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">employee</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">details</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Employee:"</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Details received as:"</span><span class="p">,</span> <span class="n">details</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">details</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"  "</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="s2">"="</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+
+<span class="n">employee</span><span class="p">(</span><span class="s2">"Ramesh"</span><span class="p">,</span> <span class="n">dept</span><span class="o">=</span><span class="s2">"Accounts"</span><span class="p">,</span> <span class="n">city</span><span class="o">=</span><span class="s2">"Vijayawada"</span><span class="p">,</span> <span class="n">salary</span><span class="o">=</span><span class="mi">42000</span><span class="p">)</span>
+<span class="n">employee</span><span class="p">(</span><span class="s2">"Divya"</span><span class="p">,</span> <span class="n">dept</span><span class="o">=</span><span class="s2">"Sales"</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_4_18.py" data-kind="main">def employee(name, **details):
+    print(&quot;Employee:&quot;, name)
+    print(&quot;Details received as:&quot;, details)
+    for key, value in details.items():
+        print(&quot;  &quot;, key, &quot;=&quot;, value)
+
+employee(&quot;Ramesh&quot;, dept=&quot;Accounts&quot;, city=&quot;Vijayawada&quot;, salary=42000)
+employee(&quot;Divya&quot;, dept=&quot;Sales&quot;)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-18.png" alt="Output of Program 4.18" loading="lazy"><figcaption>Output of Program 4.18</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Employee: Ramesh
+Details received as: {&#x27;dept&#x27;: &#x27;Accounts&#x27;, &#x27;city&#x27;: &#x27;Vijayawada&#x27;, &#x27;salary&#x27;: 42000}
+   dept = Accounts
+   city = Vijayawada
+   salary = 42000
+Employee: Divya
+Details received as: {&#x27;dept&#x27;: &#x27;Sales&#x27;}
+   dept = Sales</pre></details>
+<h3>How the program works</h3><p>The first argument of each call goes to name, and every keyword argument after it is stored in the dictionary details. For Ramesh, the three keywords dept, city and salary become three key-value pairs, and the for loop prints each pair on its own line. Divya&#x27;s call has only one keyword argument, so the dictionary holds one pair.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_4_18.py</code>. Open Command Prompt in that folder and type <code>python program_4_18.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p4-19">
+<p class="kicker">Program 4.19</p><h2>Program to Create and Call Lambda Functions</h2>
+<p class="intro">The parameters are written after the keyword lambda and separated by commas, and the expression after the colon is evaluated and returned automatically when the function is called. No return keyword is written. Such a function can be stored in a variable and called through that variable, or it can be written and called at the same place.</p>
+<div class="codebox" id="p4-19-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_4_19.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_4_19.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">square</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="o">*</span> <span class="n">x</span>
+<span class="n">add</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span>
+<span class="n">is_even</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">n</span><span class="p">:</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Square of 9      :"</span><span class="p">,</span> <span class="n">square</span><span class="p">(</span><span class="mi">9</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Sum of 25 and 17 :"</span><span class="p">,</span> <span class="n">add</span><span class="p">(</span><span class="mi">25</span><span class="p">,</span> <span class="mi">17</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Is 14 even?      :"</span><span class="p">,</span> <span class="n">is_even</span><span class="p">(</span><span class="mi">14</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Cube of 4        :"</span><span class="p">,</span> <span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="o">**</span> <span class="mi">3</span><span class="p">)(</span><span class="mi">4</span><span class="p">))</span>
+</code></pre><textarea class="src" hidden data-name="program_4_19.py" data-kind="main">square = lambda x: x * x
+add = lambda a, b: a + b
+is_even = lambda n: n % 2 == 0
+
+print(&quot;Square of 9      :&quot;, square(9))
+print(&quot;Sum of 25 and 17 :&quot;, add(25, 17))
+print(&quot;Is 14 even?      :&quot;, is_even(14))
+print(&quot;Cube of 4        :&quot;, (lambda x: x ** 3)(4))</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-19.png" alt="Output of Program 4.19" loading="lazy"><figcaption>Output of Program 4.19</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Square of 9      : 81
+Sum of 25 and 17 : 42
+Is 14 even?      : True
+Cube of 4        : 64</pre></details>
+<h3>How the program works</h3><p>The variable square refers to a lambda function with one parameter, so square(9) returns 9 × 9 = 81. The lambda stored in add takes two parameters and returns 42 for 25 and 17, while is_even(14) evaluates 14 % 2 == 0 and returns True. On the last line, a lambda function is written inside parentheses and called at once with the argument 4, giving 4³ = 64.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_4_19.py</code>. Open Command Prompt in that folder and type <code>python program_4_19.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p4-20">
+<p class="kicker">Program 4.20</p><h2>Program to Use Lambda Functions with map(), filter() and sorted()</h2>
+<p class="intro">sorted(sequence, key=function): returns a new sorted list in which the items are arranged according to the value that the key function returns for each item.</p>
+<div class="codebox" id="p4-20-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_4_20.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_4_20.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">prices</span> <span class="o">=</span> <span class="p">[</span><span class="mi">120</span><span class="p">,</span> <span class="mi">450</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">999</span><span class="p">,</span> <span class="mi">300</span><span class="p">]</span>
+<span class="n">with_gst</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">p</span> <span class="o">*</span> <span class="mf">1.18</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">prices</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Prices with 18</span><span class="si">% G</span><span class="s2">ST:"</span><span class="p">,</span> <span class="n">with_gst</span><span class="p">)</span>
+
+<span class="n">marks</span> <span class="o">=</span> <span class="p">[</span><span class="mi">45</span><span class="p">,</span> <span class="mi">78</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">66</span><span class="p">,</span> <span class="mi">28</span><span class="p">]</span>
+<span class="n">passed</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">filter</span><span class="p">(</span><span class="k">lambda</span> <span class="n">m</span><span class="p">:</span> <span class="n">m</span> <span class="o">&gt;=</span> <span class="mi">40</span><span class="p">,</span> <span class="n">marks</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Marks of students who passed:"</span><span class="p">,</span> <span class="n">passed</span><span class="p">)</span>
+
+<span class="n">students</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"Ravi"</span><span class="p">,</span> <span class="mi">72</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Sita"</span><span class="p">,</span> <span class="mi">85</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Arjun"</span><span class="p">,</span> <span class="mi">64</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Meena"</span><span class="p">,</span> <span class="mi">91</span><span class="p">)]</span>
+<span class="n">by_marks</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">students</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">s</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Sorted by marks:"</span><span class="p">,</span> <span class="n">by_marks</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Sorted by name :"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">students</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="n">s</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+</code></pre><textarea class="src" hidden data-name="program_4_20.py" data-kind="main">prices = [120, 450, 80, 999, 300]
+with_gst = list(map(lambda p: round(p * 1.18, 2), prices))
+print(&quot;Prices with 18% GST:&quot;, with_gst)
+
+marks = [45, 78, 32, 90, 66, 28]
+passed = list(filter(lambda m: m &gt;= 40, marks))
+print(&quot;Marks of students who passed:&quot;, passed)
+
+students = [(&quot;Ravi&quot;, 72), (&quot;Sita&quot;, 85), (&quot;Arjun&quot;, 64), (&quot;Meena&quot;, 91)]
+by_marks = sorted(students, key=lambda s: s[1])
+print(&quot;Sorted by marks:&quot;, by_marks)
+print(&quot;Sorted by name :&quot;, sorted(students, key=lambda s: s[0]))</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-20.png" alt="Output of Program 4.20" loading="lazy"><figcaption>Output of Program 4.20</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Prices with 18% GST: [141.6, 531.0, 94.4, 1178.82, 354.0]
+Marks of students who passed: [45, 78, 90, 66]
+Sorted by marks: [(&#x27;Arjun&#x27;, 64), (&#x27;Ravi&#x27;, 72), (&#x27;Sita&#x27;, 85), (&#x27;Meena&#x27;, 91)]
+Sorted by name : [(&#x27;Arjun&#x27;, 64), (&#x27;Meena&#x27;, 91), (&#x27;Ravi&#x27;, 72), (&#x27;Sita&#x27;, 85)]</pre></details>
+<h3>How the program works</h3><p>With map(), each price is multiplied by 1.18 and rounded to two decimal places, so ₹120 becomes ₹141.6 and ₹999 becomes ₹1,178.82. With filter(), only the marks for which m &gt;= 40 is true are kept, and 32 and 28 are dropped. In the two sorted() calls, the key lambda picks the second item (the marks) or the first item (the name) of each tuple, so the list is arranged in increasing order of marks the first time and in alphabetical order of names the second time.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_4_20.py</code>. Open Command Prompt in that folder and type <code>python program_4_20.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p4-21">
+<p class="kicker">Program 4.21</p><h2>Program to Find the Factorial of a Number Using Recursion</h2>
+<p class="intro">The factorial of a number shows both parts clearly. The factorial of n, written n!, is the product 1 × 2 × 3 × … × n, so 4! = 4 × 3 × 2 × 1 = 24. The same definition can be written in terms of a smaller factorial: n! = n × (n − 1)!, with 0! = 1 and 1! = 1. The second form is the base case and the first form is the recursive case.</p>
+<div class="codebox" id="p4-21-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_4_21.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_4_21.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">factorial</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">n</span> <span class="o">*</span> <span class="n">factorial</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">number</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">10</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Factorial of"</span><span class="p">,</span> <span class="n">number</span><span class="p">,</span> <span class="s2">"="</span><span class="p">,</span> <span class="n">factorial</span><span class="p">(</span><span class="n">number</span><span class="p">))</span>
+</code></pre><textarea class="src" hidden data-name="program_4_21.py" data-kind="main">def factorial(n):
+    if n == 0 or n == 1:
+        return 1
+    return n * factorial(n - 1)
+
+for number in [0, 1, 4, 6, 10]:
+    print(&quot;Factorial of&quot;, number, &quot;=&quot;, factorial(number))</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-21.png" alt="Output of Program 4.21" loading="lazy"><figcaption>Output of Program 4.21</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Factorial of 0 = 1
+Factorial of 1 = 1
+Factorial of 4 = 24
+Factorial of 6 = 720
+Factorial of 10 = 3628800</pre></details>
+<h3>How the program works</h3><p>For 0 and 1, the base case is true and 1 is returned at once. For 4, the function returns 4 × factorial(3), and the chain of calls continues until factorial(1) returns 1; the waiting multiplications then give 2, 6 and finally 24. In the same way, 6! = 720 and 10! = 3628800.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_4_21.py</code>. Open Command Prompt in that folder and type <code>python program_4_21.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p4-22">
+<p class="kicker">Program 4.22</p><h2>Program to Print the Fibonacci Series Using Recursion</h2>
+<p class="intro">The Fibonacci series is a series of numbers in which the first two terms are 0 and 1 and every later term is the sum of the two terms before it: 0, 1, 1, 2, 3, 5, 8, and so on. The nth term can therefore be defined recursively as fib(n) = fib(n − 1) + fib(n − 2), with fib(0) = 0 and fib(1) = 1 as the two base cases.</p>
+<div class="codebox" id="p4-22-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_4_22.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_4_22.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">fibonacci</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">0</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">fibonacci</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="n">fibonacci</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)</span>
+
+<span class="n">terms</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"First"</span><span class="p">,</span> <span class="n">terms</span><span class="p">,</span> <span class="s2">"terms of the Fibonacci series:"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">terms</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">fibonacci</span><span class="p">(</span><span class="n">i</span><span class="p">),</span> <span class="n">end</span><span class="o">=</span><span class="s2">" "</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+</code></pre><textarea class="src" hidden data-name="program_4_22.py" data-kind="main">def fibonacci(n):
+    if n == 0:
+        return 0
+    if n == 1:
+        return 1
+    return fibonacci(n - 1) + fibonacci(n - 2)
+
+terms = 10
+print(&quot;First&quot;, terms, &quot;terms of the Fibonacci series:&quot;)
+for i in range(terms):
+    print(fibonacci(i), end=&quot; &quot;)
+print()</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-22.png" alt="Output of Program 4.22" loading="lazy"><figcaption>Output of Program 4.22</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">First 10 terms of the Fibonacci series:
+0 1 1 2 3 5 8 13 21 34 </pre></details>
+<h3>How the program works</h3><p>The for loop calls fibonacci() for i = 0 to 9. The calls for 0 and 1 return the base values 0 and 1 directly, and each later call adds the two previous terms, so fibonacci(2) = 1 + 0 = 1, fibonacci(3) = 1 + 1 = 2, and so on up to fibonacci(9) = 21 + 13 = 34. Because end=&quot; &quot; is used, the ten terms appear on one line separated by spaces.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_4_22.py</code>. Open Command Prompt in that folder and type <code>python program_4_22.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p4-23">
+<p class="kicker">Program 4.23</p><h2>Program to Find the Sum of Digits of a Number Using Recursion</h2>
+<p class="intro">The sum of the digits of a number can also be found recursively. The last digit of a number n is n % 10, and the number without its last digit is n // 10. Thus the sum of the digits of 4521 is 1 plus the sum of the digits of 452, and a single-digit number is its own sum, which serves as the base case.</p>
+<div class="codebox" id="p4-23-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_4_23.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_4_23.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">sum_of_digits</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">n</span>
+    <span class="k">return</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">10</span> <span class="o">+</span> <span class="n">sum_of_digits</span><span class="p">(</span><span class="n">n</span> <span class="o">//</span> <span class="mi">10</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">number</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">4521</span><span class="p">,</span> <span class="mi">98765</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Sum of digits of"</span><span class="p">,</span> <span class="n">number</span><span class="p">,</span> <span class="s2">"="</span><span class="p">,</span> <span class="n">sum_of_digits</span><span class="p">(</span><span class="n">number</span><span class="p">))</span>
+</code></pre><textarea class="src" hidden data-name="program_4_23.py" data-kind="main">def sum_of_digits(n):
+    if n &lt; 10:
+        return n
+    return n % 10 + sum_of_digits(n // 10)
+
+for number in [7, 4521, 98765]:
+    print(&quot;Sum of digits of&quot;, number, &quot;=&quot;, sum_of_digits(number))</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-23.png" alt="Output of Program 4.23" loading="lazy"><figcaption>Output of Program 4.23</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Sum of digits of 7 = 7
+Sum of digits of 4521 = 12
+Sum of digits of 98765 = 35</pre></details>
+<h3>How the program works</h3><p>Since 7 has only one digit, the base case returns 7 directly. For 4521, the calls produce 1 + sum_of_digits(452), then 2 + sum_of_digits(45), then 5 + sum_of_digits(4), and the base case returns 4, so the total is 1 + 2 + 5 + 4 = 12. For 98765, the digits 5, 6, 7, 8 and 9 add up to 35.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_4_23.py</code>. Open Command Prompt in that folder and type <code>python program_4_23.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p4-24">
+<p class="kicker">Program 4.24</p><h2>Program to Use the math Module with the import Statement</h2>
+<p class="intro">The math module of the standard library provides mathematical functions and constants. Program 4.24 imports the module and uses some of its common functions.</p>
+<div class="codebox" id="p4-24-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_4_24.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_4_24.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="n">radius</span> <span class="o">=</span> <span class="mi">7</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Value of pi        :"</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Area of circle     :"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">radius</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Square root of 144 :"</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">144</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"5 to the power 3   :"</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Factorial of 5     :"</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">factorial</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Ceil of 4.2        :"</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="mf">4.2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Floor of 4.8       :"</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="mf">4.8</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"GCD of 36 and 60   :"</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">gcd</span><span class="p">(</span><span class="mi">36</span><span class="p">,</span> <span class="mi">60</span><span class="p">))</span>
+</code></pre><textarea class="src" hidden data-name="program_4_24.py" data-kind="main">import math
+
+radius = 7
+print(&quot;Value of pi        :&quot;, math.pi)
+print(&quot;Area of circle     :&quot;, round(math.pi * radius ** 2, 2))
+print(&quot;Square root of 144 :&quot;, math.sqrt(144))
+print(&quot;5 to the power 3   :&quot;, math.pow(5, 3))
+print(&quot;Factorial of 5     :&quot;, math.factorial(5))
+print(&quot;Ceil of 4.2        :&quot;, math.ceil(4.2))
+print(&quot;Floor of 4.8       :&quot;, math.floor(4.8))
+print(&quot;GCD of 36 and 60   :&quot;, math.gcd(36, 60))</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-24.png" alt="Output of Program 4.24" loading="lazy"><figcaption>Output of Program 4.24</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Value of pi        : 3.141592653589793
+Area of circle     : 153.94
+Square root of 144 : 12.0
+5 to the power 3   : 125.0
+Factorial of 5     : 120
+Ceil of 4.2        : 5
+Floor of 4.8       : 4
+GCD of 36 and 60   : 12</pre></details>
+<h3>How the program works</h3><p>After import math, every item of the module is reached through the prefix math.. The constant math.pi gives the value of π, and the area of a circle of radius 7 is π × 49 ≈ 153.94. The functions sqrt() and pow() return floating-point results 12.0 and 125.0, factorial(5) gives 120, ceil() rounds 4.2 up to 5, floor() rounds 4.8 down to 4, and gcd() gives 12 as the greatest common divisor of 36 and 60.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_4_24.py</code>. Open Command Prompt in that folder and type <code>python program_4_24.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p4-25">
+<p class="kicker">Program 4.25</p><h2>Program to Import Selected Names Using from...import</h2>
+<p class="intro">The from...import statement imports only selected names from a module directly into the program, so that they can be used without the module name and the dot. It is written as follows:</p>
+<div class="codebox" id="p4-25-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_4_25.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_4_25.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">sqrt</span><span class="p">,</span> <span class="n">pi</span><span class="p">,</span> <span class="n">factorial</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Square root of 81 :"</span><span class="p">,</span> <span class="n">sqrt</span><span class="p">(</span><span class="mi">81</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Circumference of a circle of radius 5:"</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">pi</span> <span class="o">*</span> <span class="mi">5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Factorial of 6    :"</span><span class="p">,</span> <span class="n">factorial</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+</code></pre><textarea class="src" hidden data-name="program_4_25.py" data-kind="main">from math import sqrt, pi, factorial
+
+print(&quot;Square root of 81 :&quot;, sqrt(81))
+print(&quot;Circumference of a circle of radius 5:&quot;, 2 * pi * 5)
+print(&quot;Factorial of 6    :&quot;, factorial(6))</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-25.png" alt="Output of Program 4.25" loading="lazy"><figcaption>Output of Program 4.25</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Square root of 81 : 9.0
+Circumference of a circle of radius 5: 31.41592653589793
+Factorial of 6    : 720</pre></details>
+<h3>How the program works</h3><p>The statement from math import sqrt, pi, factorial brings these three names directly into the program. They are therefore written as sqrt(81), pi and factorial(6) without the math. prefix, giving 9.0, a circumference of 2 × π × 5 ≈ 31.4159, and 720. Other names of the module, such as math.ceil, are not imported by this statement.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_4_25.py</code>. Open Command Prompt in that folder and type <code>python program_4_25.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p4-26">
+<p class="kicker">Program 4.26</p><h2>Program to Import a Module and a Function with an Alias</h2>
+<p class="intro">An alias is a short alternative name given to a module or to an imported item at the time of import, using the keyword as. Aliases are used when a module name is long, when it is used very often, or when two imported items would otherwise have the same name. Both forms of an alias use the keyword as:</p>
+<div class="codebox" id="p4-26-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_4_26.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_4_26.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">m</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">sqrt</span> <span class="k">as</span> <span class="n">square_root</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Using alias m      :"</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">625</span><span class="p">),</span> <span class="n">m</span><span class="o">.</span><span class="n">pi</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Using square_root():"</span><span class="p">,</span> <span class="n">square_root</span><span class="p">(</span><span class="mi">625</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Hypotenuse of 3, 4 :"</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+</code></pre><textarea class="src" hidden data-name="program_4_26.py" data-kind="main">import math as m
+from math import sqrt as square_root
+
+print(&quot;Using alias m      :&quot;, m.sqrt(625), m.pi)
+print(&quot;Using square_root():&quot;, square_root(625))
+print(&quot;Hypotenuse of 3, 4 :&quot;, m.hypot(3, 4))</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-26.png" alt="Output of Program 4.26" loading="lazy"><figcaption>Output of Program 4.26</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Using alias m      : 25.0 3.141592653589793
+Using square_root(): 25.0
+Hypotenuse of 3, 4 : 5.0</pre></details>
+<h3>How the program works</h3><p>The first statement makes m the alias of the math module, so m.sqrt(625) returns 25.0 and m.pi gives the value of π. The second statement imports sqrt() under the new name square_root, which returns the same 25.0. The last line calls m.hypot(3, 4), which returns 5.0, the length of the hypotenuse of a right-angled triangle with sides 3 and 4.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_4_26.py</code>. Open Command Prompt in that folder and type <code>python program_4_26.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p4-27">
+<p class="kicker">Program 4.27</p><h2>Program to Import and Use a User-Defined Module</h2>
+<p class="intro">The module file prints nothing when it is imported, because it contains only definitions. Program 4.27 is saved as use_module.py in the same folder and uses the module.</p>
+<div class="codebox" id="p4-27-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">use_module.py</button><button class="tab" data-i="1">mymodule.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="use_module.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">mymodule</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"College :"</span><span class="p">,</span> <span class="n">mymodule</span><span class="o">.</span><span class="n">college</span><span class="p">)</span>
+<span class="n">p</span> <span class="o">=</span> <span class="n">mymodule</span><span class="o">.</span><span class="n">percentage</span><span class="p">(</span><span class="mi">468</span><span class="p">,</span> <span class="mi">600</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Percent :"</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Grade   :"</span><span class="p">,</span> <span class="n">mymodule</span><span class="o">.</span><span class="n">grade</span><span class="p">(</span><span class="n">p</span><span class="p">))</span>
+</code></pre><pre class="code" hidden data-i="1"><code><span class="sd">"""A small module of helper functions for student records."""</span>
+
+<span class="n">college</span> <span class="o">=</span> <span class="s2">"Government Degree College, Guntur"</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">percentage</span><span class="p">(</span><span class="n">obtained</span><span class="p">,</span> <span class="n">maximum</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">obtained</span> <span class="o">/</span> <span class="n">maximum</span> <span class="o">*</span> <span class="mi">100</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">grade</span><span class="p">(</span><span class="n">percent</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">percent</span> <span class="o">&gt;=</span> <span class="mi">75</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"Distinction"</span>
+    <span class="k">if</span> <span class="n">percent</span> <span class="o">&gt;=</span> <span class="mi">60</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"First Class"</span>
+    <span class="k">if</span> <span class="n">percent</span> <span class="o">&gt;=</span> <span class="mi">50</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"Second Class"</span>
+    <span class="k">return</span> <span class="s2">"Fail"</span>
+</code></pre><textarea class="src" hidden data-name="use_module.py" data-kind="main">import mymodule
+
+print(&quot;College :&quot;, mymodule.college)
+p = mymodule.percentage(468, 600)
+print(&quot;Percent :&quot;, p)
+print(&quot;Grade   :&quot;, mymodule.grade(p))</textarea><textarea class="src" hidden data-name="mymodule.py" data-kind="module">&quot;&quot;&quot;A small module of helper functions for student records.&quot;&quot;&quot;
+
+college = &quot;Government Degree College, Guntur&quot;
+
+def percentage(obtained, maximum):
+    return obtained / maximum * 100
+
+def grade(percent):
+    if percent &gt;= 75:
+        return &quot;Distinction&quot;
+    if percent &gt;= 60:
+        return &quot;First Class&quot;
+    if percent &gt;= 50:
+        return &quot;Second Class&quot;
+    return &quot;Fail&quot;
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-27.png" alt="Output of Program 4.27" loading="lazy"><figcaption>Output of Program 4.27</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">College : Government Degree College, Guntur
+Percent : 78.0
+Grade   : Distinction</pre></details>
+<h3>How the program works</h3><p>The statement import mymodule finds the file mymodule.py in the same folder and loads its definitions. The variable mymodule.college supplies the first line, mymodule.percentage(468, 600) returns 468 / 600 × 100 = 78.0, and mymodule.grade(78.0) returns &quot;Distinction&quot; because 78.0 is at least 75.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>use_module.py</code>, with <code>mymodule.py</code> in the same folder. Open Command Prompt in that folder and type <code>python use_module.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p4-28">
+<p class="kicker">Program 4.28</p><h2>Program to Show the Use of __name__ in a Module</h2>
+<p class="intro">This difference allows a module to contain test statements that run only when the module itself is run, and not when another program imports it. Such statements are placed under the condition if __name__ == &quot;__main__&quot;:. The module converter.py below defines a conversion function and contains a test block of this kind.</p>
+<div class="codebox" id="p4-28-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">converter.py</button><button class="tab" data-i="1">trip.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="converter.py">&#9654; Run converter.py</button><button class="btn run" data-main="trip.py">&#9654; Run trip.py</button></div></div>
+<pre class="code" data-i="0"><code><span class="c1"># File: converter.py</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">km_to_miles</span><span class="p">(</span><span class="n">km</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">km</span> <span class="o">*</span> <span class="mf">0.621371</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"The value of __name__ in converter.py is"</span><span class="p">,</span> <span class="vm">__name__</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"converter.py is running as the main program"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Testing: 100 km ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">km_to_miles</span><span class="p">(</span><span class="mi">100</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"miles"</span><span class="p">)</span>
+</code></pre><pre class="code" hidden data-i="1"><code><span class="c1"># File: trip.py (saved in the same folder)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">converter</span>
+
+<span class="n">distance</span> <span class="o">=</span> <span class="mi">350</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Vijayawada to Visakhapatnam:"</span><span class="p">,</span> <span class="n">distance</span><span class="p">,</span> <span class="s2">"km ="</span><span class="p">,</span>
+      <span class="nb">round</span><span class="p">(</span><span class="n">converter</span><span class="o">.</span><span class="n">km_to_miles</span><span class="p">(</span><span class="n">distance</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"miles"</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="converter.py" data-kind="main"># File: converter.py
+def km_to_miles(km):
+    return km * 0.621371
+
+print(&quot;The value of __name__ in converter.py is&quot;, __name__)
+
+if __name__ == &quot;__main__&quot;:
+    print(&quot;converter.py is running as the main program&quot;)
+    print(&quot;Testing: 100 km =&quot;, round(km_to_miles(100), 2), &quot;miles&quot;)</textarea><textarea class="src" hidden data-name="trip.py" data-kind="main"># File: trip.py (saved in the same folder)
+import converter
+
+distance = 350
+print(&quot;Vijayawada to Visakhapatnam:&quot;, distance, &quot;km =&quot;,
+      round(converter.km_to_miles(distance), 2), &quot;miles&quot;)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-28.png" alt="Output of Program 4.28 (2 runs)" loading="lazy"><figcaption>Output of Program 4.28 (2 runs)</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">The value of __name__ in converter.py is __main__
+converter.py is running as the main program
+Testing: 100 km = 62.14 miles
+
+The value of __name__ in converter.py is converter
+Vijayawada to Visakhapatnam: 350 km = 217.48 miles</pre></details>
+<h3>How the program works</h3><p>When converter.py is run directly, __name__ holds &quot;__main__&quot;, so the condition is true and the two test lines are printed after the first line. When trip.py is run, the statement import converter executes the module file, and this time __name__ holds &quot;converter&quot;. The test block is therefore skipped, and trip.py prints the converted distance, 350 × 0.621371 ≈ 217.48 miles.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the two files as <code>converter.py</code> and <code>trip.py</code> in the same folder. Open Command Prompt in that folder and type <code>python converter.py</code> &nbsp;then&nbsp; <code>python trip.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p4-29">
+<p class="kicker">Program 4.29</p><h2>Program to Import Modules from a User-Defined Package</h2>
+<p class="intro">Here, __init__.py contains one print() statement only so that the moment of its execution can be seen in the output. Modules inside a package are imported by joining the package name and the module name with a dot. Program 4.29 uses three forms of importing from the package.</p>
+<div class="codebox" id="p4-29-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">main.py</button><button class="tab" data-i="1">college/__init__.py</button><button class="tab" data-i="2">college/fees.py</button><button class="tab" data-i="3">college/results.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="main.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="c1"># File: main.py</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">college.fees</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">college</span><span class="w"> </span><span class="kn">import</span> <span class="n">results</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">college.results</span><span class="w"> </span><span class="kn">import</span> <span class="n">result</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Total fee: ₹"</span><span class="p">,</span> <span class="n">college</span><span class="o">.</span><span class="n">fees</span><span class="o">.</span><span class="n">total_fee</span><span class="p">(</span><span class="mi">12000</span><span class="p">,</span> <span class="mi">1500</span><span class="p">,</span> <span class="mi">800</span><span class="p">),</span> <span class="n">sep</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Result for 67 marks:"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">result</span><span class="p">(</span><span class="mi">67</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Result for 35 marks:"</span><span class="p">,</span> <span class="n">result</span><span class="p">(</span><span class="mi">35</span><span class="p">))</span>
+</code></pre><pre class="code" hidden data-i="1"><code><span class="c1"># File: college/__init__.py</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Package college is being initialised"</span><span class="p">)</span>
+</code></pre><pre class="code" hidden data-i="2"><code><span class="c1"># File: college/fees.py</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">total_fee</span><span class="p">(</span><span class="n">tuition</span><span class="p">,</span> <span class="n">library</span><span class="p">,</span> <span class="n">exam</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">tuition</span> <span class="o">+</span> <span class="n">library</span> <span class="o">+</span> <span class="n">exam</span>
+</code></pre><pre class="code" hidden data-i="3"><code><span class="c1"># File: college/results.py</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">result</span><span class="p">(</span><span class="n">marks</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">marks</span> <span class="o">&gt;=</span> <span class="mi">40</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"Pass"</span>
+    <span class="k">return</span> <span class="s2">"Fail"</span>
+</code></pre><textarea class="src" hidden data-name="main.py" data-kind="main"># File: main.py
+import college.fees
+from college import results
+from college.results import result
+
+print(&quot;Total fee: ₹&quot;, college.fees.total_fee(12000, 1500, 800), sep=&quot;&quot;)
+print(&quot;Result for 67 marks:&quot;, results.result(67))
+print(&quot;Result for 35 marks:&quot;, result(35))</textarea><textarea class="src" hidden data-name="college/__init__.py" data-kind="module"># File: college/__init__.py
+print(&quot;Package college is being initialised&quot;)
+</textarea><textarea class="src" hidden data-name="college/fees.py" data-kind="module"># File: college/fees.py
+def total_fee(tuition, library, exam):
+    return tuition + library + exam
+</textarea><textarea class="src" hidden data-name="college/results.py" data-kind="module"># File: college/results.py
+def result(marks):
+    if marks &gt;= 40:
+        return &quot;Pass&quot;
+    return &quot;Fail&quot;
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-29.png" alt="Output of Program 4.29" loading="lazy"><figcaption>Output of Program 4.29</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Package college is being initialised
+Total fee: ₹14300
+Result for 67 marks: Pass
+Result for 35 marks: Fail</pre></details>
+<h3>How the program works</h3><p>The first import statement loads the package, so __init__.py runs and prints the first line; the later imports from the same package do not run it again. The function total_fee() is called with its full name college.fees.total_fee() and returns 12000 + 1500 + 800 = ₹14,300. The module imported with from college import results is used as results.result(67), which returns &quot;Pass&quot;, and the function imported directly with from college.results import result is called as result(35), which returns &quot;Fail&quot;.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>main.py</code>, with <code>college/__init__.py</code>, <code>college/fees.py</code>, <code>college/results.py</code> in the same folder (create the <code>college</code> folder for the package files). Open Command Prompt in that folder and type <code>python main.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p4-30">
+<p class="kicker">Program 4.30</p><h2>Program to Use Several Standard Library Modules</h2>
+<p class="intro">Many functions of these modules give results that change from one run to another, such as the current date, the current folder or a random number. The random module, however, produces the same sequence of numbers every time when it is started with the same seed value through random.seed(). Program 4.30 uses a fixed seed and fixed dates so that its output is the same in every run.</p>
+<div class="codebox" id="p4-30-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_4_30.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_4_30.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">statistics</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">string</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">roll_numbers</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">101</span><span class="p">,</span> <span class="mi">161</span><span class="p">),</span> <span class="mi">5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Roll numbers picked for the quiz:"</span><span class="p">,</span> <span class="n">roll_numbers</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Lucky draw number (1 to 100):"</span><span class="p">,</span> <span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">100</span><span class="p">))</span>
+
+<span class="n">marks</span> <span class="o">=</span> <span class="p">[</span><span class="mi">72</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">91</span><span class="p">,</span> <span class="mi">70</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Mean marks  :"</span><span class="p">,</span> <span class="n">statistics</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">marks</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Median marks:"</span><span class="p">,</span> <span class="n">statistics</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">marks</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Square root of the highest mark:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">marks</span><span class="p">)),</span> <span class="mi">2</span><span class="p">))</span>
+
+<span class="n">admission</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2024</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span>
+<span class="n">exam</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2025</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Days from admission to examination:"</span><span class="p">,</span> <span class="p">(</span><span class="n">exam</span> <span class="o">-</span> <span class="n">admission</span><span class="p">)</span><span class="o">.</span><span class="n">days</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Examination day:"</span><span class="p">,</span> <span class="n">exam</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s2">"%A, </span><span class="si">%d</span><span class="s2"> %B %Y"</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Section labels:"</span><span class="p">,</span> <span class="n">string</span><span class="o">.</span><span class="n">ascii_uppercase</span><span class="p">[:</span><span class="mi">4</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"File name split:"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="s2">"marks_2025.txt"</span><span class="p">))</span>
+</code></pre><textarea class="src" hidden data-name="program_4_30.py" data-kind="main">import math
+import random
+import datetime
+import statistics
+import string
+import os
+
+random.seed(10)
+roll_numbers = random.sample(range(101, 161), 5)
+print(&quot;Roll numbers picked for the quiz:&quot;, roll_numbers)
+print(&quot;Lucky draw number (1 to 100):&quot;, random.randint(1, 100))
+
+marks = [72, 85, 64, 91, 70]
+print(&quot;Mean marks  :&quot;, statistics.mean(marks))
+print(&quot;Median marks:&quot;, statistics.median(marks))
+print(&quot;Square root of the highest mark:&quot;, round(math.sqrt(max(marks)), 2))
+
+admission = datetime.date(2024, 7, 15)
+exam = datetime.date(2025, 3, 20)
+print(&quot;Days from admission to examination:&quot;, (exam - admission).days)
+print(&quot;Examination day:&quot;, exam.strftime(&quot;%A, %d %B %Y&quot;))
+
+print(&quot;Section labels:&quot;, string.ascii_uppercase[:4])
+print(&quot;File name split:&quot;, os.path.splitext(&quot;marks_2025.txt&quot;))</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-30.png" alt="Output of Program 4.30" loading="lazy"><figcaption>Output of Program 4.30</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Roll numbers picked for the quiz: [137, 103, 128, 131, 101]
+Lucky draw number (1 to 100): 27
+Mean marks  : 76.4
+Median marks: 72
+Square root of the highest mark: 9.54
+Days from admission to examination: 248
+Examination day: Thursday, 20 March 2025
+Section labels: ABCD
+File name split: (&#x27;marks_2025&#x27;, &#x27;.txt&#x27;)</pre></details>
+<h3>How the program works</h3><p>Because the seed is fixed at 10, random.sample() picks the same five different roll numbers between 101 and 160, and random.randint() gives the same lucky number 27, on every run; a different seed would give different numbers. For the marks 72, 85, 64, 91 and 70, statistics.mean() gives 382 / 5 = 76.4 and statistics.median() gives the middle value 72 after sorting, while math.sqrt(91) rounded to two places is 9.54. Subtracting one datetime.date from another gives a difference whose days value is 248, and strftime() formats the examination date with the day name. Finally, string.ascii_uppercase[:4] gives the first four capital letters, and os.path.splitext() separates the file name from its extension.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_4_30.py</code>. Open Command Prompt in that folder and type <code>python program_4_30.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p4-31">
+<p class="kicker">Program 4.31</p><h2>Program to Show the Use of the globals() Function</h2>
+<p class="intro">The globals() function is a built-in function that returns a dictionary containing all the global names of the current module, with each name as a key and its object as the value. The dictionary includes the global variables, the functions defined in the program, the imported modules and some special names added by Python. Since it is the actual global namespace, a change made through this dictionary changes the global variables of the program.</p>
+<div class="codebox" id="p4-31-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_4_31.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_4_31.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">college</span> <span class="o">=</span> <span class="s2">"Andhra Degree College"</span>
+<span class="n">students</span> <span class="o">=</span> <span class="mi">450</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">show</span><span class="p">():</span>
+    <span class="k">pass</span>
+
+<span class="n">g</span> <span class="o">=</span> <span class="nb">globals</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Type of globals():"</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">g</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Is 'college' a global name?"</span><span class="p">,</span> <span class="s2">"college"</span> <span class="ow">in</span> <span class="n">g</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Is 'show' a global name?   "</span><span class="p">,</span> <span class="s2">"show"</span> <span class="ow">in</span> <span class="n">g</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Value of students:"</span><span class="p">,</span> <span class="n">g</span><span class="p">[</span><span class="s2">"students"</span><span class="p">])</span>
+
+<span class="n">g</span><span class="p">[</span><span class="s2">"students"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">475</span>
+<span class="n">g</span><span class="p">[</span><span class="s2">"city"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"Guntur"</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After the change: students ="</span><span class="p">,</span> <span class="n">students</span><span class="p">,</span> <span class="s2">" city ="</span><span class="p">,</span> <span class="n">city</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_4_31.py" data-kind="main">college = &quot;Andhra Degree College&quot;
+students = 450
+
+def show():
+    pass
+
+g = globals()
+print(&quot;Type of globals():&quot;, type(g))
+print(&quot;Is &#x27;college&#x27; a global name?&quot;, &quot;college&quot; in g)
+print(&quot;Is &#x27;show&#x27; a global name?   &quot;, &quot;show&quot; in g)
+print(&quot;Value of students:&quot;, g[&quot;students&quot;])
+
+g[&quot;students&quot;] = 475
+g[&quot;city&quot;] = &quot;Guntur&quot;
+print(&quot;After the change: students =&quot;, students, &quot; city =&quot;, city)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-31.png" alt="Output of Program 4.31" loading="lazy"><figcaption>Output of Program 4.31</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Type of globals(): &lt;class &#x27;dict&#x27;&gt;
+Is &#x27;college&#x27; a global name? True
+Is &#x27;show&#x27; a global name?    True
+Value of students: 450
+After the change: students = 475  city = Guntur</pre></details>
+<h3>How the program works</h3><p>The first line confirms that globals() returns a dictionary. The variable college and the function show are both keys of this dictionary, so the membership tests print True, and the key &quot;students&quot; gives its value 450. Assigning to g[&quot;students&quot;] changes the global variable itself to 475, and adding the key &quot;city&quot; creates a new global variable, which the last print() displays as &quot;Guntur&quot;.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_4_31.py</code>. Open Command Prompt in that folder and type <code>python program_4_31.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p4-32">
+<p class="kicker">Program 4.32</p><h2>Program to Show the Use of the locals() Function</h2>
+<p class="intro">The locals() function is a built-in function that returns a dictionary of the local names of the current scope. When it is called inside a function, the dictionary contains the parameters and local variables of that function as they are at that moment. When it is called in the main part of a program, outside every function, the local scope is the same as the global scope, and locals() returns the same dictionary as globals().</p>
+<div class="codebox" id="p4-32-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_4_32.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_4_32.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">rate</span> <span class="o">=</span> <span class="mf">7.5</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">interest</span><span class="p">(</span><span class="n">principal</span><span class="p">,</span> <span class="n">years</span><span class="p">):</span>
+    <span class="n">amount</span> <span class="o">=</span> <span class="n">principal</span> <span class="o">*</span> <span class="n">years</span> <span class="o">*</span> <span class="n">rate</span> <span class="o">/</span> <span class="mi">100</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Local names :"</span><span class="p">,</span> <span class="nb">locals</span><span class="p">())</span>
+
+<span class="n">interest</span><span class="p">(</span><span class="mi">20000</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"locals() at module level is globals():"</span><span class="p">,</span> <span class="nb">locals</span><span class="p">()</span> <span class="ow">is</span> <span class="nb">globals</span><span class="p">())</span>
+</code></pre><textarea class="src" hidden data-name="program_4_32.py" data-kind="main">rate = 7.5
+
+def interest(principal, years):
+    amount = principal * years * rate / 100
+    print(&quot;Local names :&quot;, locals())
+
+interest(20000, 3)
+print(&quot;locals() at module level is globals():&quot;, locals() is globals())</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-32.png" alt="Output of Program 4.32" loading="lazy"><figcaption>Output of Program 4.32</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Local names : {&#x27;principal&#x27;: 20000, &#x27;years&#x27;: 3, &#x27;amount&#x27;: 4500.0}
+locals() at module level is globals(): True</pre></details>
+<h3>How the program works</h3><p>Inside interest(), the dictionary returned by locals() holds the two parameters and the local variable amount, whose value is 20000 × 3 × 7.5 / 100 = 4500.0. The global variable rate is used in the calculation but does not appear in the dictionary, because it is not local to the function. Finally, the two dictionaries in the main part of the program are compared with the identity operator is, and the result printed is True.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_4_32.py</code>. Open Command Prompt in that folder and type <code>python program_4_32.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p4-33">
+<p class="kicker">Program 4.33</p><h2>Program to Show Function Redefinition</h2>
+<p class="intro">Function redefinition is the act of defining a function again, in the same scope, with the same name as an existing function. A def statement creates a function object and assigns it to the function name, much as an assignment statement assigns a value to a variable. Defining a function again therefore makes the name refer to the new function, and the earlier definition can no longer be called through that name. Every call that is executed after the second definition uses the new version.</p>
+<div class="codebox" id="p4-33-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_4_33.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_4_33.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">welcome</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Welcome to Vijayawada"</span><span class="p">)</span>
+
+<span class="n">welcome</span><span class="p">()</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">welcome</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Welcome to Visakhapatnam"</span><span class="p">)</span>
+
+<span class="n">welcome</span><span class="p">()</span>
+</code></pre><textarea class="src" hidden data-name="program_4_33.py" data-kind="main">def welcome():
+    print(&quot;Welcome to Vijayawada&quot;)
+
+welcome()
+
+def welcome():
+    print(&quot;Welcome to Visakhapatnam&quot;)
+
+welcome()</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-33.png" alt="Output of Program 4.33" loading="lazy"><figcaption>Output of Program 4.33</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Welcome to Vijayawada
+Welcome to Visakhapatnam</pre></details>
+<h3>How the program works</h3><p>The first call executes while welcome still refers to the first definition, so &quot;Welcome to Vijayawada&quot; is printed. The second def statement then replaces the function stored under the name welcome. The second call, which comes after the new definition, prints &quot;Welcome to Visakhapatnam&quot;.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_4_33.py</code>. Open Command Prompt in that folder and type <code>python program_4_33.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p4-34">
+<p class="kicker">Program 4.34</p><h2>Program to Show That Python Does Not Support Function Overloading</h2>
+<p class="intro">Languages such as C++ and Java support function overloading, in which several functions share the same name but differ in the number or types of their parameters, and the compiler chooses the right version for each call. Python does not support function overloading in this sense. When two functions with the same name are defined, only the one defined last survives, whatever its parameters. Program 4.34, saved as no_overloading.py, tries to overload a function named area().</p>
+<div class="codebox" id="p4-34-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">no_overloading.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="no_overloading.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">area</span><span class="p">(</span><span class="n">length</span><span class="p">,</span> <span class="n">breadth</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">length</span> <span class="o">*</span> <span class="n">breadth</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">area</span><span class="p">(</span><span class="n">side</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">side</span> <span class="o">*</span> <span class="n">side</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Area of square of side 6:"</span><span class="p">,</span> <span class="n">area</span><span class="p">(</span><span class="mi">6</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Area of rectangle 6 x 4 :"</span><span class="p">,</span> <span class="n">area</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+</code></pre><textarea class="src" hidden data-name="no_overloading.py" data-kind="main">def area(length, breadth):
+    return length * breadth
+
+def area(side):
+    return side * side
+
+print(&quot;Area of square of side 6:&quot;, area(6))
+print(&quot;Area of rectangle 6 x 4 :&quot;, area(6, 4))</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p4-34.png" alt="Output of Program 4.34" loading="lazy"><figcaption>Output of Program 4.34</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Area of square of side 6: 36
+Traceback (most recent call last):
+  File &quot;no_overloading.py&quot;, line 8, in &lt;module&gt;
+    print(&quot;Area of rectangle 6 x 4 :&quot;, area(6, 4))
+                                       ~~~~^^^^^^
+TypeError: area() takes 1 positional argument but 2 were given</pre></details>
+<h3>How the program works</h3><p>The second definition of area(), which takes one parameter, replaces the first definition, which took two. The call area(6) matches the surviving version and prints 6 × 6 = 36. The call area(6, 4) passes two arguments to a function that now accepts only one, so Python stops with a TypeError on line 8.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>no_overloading.py</code>. Open Command Prompt in that folder and type <code>python no_overloading.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article>
+<nav class="pager"><a href="ch3.html">&larr; Chapter 3</a><a href="ch5.html">Chapter 5 &rarr;</a></nav></div></div></main>
+<footer class="foot"><div class="wrap">Appendix to <i>Python Programming</i> by Dr. Puneet Kumar. Programs tested with Python 3.13. The Run button uses <a href="https://pyodide.org" rel="noopener">Pyodide</a> (Python in the browser).</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

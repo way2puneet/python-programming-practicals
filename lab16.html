@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab Practical 16 · Python Programming Practicals</title>
+<meta name="description" content="Write a program to connect to the database and retrieve the required information using SQL commands.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><span class="logo" aria-hidden="true">Py</span><span><b>Python Programming</b><small>Practical Companion</small></span></a>
+<button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<nav class="nav"><a href="index.html">Home</a><a href="chapters.html">Chapter Programs</a><a href="labs.html" class=on>Lab Practicals</a><a href="setup.html">Setup</a></nav></div></header>
+<main class="wrap"><div class="crumbs"><a href="index.html">Home</a> / <a href="labs.html">Lab Practicals</a> / Practical 16</div>
+<section class="hero small lab"><p class="kicker">Lab Practical 16 of 16</p><h1>Write a program to connect to the database and retrieve the required information using SQL commands.</h1>
+<p class="based">Based on Program 6.18 to Program 6.30 (Chapter 6)</p></section>
+<div class="labgrid">
+<section><h2>Aim</h2><p>To connect to an SQLite database with the sqlite3 module, create a table, insert records, and retrieve the required information with SELECT, WHERE, ORDER BY and aggregate functions.</p></section>
+<section><h2>Concepts used</h2><ul><li>sqlite3.connect() and cursor()</li><li>CREATE TABLE, INSERT, UPDATE, SELECT</li><li>Parameterized queries with ?</li><li>fetchone(), fetchall() and fetchmany()</li><li>commit() and close()</li></ul><p class="muted">This program needs no keyboard input.</p></section>
+<section class="wide"><h2>Logic</h2><ol><li>Connect to library.db and create a fresh book table.</li><li>Insert six records with executemany() and commit.</li><li>Retrieve all rows, rows matching a condition, sorted rows and counts.</li><li>Search for one book by its id with a parameterized query and fetchone().</li><li>Update a record, display it, and close the connection.</li></ol></section></div>
+<h2>Program</h2>
+<div class="codebox" id="lab16-code" data-packages="sqlite3">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">database_lab.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="database_lab.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="c1"># Lab 16: Connect to a database and retrieve information using SQL</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
+
+<span class="n">con</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">"library.db"</span><span class="p">)</span>
+<span class="n">cur</span> <span class="o">=</span> <span class="n">con</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
+<span class="n">cur</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"DROP TABLE IF EXISTS book"</span><span class="p">)</span>
+<span class="n">cur</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"""CREATE TABLE book (</span>
+<span class="s2">                   book_id INTEGER PRIMARY KEY,</span>
+<span class="s2">                   title   TEXT NOT NULL,</span>
+<span class="s2">                   author  TEXT,</span>
+<span class="s2">                   subject TEXT,</span>
+<span class="s2">                   price   REAL)"""</span><span class="p">)</span>
+<span class="n">books</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"Python Programming"</span><span class="p">,</span> <span class="s2">"Puneet Kumar"</span><span class="p">,</span> <span class="s2">"Computers"</span><span class="p">,</span> <span class="mf">450.0</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s2">"Data Structures"</span><span class="p">,</span> <span class="s2">"Sita Rao"</span><span class="p">,</span> <span class="s2">"Computers"</span><span class="p">,</span> <span class="mf">380.0</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="s2">"Business Statistics"</span><span class="p">,</span> <span class="s2">"Ravi Varma"</span><span class="p">,</span> <span class="s2">"Commerce"</span><span class="p">,</span> <span class="mf">320.0</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="s2">"Database Systems"</span><span class="p">,</span> <span class="s2">"Arjun Reddy"</span><span class="p">,</span> <span class="s2">"Computers"</span><span class="p">,</span> <span class="mf">520.0</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="s2">"Financial Accounting"</span><span class="p">,</span> <span class="s2">"Meena Iyer"</span><span class="p">,</span> <span class="s2">"Commerce"</span><span class="p">,</span> <span class="mf">295.0</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="s2">"Discrete Mathematics"</span><span class="p">,</span> <span class="s2">"Kiran Babu"</span><span class="p">,</span> <span class="s2">"Mathematics"</span><span class="p">,</span> <span class="mf">410.0</span><span class="p">),</span>
+<span class="p">]</span>
+<span class="n">cur</span><span class="o">.</span><span class="n">executemany</span><span class="p">(</span><span class="s2">"INSERT INTO book VALUES (?, ?, ?, ?, ?)"</span><span class="p">,</span> <span class="n">books</span><span class="p">)</span>
+<span class="n">con</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Records inserted:"</span><span class="p">,</span> <span class="n">cur</span><span class="o">.</span><span class="n">rowcount</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">1. All books:"</span><span class="p">)</span>
+<span class="n">cur</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT book_id, title, price FROM book"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">cur</span><span class="o">.</span><span class="n">fetchall</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"  "</span><span class="p">,</span> <span class="n">row</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">2. Computer books costing more than 400:"</span><span class="p">)</span>
+<span class="n">cur</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT title, price FROM book WHERE subject = ? AND price &gt; ?"</span><span class="p">,</span>
+            <span class="p">(</span><span class="s2">"Computers"</span><span class="p">,</span> <span class="mi">400</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">title</span><span class="p">,</span> <span class="n">price</span> <span class="ow">in</span> <span class="n">cur</span><span class="o">.</span><span class="n">fetchall</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"  "</span><span class="p">,</span> <span class="n">title</span><span class="o">.</span><span class="n">ljust</span><span class="p">(</span><span class="mi">22</span><span class="p">),</span> <span class="n">price</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">3. Books in order of price (highest first), two at a time:"</span><span class="p">)</span>
+<span class="n">cur</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT title, price FROM book ORDER BY price DESC"</span><span class="p">)</span>
+<span class="n">batch</span> <span class="o">=</span> <span class="n">cur</span><span class="o">.</span><span class="n">fetchmany</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="k">while</span> <span class="n">batch</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"  "</span><span class="p">,</span> <span class="n">batch</span><span class="p">)</span>
+    <span class="n">batch</span> <span class="o">=</span> <span class="n">cur</span><span class="o">.</span><span class="n">fetchmany</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">4. Number of books and average price by subject:"</span><span class="p">)</span>
+<span class="n">cur</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"""SELECT subject, COUNT(*), ROUND(AVG(price), 2)</span>
+<span class="s2">               FROM book GROUP BY subject ORDER BY subject"""</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">subject</span><span class="p">,</span> <span class="n">count</span><span class="p">,</span> <span class="n">avg</span> <span class="ow">in</span> <span class="n">cur</span><span class="o">.</span><span class="n">fetchall</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"  "</span><span class="p">,</span> <span class="n">subject</span><span class="o">.</span><span class="n">ljust</span><span class="p">(</span><span class="mi">12</span><span class="p">),</span> <span class="n">count</span><span class="p">,</span> <span class="n">avg</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">5. Search by book id:"</span><span class="p">)</span>
+<span class="n">book_id</span> <span class="o">=</span> <span class="mi">4</span>
+<span class="n">cur</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT title, author FROM book WHERE book_id = ?"</span><span class="p">,</span> <span class="p">(</span><span class="n">book_id</span><span class="p">,))</span>
+<span class="n">row</span> <span class="o">=</span> <span class="n">cur</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"  "</span><span class="p">,</span> <span class="n">row</span> <span class="k">if</span> <span class="n">row</span> <span class="k">else</span> <span class="s2">"No such book"</span><span class="p">)</span>
+
+<span class="n">cur</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"UPDATE book SET price = ? WHERE book_id = ?"</span><span class="p">,</span> <span class="p">(</span><span class="mf">475.0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="n">con</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+<span class="n">cur</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT title, price FROM book WHERE book_id = 1"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">6. After price update:"</span><span class="p">,</span> <span class="n">cur</span><span class="o">.</span><span class="n">fetchone</span><span class="p">())</span>
+
+<span class="n">cur</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<span class="n">con</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Connection closed"</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="database_lab.py" data-kind="main"># Lab 16: Connect to a database and retrieve information using SQL
+import sqlite3
+
+con = sqlite3.connect(&quot;library.db&quot;)
+cur = con.cursor()
+cur.execute(&quot;DROP TABLE IF EXISTS book&quot;)
+cur.execute(&quot;&quot;&quot;CREATE TABLE book (
+                   book_id INTEGER PRIMARY KEY,
+                   title   TEXT NOT NULL,
+                   author  TEXT,
+                   subject TEXT,
+                   price   REAL)&quot;&quot;&quot;)
+books = [
+    (1, &quot;Python Programming&quot;, &quot;Puneet Kumar&quot;, &quot;Computers&quot;, 450.0),
+    (2, &quot;Data Structures&quot;, &quot;Sita Rao&quot;, &quot;Computers&quot;, 380.0),
+    (3, &quot;Business Statistics&quot;, &quot;Ravi Varma&quot;, &quot;Commerce&quot;, 320.0),
+    (4, &quot;Database Systems&quot;, &quot;Arjun Reddy&quot;, &quot;Computers&quot;, 520.0),
+    (5, &quot;Financial Accounting&quot;, &quot;Meena Iyer&quot;, &quot;Commerce&quot;, 295.0),
+    (6, &quot;Discrete Mathematics&quot;, &quot;Kiran Babu&quot;, &quot;Mathematics&quot;, 410.0),
+]
+cur.executemany(&quot;INSERT INTO book VALUES (?, ?, ?, ?, ?)&quot;, books)
+con.commit()
+print(&quot;Records inserted:&quot;, cur.rowcount)
+
+print(&quot;\n1. All books:&quot;)
+cur.execute(&quot;SELECT book_id, title, price FROM book&quot;)
+for row in cur.fetchall():
+    print(&quot;  &quot;, row)
+
+print(&quot;\n2. Computer books costing more than 400:&quot;)
+cur.execute(&quot;SELECT title, price FROM book WHERE subject = ? AND price &gt; ?&quot;,
+            (&quot;Computers&quot;, 400))
+for title, price in cur.fetchall():
+    print(&quot;  &quot;, title.ljust(22), price)
+
+print(&quot;\n3. Books in order of price (highest first), two at a time:&quot;)
+cur.execute(&quot;SELECT title, price FROM book ORDER BY price DESC&quot;)
+batch = cur.fetchmany(2)
+while batch:
+    print(&quot;  &quot;, batch)
+    batch = cur.fetchmany(2)
+
+print(&quot;\n4. Number of books and average price by subject:&quot;)
+cur.execute(&quot;&quot;&quot;SELECT subject, COUNT(*), ROUND(AVG(price), 2)
+               FROM book GROUP BY subject ORDER BY subject&quot;&quot;&quot;)
+for subject, count, avg in cur.fetchall():
+    print(&quot;  &quot;, subject.ljust(12), count, avg)
+
+print(&quot;\n5. Search by book id:&quot;)
+book_id = 4
+cur.execute(&quot;SELECT title, author FROM book WHERE book_id = ?&quot;, (book_id,))
+row = cur.fetchone()
+print(&quot;  &quot;, row if row else &quot;No such book&quot;)
+
+cur.execute(&quot;UPDATE book SET price = ? WHERE book_id = ?&quot;, (475.0, 1))
+con.commit()
+cur.execute(&quot;SELECT title, price FROM book WHERE book_id = 1&quot;)
+print(&quot;\n6. After price update:&quot;, cur.fetchone())
+
+cur.close()
+con.close()
+print(&quot;\nConnection closed&quot;)
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h2>Output</h2><figure class="shot"><img src="img/lab16.png" alt="Output of Lab Practical 16" loading="lazy"><figcaption>Output of Lab Practical 16</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Records inserted: 6
+
+1. All books:
+   (1, &#x27;Python Programming&#x27;, 450.0)
+   (2, &#x27;Data Structures&#x27;, 380.0)
+   (3, &#x27;Business Statistics&#x27;, 320.0)
+   (4, &#x27;Database Systems&#x27;, 520.0)
+   (5, &#x27;Financial Accounting&#x27;, 295.0)
+   (6, &#x27;Discrete Mathematics&#x27;, 410.0)
+
+2. Computer books costing more than 400:
+   Python Programming     450.0
+   Database Systems       520.0
+
+3. Books in order of price (highest first), two at a time:
+   [(&#x27;Database Systems&#x27;, 520.0), (&#x27;Python Programming&#x27;, 450.0)]
+   [(&#x27;Discrete Mathematics&#x27;, 410.0), (&#x27;Data Structures&#x27;, 380.0)]
+   [(&#x27;Business Statistics&#x27;, 320.0), (&#x27;Financial Accounting&#x27;, 295.0)]
+
+4. Number of books and average price by subject:
+   Commerce     2 307.5
+   Computers    3 450.0
+   Mathematics  1 410.0
+
+5. Search by book id:
+   (&#x27;Database Systems&#x27;, &#x27;Arjun Reddy&#x27;)
+
+6. After price update: (&#x27;Python Programming&#x27;, 475.0)
+
+Connection closed</pre></details>
+<h2>How it works</h2><p>sqlite3.connect(&quot;library.db&quot;) opens the database file, creating it if needed, and cursor() gives the object that runs SQL. DROP TABLE IF EXISTS makes every run start with a fresh table. executemany() inserts the six tuples through ? placeholders, and commit() saves them. Query 1 reads all rows with fetchall(). Query 2 passes the subject and the price limit as parameters, so only Python Programming and Database Systems are returned. Query 3 sorts by price in descending order and fetchmany(2) reads the result two rows at a time. Query 4 uses GROUP BY with COUNT() and AVG() to summarise each subject. Query 5 finds book 4 with fetchone(). Finally UPDATE changes the price of book 1, the change is committed and confirmed, and the cursor and connection are closed.</p>
+<h2>Running it on your computer</h2><p>Save the program as <code>database_lab.py</code>. Open Command Prompt in the same folder and type <code>python database_lab.py</code>, or open the file in IDLE and press <b>F5</b>. sqlite3 comes with Python, so nothing needs to be installed. The program creates library.db in the current folder. To see the data with another tool, open library.db in DB Browser for SQLite.</p>
+<h2>Common mistakes</h2><ul><li>Forgetting con.commit() after INSERT or UPDATE; the changes are lost when the connection closes.</li><li>Joining user input into SQL strings with +; always use ? placeholders.</li><li>Passing a single parameter as (4) instead of the tuple (4,).</li></ul>
+<h2>Viva questions</h2><details class="qa"><summary>Which module connects Python to SQLite?</summary><p>sqlite3, part of the standard library.</p></details><details class="qa"><summary>Difference between fetchone() and fetchall()?</summary><p>fetchone() returns the next row or None; fetchall() returns a list of all remaining rows.</p></details><details class="qa"><summary>Why use parameterized queries?</summary><p>Values are passed as data, which prevents SQL injection.</p></details>
+<nav class="pager"><a href="lab15.html">&larr; Practical 15</a><a href="labs.html">All practicals &rarr;</a></nav></main>
+<footer class="foot"><div class="wrap">Appendix to <i>Python Programming</i> by Dr. Puneet Kumar. Programs tested with Python 3.13. The Run button uses <a href="https://pyodide.org" rel="noopener">Pyodide</a> (Python in the browser).</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

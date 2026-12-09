@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 5: Exception Handling · Python Programming Practicals</title>
+<meta name="description" content="Programs 5.1 to 5.22 of Chapter 5, Exception Handling, with code, output and Run button.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><span class="logo" aria-hidden="true">Py</span><span><b>Python Programming</b><small>Practical Companion</small></span></a>
+<button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<nav class="nav"><a href="index.html">Home</a><a href="chapters.html" class=on>Chapter Programs</a><a href="labs.html">Lab Practicals</a><a href="setup.html">Setup</a></nav></div></header>
+<main class="wrap"><div class="crumbs" id="top"><a href="index.html">Home</a> / <a href="chapters.html">Chapter Programs</a> / Chapter 5</div>
+<section class="hero small"><p class="kicker">Chapter 5 &middot; 22 programs</p><h1>Exception Handling</h1>
+<p>Every program of Chapter 5 with its code, the real output and a Run button. Programs 5.1 to 5.22.</p></section>
+<div class="layout"><aside class="toc"><details open><summary>Programs in this chapter</summary><ol><li><a href="#p5-1"><b>5.1</b> Show a Syntax Error Caused by a Missing Colon</a></li><li><a href="#p5-2"><b>5.2</b> Show an Indentation Error</a></li><li><a href="#p5-3"><b>5.3</b> Show a Logical Error in Calculating an Average</a></li><li><a href="#p5-4"><b>5.4</b> Show an Exception Interrupting the Normal Flow</a></li><li><a href="#p5-5"><b>5.5</b> Handle Division by Zero Using try and except</a></li><li><a href="#p5-6"><b>5.6</b> Display the Message of an Exception Using as</a></li><li><a href="#p5-7"><b>5.7</b> Calculate a Fee Instalment Using Multiple except Blocks</a></li><li><a href="#p5-8"><b>5.8</b> Show the Effect of the Order of except Blocks</a></li><li><a href="#p5-9"><b>5.9</b> Handle Two Exceptions in a Single except Block</a></li><li><a href="#p5-10"><b>5.10</b> Show How a Bare except Hides a Programming Mistake</a></li><li><a href="#p5-11"><b>5.11</b> Show a Bare except Catching an Exit Request</a></li><li><a href="#p5-12"><b>5.12</b> Catch Unexpected Errors with except Exception</a></li><li><a href="#p5-13"><b>5.13</b> Show That a Bare except Must Be the Last Block</a></li><li><a href="#p5-14"><b>5.14</b> Calculate a Percentage Using the else Clause</a></li><li><a href="#p5-15"><b>5.15</b> Raise an Exception for Marks Outside the Valid Range</a></li><li><a href="#p5-16"><b>5.16</b> Catch Child Exceptions Using Their Parent LookupError</a></li><li><a href="#p5-17"><b>5.17</b> Handle an Insufficient Balance Using a User-Defined Exception</a></li><li><a href="#p5-18"><b>5.18</b> Show That the finally Block Always Runs</a></li><li><a href="#p5-19"><b>5.19</b> Close a File Using the finally Block</a></li><li><a href="#p5-20"><b>5.20</b> Log and Re-raise an Exception</a></li><li><a href="#p5-21"><b>5.21</b> Show a Re-raised Exception That Is Not Handled</a></li><li><a href="#p5-22"><b>5.22</b> Check an Assumption Using assert</a></li></ol></details></aside>
+<div class="main"><article class="prog" id="p5-1">
+<p class="kicker">Program 5.1</p><h2>Program to Show a Syntax Error Caused by a Missing Colon</h2>
+<p class="intro">Program 5.1, saved in a file named grade.py, has a missing colon.</p>
+<div class="codebox" id="p5-1-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">grade.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="grade.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="nb">print</span><span class="p">(</span><span class="s2">"Checking result"</span><span class="p">)</span>
+<span class="n">marks</span> <span class="o">=</span> <span class="mi">72</span>
+<span class="k">if</span> <span class="n">marks</span> <span class="o">&gt;=</span> <span class="mi">40</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Pass"</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="grade.py" data-kind="main">print(&quot;Checking result&quot;)
+marks = 72
+if marks &gt;= 40
+    print(&quot;Pass&quot;)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p5-1.png" alt="Output of Program 5.1" loading="lazy"><figcaption>Output of Program 5.1</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">  File &quot;grade.py&quot;, line 3
+    if marks &gt;= 40
+                  ^
+SyntaxError: expected &#x27;:&#x27;</pre></details>
+<h3>How the program works</h3><p>The error report names the file grade.py and line 3, prints the faulty line and places a caret (^) at the point where Python expected the colon. The last line gives the kind of error, SyntaxError, and the message expected &#x27;:&#x27;. The words Checking result are not printed even though the first line is correct, because Python found the error while checking the whole file and therefore did not execute any statement.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>grade.py</code>. Open Command Prompt in that folder and type <code>python grade.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p5-2">
+<p class="kicker">Program 5.2</p><h2>Program to Show an Indentation Error</h2>
+<p class="intro">An indentation mistake produces a message of its own. The following program is saved as fee.py:</p>
+<div class="codebox" id="p5-2-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">fee.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="fee.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">fee</span> <span class="o">=</span> <span class="mi">25000</span>
+<span class="k">if</span> <span class="n">fee</span> <span class="o">&gt;</span> <span class="mi">20000</span><span class="p">:</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Fee can be paid in two instalments"</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="fee.py" data-kind="main">fee = 25000
+if fee &gt; 20000:
+print(&quot;Fee can be paid in two instalments&quot;)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p5-2.png" alt="Output of Program 5.2" loading="lazy"><figcaption>Output of Program 5.2</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">  File &quot;fee.py&quot;, line 3
+    print(&quot;Fee can be paid in two instalments&quot;)
+    ^^^^^
+IndentationError: expected an indented block after &#x27;if&#x27; statement on line 2</pre></details>
+<h3>How the program works</h3><p>Line 3 belongs to the if block but begins at the left margin. Python therefore reports an IndentationError at line 3 and explains that an indented block was expected after the if statement on line 2. No line of the program is executed.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>fee.py</code>. Open Command Prompt in that folder and type <code>python fee.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p5-3">
+<p class="kicker">Program 5.3</p><h2>Program to Show a Logical Error in Calculating an Average</h2>
+<p class="intro">Unlike Program 5.1 and Program 5.2, the program in Program 5.3 runs completely, but the answer it prints is wrong.</p>
+<div class="codebox" id="p5-3-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_5_3.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_5_3.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">mark1</span> <span class="o">=</span> <span class="mi">70</span>
+<span class="n">mark2</span> <span class="o">=</span> <span class="mi">80</span>
+<span class="n">mark3</span> <span class="o">=</span> <span class="mi">90</span>
+<span class="n">average</span> <span class="o">=</span> <span class="n">mark1</span> <span class="o">+</span> <span class="n">mark2</span> <span class="o">+</span> <span class="n">mark3</span> <span class="o">/</span> <span class="mi">3</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Average marks ="</span><span class="p">,</span> <span class="n">average</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_5_3.py" data-kind="main">mark1 = 70
+mark2 = 80
+mark3 = 90
+average = mark1 + mark2 + mark3 / 3
+print(&quot;Average marks =&quot;, average)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p5-3.png" alt="Output of Program 5.3" loading="lazy"><figcaption>Output of Program 5.3</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Average marks = 180.0</pre></details>
+<h3>How the program works</h3><p>The average of 70, 80 and 90 is 80, but the program prints 180.0. Division has a higher precedence than addition, so Python first calculates 90 / 3 as 30.0 and then adds 70 and 80 to it, giving 180.0. No error message appears because every statement is valid.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_5_3.py</code>. Open Command Prompt in that folder and type <code>python program_5_3.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p5-4">
+<p class="kicker">Program 5.4</p><h2>Program to Show an Exception Interrupting the Normal Flow</h2>
+<p class="intro">An exception occurs when a statement is grammatically correct but cannot be carried out with the values it receives. For example, total_fare / passengers is a valid expression, but it cannot be calculated when passengers holds 0. The program in Program 5.4, saved as fare.py, shows what happens.</p>
+<div class="codebox" id="p5-4-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">fare.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="fare.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">total_fare</span> <span class="o">=</span> <span class="mi">1350</span>
+<span class="n">passengers</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Fare calculation started"</span><span class="p">)</span>
+<span class="n">fare_per_head</span> <span class="o">=</span> <span class="n">total_fare</span> <span class="o">/</span> <span class="n">passengers</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Fare per passenger ="</span><span class="p">,</span> <span class="n">fare_per_head</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Fare calculation completed"</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="fare.py" data-kind="main">total_fare = 1350
+passengers = 0
+print(&quot;Fare calculation started&quot;)
+fare_per_head = total_fare / passengers
+print(&quot;Fare per passenger =&quot;, fare_per_head)
+print(&quot;Fare calculation completed&quot;)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p5-4.png" alt="Output of Program 5.4" loading="lazy"><figcaption>Output of Program 5.4</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Fare calculation started
+Traceback (most recent call last):
+  File &quot;fare.py&quot;, line 4, in &lt;module&gt;
+    fare_per_head = total_fare / passengers
+                    ~~~~~~~~~~~^~~~~~~~~~~~
+ZeroDivisionError: division by zero</pre></details>
+<h3>How the program works</h3><p>Lines 1 to 3 run normally, so the message Fare calculation started is printed. Line 4 tries to divide ₹1,350 by 0, which is impossible, so Python raises a ZeroDivisionError and prints the traceback. Lines 5 and 6 are never executed, which is why neither the fare per passenger nor the completion message appears.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>fare.py</code>. Open Command Prompt in that folder and type <code>python fare.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p5-5">
+<p class="kicker">Program 5.5</p><h2>Program to Handle Division by Zero Using try and except</h2>
+<p class="intro">Program 5.5 divides a bill of ₹2,400 equally among a number of persons entered by the user. The division is placed inside a try block and a ZeroDivisionError is caught.</p>
+<div class="codebox" id="p5-5-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_5_5.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_5_5.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">amount</span> <span class="o">=</span> <span class="mi">2400</span>
+<span class="n">persons</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the number of persons: "</span><span class="p">))</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">share</span> <span class="o">=</span> <span class="n">amount</span> <span class="o">/</span> <span class="n">persons</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Share of each person: ₹"</span><span class="p">,</span> <span class="n">share</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"The number of persons cannot be zero."</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Thank you"</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_5_5.py" data-kind="main">amount = 2400
+persons = int(input(&quot;Enter the number of persons: &quot;))
+try:
+    share = amount / persons
+    print(&quot;Share of each person: ₹&quot;, share)
+except ZeroDivisionError:
+    print(&quot;The number of persons cannot be zero.&quot;)
+print(&quot;Thank you&quot;)</textarea><textarea class="stdin-default" hidden>4</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox"><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p5-5.png" alt="Output of Program 5.5 (2 runs)" loading="lazy"><figcaption>Output of Program 5.5 (2 runs)</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Enter the number of persons: 4
+Share of each person: ₹ 600.0
+Thank you
+
+Enter the number of persons: 0
+The number of persons cannot be zero.
+Thank you</pre></details>
+<h3>How the program works</h3><p>The program was run twice. In the first run, 2400 divided by 4 gives 600.0, so the try block completes, the except block is skipped and Thank you is printed. When 0 is entered in the second run, the division raises a ZeroDivisionError; the print() call inside the try block is skipped, the except block prints the message about zero persons, and the last line still prints Thank you because the exception has been handled.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_5_5.py</code>. Open Command Prompt in that folder and type <code>python program_5_5.py</code>, or open the file in IDLE and press F5. Type each value after its prompt and press Enter.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p5-6">
+<p class="kicker">Program 5.6</p><h2>Program to Display the Message of an Exception Using as</h2>
+<p class="intro">The variable, commonly named e, then refers to the exception object, which carries the details of the problem. Printing e displays the same message that would have appeared on the last line of the traceback. This is useful when the program must tell the user, or record for the programmer, exactly what went wrong.</p>
+<div class="codebox" id="p5-6-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_5_6.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_5_6.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">try</span><span class="p">:</span>
+    <span class="n">age</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter your age: "</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Age next year:"</span><span class="p">,</span> <span class="n">age</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Invalid age entered."</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Details:"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_5_6.py" data-kind="main">try:
+    age = int(input(&quot;Enter your age: &quot;))
+    print(&quot;Age next year:&quot;, age + 1)
+except ValueError as e:
+    print(&quot;Invalid age entered.&quot;)
+    print(&quot;Details:&quot;, e)</textarea><textarea class="stdin-default" hidden>19</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox"><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p5-6.png" alt="Output of Program 5.6 (2 runs)" loading="lazy"><figcaption>Output of Program 5.6 (2 runs)</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Enter your age: 19
+Age next year: 20
+
+Enter your age: nineteen
+Invalid age entered.
+Details: invalid literal for int() with base 10: &#x27;nineteen&#x27;</pre></details>
+<h3>How the program works</h3><p>In the first run, int(&quot;19&quot;) succeeds and the program prints 20. The second run fails because int() cannot convert the text nineteen into an integer and raises a ValueError. The except block catches it, stores the exception object in e and prints two lines: a plain message for the user and the details taken from e, which are the words invalid literal for int() with base 10: &#x27;nineteen&#x27;.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_5_6.py</code>. Open Command Prompt in that folder and type <code>python program_5_6.py</code>, or open the file in IDLE and press F5. Type each value after its prompt and press Enter.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p5-7">
+<p class="kicker">Program 5.7</p><h2>Program to Calculate a Fee Instalment Using Multiple except Blocks</h2>
+<p class="intro">Program 5.7 calculates the instalment amount of a course fee. Two different exceptions are possible: a ValueError when the user types something that is not a whole number, and a ZeroDivisionError when the number of instalments is 0.</p>
+<div class="codebox" id="p5-7-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_5_7.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_5_7.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">try</span><span class="p">:</span>
+    <span class="n">fee</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the total course fee: "</span><span class="p">))</span>
+    <span class="n">parts</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the number of instalments: "</span><span class="p">))</span>
+    <span class="n">instalment</span> <span class="o">=</span> <span class="n">fee</span> <span class="o">/</span> <span class="n">parts</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Each instalment: ₹"</span><span class="p">,</span> <span class="n">instalment</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Please enter whole numbers only."</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"The number of instalments cannot be zero."</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Fee calculation over"</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_5_7.py" data-kind="main">try:
+    fee = int(input(&quot;Enter the total course fee: &quot;))
+    parts = int(input(&quot;Enter the number of instalments: &quot;))
+    instalment = fee / parts
+    print(&quot;Each instalment: ₹&quot;, instalment)
+except ValueError:
+    print(&quot;Please enter whole numbers only.&quot;)
+except ZeroDivisionError:
+    print(&quot;The number of instalments cannot be zero.&quot;)
+print(&quot;Fee calculation over&quot;)</textarea><textarea class="stdin-default" hidden>36000
+3</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox"><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p5-7.png" alt="Output of Program 5.7 (3 runs)" loading="lazy"><figcaption>Output of Program 5.7 (3 runs)</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Enter the total course fee: 36000
+Enter the number of instalments: 3
+Each instalment: ₹ 12000.0
+Fee calculation over
+
+Enter the total course fee: 36000
+Enter the number of instalments: 0
+The number of instalments cannot be zero.
+Fee calculation over
+
+Enter the total course fee: thirty
+Please enter whole numbers only.
+Fee calculation over</pre></details>
+<h3>How the program works</h3><p>Three runs are shown. In the first, ₹36,000 divided into 3 instalments gives 12000.0 and neither except block runs. In the second, the division by 0 raises a ZeroDivisionError; Python skips the ValueError block because its name does not match and runs the ZeroDivisionError block. In the third, int(&quot;thirty&quot;) raises a ValueError on the first input line, so the second prompt never appears and the first except block prints its message. Every run ends with Fee calculation over, because each exception was handled.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_5_7.py</code>. Open Command Prompt in that folder and type <code>python program_5_7.py</code>, or open the file in IDLE and press F5. Type each value after its prompt and press Enter.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p5-8">
+<p class="kicker">Program 5.8</p><h2>Program to Show the Effect of the Order of except Blocks</h2>
+<p class="intro">The order of the except blocks matters when one exception name is more general than another. The name Exception covers almost every exception that an ordinary program raises, including ZeroDivisionError. If a general block is written first, it catches the exception before the specific block below it is ever checked, as Program 5.8 shows.</p>
+<div class="codebox" id="p5-8-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_5_8.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_5_8.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">try</span><span class="p">:</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="mi">500</span> <span class="o">/</span> <span class="mi">0</span>
+<span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Some error occurred."</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Cannot divide by zero."</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_5_8.py" data-kind="main">try:
+    result = 500 / 0
+except Exception:
+    print(&quot;Some error occurred.&quot;)
+except ZeroDivisionError:
+    print(&quot;Cannot divide by zero.&quot;)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p5-8.png" alt="Output of Program 5.8" loading="lazy"><figcaption>Output of Program 5.8</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Some error occurred.</pre></details>
+<h3>How the program works</h3><p>The division raises a ZeroDivisionError. Python checks the first except block, finds that Exception includes ZeroDivisionError, and prints Some error occurred. The second block, which has the more useful message, is never reached. Python gives no warning about this order, so the mistake can easily go unnoticed.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_5_8.py</code>. Open Command Prompt in that folder and type <code>python program_5_8.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p5-9">
+<p class="kicker">Program 5.9</p><h2>Program to Handle Two Exceptions in a Single except Block</h2>
+<p class="intro">Program 5.9 stores four cities of Andhra Pradesh in a list and displays the city at a position entered by the user. A wrong entry may be text, which raises a ValueError, or a number outside the list, which raises an IndexError. Both are wrong positions, so one block handles them together.</p>
+<div class="codebox" id="p5-9-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_5_9.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_5_9.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">cities</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Visakhapatnam"</span><span class="p">,</span> <span class="s2">"Vijayawada"</span><span class="p">,</span> <span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"Tirupati"</span><span class="p">]</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">position</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter a position (0 to 3): "</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"City at that position:"</span><span class="p">,</span> <span class="n">cities</span><span class="p">[</span><span class="n">position</span><span class="p">])</span>
+<span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">IndexError</span><span class="p">)</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Invalid position."</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Exception:"</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_5_9.py" data-kind="main">cities = [&quot;Visakhapatnam&quot;, &quot;Vijayawada&quot;, &quot;Guntur&quot;, &quot;Tirupati&quot;]
+try:
+    position = int(input(&quot;Enter a position (0 to 3): &quot;))
+    print(&quot;City at that position:&quot;, cities[position])
+except (ValueError, IndexError) as e:
+    print(&quot;Invalid position.&quot;)
+    print(&quot;Exception:&quot;, type(e).__name__, &quot;-&quot;, e)</textarea><textarea class="stdin-default" hidden>2</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox"><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p5-9.png" alt="Output of Program 5.9 (3 runs)" loading="lazy"><figcaption>Output of Program 5.9 (3 runs)</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Enter a position (0 to 3): 2
+City at that position: Guntur
+
+Enter a position (0 to 3): seven
+Invalid position.
+Exception: ValueError - invalid literal for int() with base 10: &#x27;seven&#x27;
+
+Enter a position (0 to 3): 6
+Invalid position.
+Exception: IndexError - list index out of range</pre></details>
+<h3>How the program works</h3><p>In the first run, index 2 refers to Guntur, so no exception occurs. The second and third runs fail for different reasons: the text seven cannot be converted, and index 6 is beyond the last index 3. Both runs print the same line Invalid position., which comes from the single except block. The expression type(e).__name__ gives the name of the exception stored in e, which is why the last line reads ValueError in one run and IndexError in the other.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_5_9.py</code>. Open Command Prompt in that folder and type <code>python program_5_9.py</code>, or open the file in IDLE and press F5. Type each value after its prompt and press Enter.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p5-10">
+<p class="kicker">Program 5.10</p><h2>Program to Show How a Bare except Hides a Programming Mistake</h2>
+<p class="intro">A bare except appears convenient, because the programmer does not have to predict which exceptions may occur. This convenience is also its main risk. Since the block catches everything, it also catches exceptions caused by mistakes in the program itself, and it hides them behind a message that may be completely wrong. Program 5.10 calculates the cost of railway tickets, but its third line uses the name ticket where the variable is actually named tickets.</p>
+<div class="codebox" id="p5-10-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_5_10.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_5_10.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">try</span><span class="p">:</span>
+    <span class="n">price</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the ticket price: "</span><span class="p">))</span>
+    <span class="n">tickets</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the number of tickets: "</span><span class="p">))</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="n">price</span> <span class="o">*</span> <span class="n">ticket</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Total amount: ₹"</span><span class="p">,</span> <span class="n">total</span><span class="p">)</span>
+<span class="k">except</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Invalid input. Please enter numbers only."</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_5_10.py" data-kind="main">try:
+    price = int(input(&quot;Enter the ticket price: &quot;))
+    tickets = int(input(&quot;Enter the number of tickets: &quot;))
+    total = price * ticket
+    print(&quot;Total amount: ₹&quot;, total)
+except:
+    print(&quot;Invalid input. Please enter numbers only.&quot;)</textarea><textarea class="stdin-default" hidden>450
+3</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox"><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p5-10.png" alt="Output of Program 5.10" loading="lazy"><figcaption>Output of Program 5.10</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Enter the ticket price: 450
+Enter the number of tickets: 3
+Invalid input. Please enter numbers only.</pre></details>
+<h3>How the program works</h3><p>The user enters two correct numbers, 450 and 3. The multiplication then raises a NameError, because no variable named ticket exists. The bare except catches this NameError and prints Invalid input. Please enter numbers only., which blames the user for a mistake that is actually in the program. Neither the user nor the programmer is told that a variable name is wrong.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_5_10.py</code>. Open Command Prompt in that folder and type <code>python program_5_10.py</code>, or open the file in IDLE and press F5. Type each value after its prompt and press Enter.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p5-11">
+<p class="kicker">Program 5.11</p><h2>Program to Show a Bare except Catching an Exit Request</h2>
+<p class="intro">A bare except also catches two special exceptions that are not errors at all. A KeyboardInterrupt is raised when the user presses Ctrl + C to stop a running program, and a SystemExit is raised when the program asks to end itself by calling sys.exit(). Program 5.11 shows that a bare except can prevent a program from ending even when it is told to end.</p>
+<div class="codebox" id="p5-11-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_5_11.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_5_11.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Closing the program"</span><span class="p">)</span>
+    <span class="n">sys</span><span class="o">.</span><span class="n">exit</span><span class="p">()</span>
+<span class="k">except</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"The exit request was caught"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"The program is still running"</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_5_11.py" data-kind="main">import sys
+try:
+    print(&quot;Closing the program&quot;)
+    sys.exit()
+except:
+    print(&quot;The exit request was caught&quot;)
+print(&quot;The program is still running&quot;)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p5-11.png" alt="Output of Program 5.11" loading="lazy"><figcaption>Output of Program 5.11</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Closing the program
+The exit request was caught
+The program is still running</pre></details>
+<h3>How the program works</h3><p>The call sys.exit() raises a SystemExit exception, which would normally end the program at once. The bare except catches it and prints The exit request was caught, after which the last line prints The program is still running. The request to end the program has been silently cancelled.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_5_11.py</code>. Open Command Prompt in that folder and type <code>python program_5_11.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p5-12">
+<p class="kicker">Program 5.12</p><h2>Program to Catch Unexpected Errors with except Exception</h2>
+<p class="intro">A safer choice is to write except Exception. Exception is a general name that covers all the ordinary errors that a program may raise, such as ValueError, ZeroDivisionError, NameError and TypeError, but it does not cover KeyboardInterrupt and SystemExit. When it is combined with as e, the program can also display or record the real cause of the problem. Program 5.12 corrects Program 5.10 in this way, with a specific ValueError block first and an except Exception block as the last line of defence.</p>
+<div class="codebox" id="p5-12-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_5_12.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_5_12.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">try</span><span class="p">:</span>
+    <span class="n">price</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the ticket price: "</span><span class="p">))</span>
+    <span class="n">tickets</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the number of tickets: "</span><span class="p">))</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="n">price</span> <span class="o">*</span> <span class="n">ticket</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Total amount: ₹"</span><span class="p">,</span> <span class="n">total</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Invalid input. Please enter numbers only."</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Unexpected error:"</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_5_12.py" data-kind="main">try:
+    price = int(input(&quot;Enter the ticket price: &quot;))
+    tickets = int(input(&quot;Enter the number of tickets: &quot;))
+    total = price * ticket
+    print(&quot;Total amount: ₹&quot;, total)
+except ValueError:
+    print(&quot;Invalid input. Please enter numbers only.&quot;)
+except Exception as e:
+    print(&quot;Unexpected error:&quot;, type(e).__name__, &quot;-&quot;, e)</textarea><textarea class="stdin-default" hidden>abc</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox"><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p5-12.png" alt="Output of Program 5.12 (2 runs)" loading="lazy"><figcaption>Output of Program 5.12 (2 runs)</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Enter the ticket price: abc
+Invalid input. Please enter numbers only.
+
+Enter the ticket price: 450
+Enter the number of tickets: 3
+Unexpected error: NameError - name &#x27;ticket&#x27; is not defined</pre></details>
+<h3>How the program works</h3><p>In the first run, the text abc raises a ValueError, and the specific block gives the correct message about numbers. During the second run, the inputs are valid and the misspelled name raises a NameError. This exception does not match ValueError, so the except Exception block catches it and prints the real cause: NameError - name &#x27;ticket&#x27; is not defined. The programmer can now see the mistake and correct ticket to tickets.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_5_12.py</code>. Open Command Prompt in that folder and type <code>python program_5_12.py</code>, or open the file in IDLE and press F5. Type each value after its prompt and press Enter.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p5-13">
+<p class="kicker">Program 5.13</p><h2>Program to Show That a Bare except Must Be the Last Block</h2>
+<p class="intro">A bare except or an except Exception block must be the last except block of a try-except statement, because it matches everything that reaches it. For a bare except, Python enforces this rule itself. The following program, saved as last.py, places a bare except above a specific block:</p>
+<div class="codebox" id="p5-13-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">last.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="last.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">try</span><span class="p">:</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">/</span> <span class="mi">0</span>
+<span class="k">except</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Some error occurred."</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Cannot divide by zero."</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="last.py" data-kind="main">try:
+    result = 10 / 0
+except:
+    print(&quot;Some error occurred.&quot;)
+except ZeroDivisionError:
+    print(&quot;Cannot divide by zero.&quot;)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p5-13.png" alt="Output of Program 5.13" loading="lazy"><figcaption>Output of Program 5.13</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">  File &quot;last.py&quot;, line 3
+    except:
+    ^^^^^^^
+SyntaxError: default &#x27;except:&#x27; must be last</pre></details>
+<h3>How the program works</h3><p>Python treats the misplaced bare except as a syntax error. The report points to line 3 and states that the default except: must be last, and no statement of the program is executed.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>last.py</code>. Open Command Prompt in that folder and type <code>python last.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p5-14">
+<p class="kicker">Program 5.14</p><h2>Program to Calculate a Percentage Using the else Clause</h2>
+<p class="intro">Program 5.14 reads the total marks of a student out of 600. Only the conversion of the input is placed in the try block; the percentage is calculated in the else block.</p>
+<div class="codebox" id="p5-14-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_5_14.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_5_14.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">try</span><span class="p">:</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter total marks out of 600: "</span><span class="p">))</span>
+<span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Please enter the marks as a whole number."</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">percentage</span> <span class="o">=</span> <span class="n">total</span> <span class="o">/</span> <span class="mi">600</span> <span class="o">*</span> <span class="mi">100</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Percentage:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">percentage</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Result processing over"</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_5_14.py" data-kind="main">try:
+    total = int(input(&quot;Enter total marks out of 600: &quot;))
+except ValueError:
+    print(&quot;Please enter the marks as a whole number.&quot;)
+else:
+    percentage = total / 600 * 100
+    print(&quot;Percentage:&quot;, round(percentage, 2))
+print(&quot;Result processing over&quot;)</textarea><textarea class="stdin-default" hidden>486</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox"><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p5-14.png" alt="Output of Program 5.14 (2 runs)" loading="lazy"><figcaption>Output of Program 5.14 (2 runs)</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Enter total marks out of 600: 486
+Percentage: 81.0
+Result processing over
+
+Enter total marks out of 600: four hundred
+Please enter the marks as a whole number.
+Result processing over</pre></details>
+<h3>How the program works</h3><p>In the first run, 486 is converted without any exception, so the except block is skipped and the else block calculates 486 ÷ 600 × 100 = 81.0. With the text four hundred, the conversion raises a ValueError; the except block prints its message and the else block is skipped, so no percentage appears. The final line runs in both cases.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_5_14.py</code>. Open Command Prompt in that folder and type <code>python program_5_14.py</code>, or open the file in IDLE and press F5. Type each value after its prompt and press Enter.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p5-15">
+<p class="kicker">Program 5.15</p><h2>Program to Raise an Exception for Marks Outside the Valid Range</h2>
+<p class="intro">The traceback shows ValueError as the exception name and the programmer&#x27;s own words as the message. A raise statement is needed when a value is valid for Python but invalid for the problem. A mark of 125 is a perfectly good integer, yet it cannot be a mark out of 100, so Python will not object to it unless the program raises an exception itself, as in Program 5.15.</p>
+<div class="codebox" id="p5-15-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_5_15.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_5_15.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">try</span><span class="p">:</span>
+    <span class="n">marks</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter marks out of 100: "</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">marks</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">marks</span> <span class="o">&gt;</span> <span class="mi">100</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Marks must be between 0 and 100"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Marks accepted:"</span><span class="p">,</span> <span class="n">marks</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Error:"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_5_15.py" data-kind="main">try:
+    marks = int(input(&quot;Enter marks out of 100: &quot;))
+    if marks &lt; 0 or marks &gt; 100:
+        raise ValueError(&quot;Marks must be between 0 and 100&quot;)
+    print(&quot;Marks accepted:&quot;, marks)
+except ValueError as e:
+    print(&quot;Error:&quot;, e)</textarea><textarea class="stdin-default" hidden>78</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox"><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p5-15.png" alt="Output of Program 5.15 (2 runs)" loading="lazy"><figcaption>Output of Program 5.15 (2 runs)</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Enter marks out of 100: 78
+Marks accepted: 78
+
+Enter marks out of 100: 125
+Error: Marks must be between 0 and 100</pre></details>
+<h3>How the program works</h3><p>The value 78 lies between 0 and 100, so the condition is false, no exception is raised and the marks are accepted. The value 125 makes the condition true, so the raise statement creates a ValueError with the message Marks must be between 0 and 100. The print() call after it is skipped, and the except block prints the message stored in e.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_5_15.py</code>. Open Command Prompt in that folder and type <code>python program_5_15.py</code>, or open the file in IDLE and press F5. Type each value after its prompt and press Enter.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p5-16">
+<p class="kicker">Program 5.16</p><h2>Program to Catch Child Exceptions Using Their Parent LookupError</h2>
+<p class="intro">ZeroDivisionError belongs to the ArithmeticError family and KeyError belongs to the LookupError family. KeyboardInterrupt does not belong to the Exception family, which is why except Exception does not stop Ctrl + C from ending a program. Program 5.16 uses a single parent name to handle two different children.</p>
+<div class="codebox" id="p5-16-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_5_16.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_5_16.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">courses</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"BCA"</span><span class="p">,</span> <span class="s2">"BSc"</span><span class="p">,</span> <span class="s2">"BCom"</span><span class="p">]</span>
+<span class="n">fees</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"BCA"</span><span class="p">:</span> <span class="mi">32000</span><span class="p">,</span> <span class="s2">"BSc"</span><span class="p">:</span> <span class="mi">28000</span><span class="p">}</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Fee:"</span><span class="p">,</span> <span class="n">fees</span><span class="p">[</span><span class="n">courses</span><span class="p">[</span><span class="mi">2</span><span class="p">]])</span>
+<span class="k">except</span> <span class="ne">LookupError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Lookup failed:"</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Course:"</span><span class="p">,</span> <span class="n">courses</span><span class="p">[</span><span class="mi">5</span><span class="p">])</span>
+<span class="k">except</span> <span class="ne">LookupError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Lookup failed:"</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_5_16.py" data-kind="main">courses = [&quot;BCA&quot;, &quot;BSc&quot;, &quot;BCom&quot;]
+fees = {&quot;BCA&quot;: 32000, &quot;BSc&quot;: 28000}
+try:
+    print(&quot;Fee:&quot;, fees[courses[2]])
+except LookupError as e:
+    print(&quot;Lookup failed:&quot;, type(e).__name__, &quot;-&quot;, e)
+try:
+    print(&quot;Course:&quot;, courses[5])
+except LookupError as e:
+    print(&quot;Lookup failed:&quot;, type(e).__name__, &quot;-&quot;, e)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p5-16.png" alt="Output of Program 5.16" loading="lazy"><figcaption>Output of Program 5.16</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Lookup failed: KeyError - &#x27;BCom&#x27;
+Lookup failed: IndexError - list index out of range</pre></details>
+<h3>How the program works</h3><p>The element courses[2] is BCom, which is not a key of the dictionary fees, so the first try block raises a KeyError. The list has indexes 0 to 2 only, so courses[5] in the second try block raises an IndexError. Both exceptions are children of LookupError, so each except LookupError block catches its exception and prints the actual name and message.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_5_16.py</code>. Open Command Prompt in that folder and type <code>python program_5_16.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p5-17">
+<p class="kicker">Program 5.17</p><h2>Program to Handle an Insufficient Balance Using a User-Defined Exception</h2>
+<p class="intro">Program 5.17 applies these steps to a bank account with a balance of ₹15,000. The function withdraw() receives the balance and the amount, raises InsufficientBalanceError if the amount is larger than the balance, and otherwise returns the new balance.</p>
+<div class="codebox" id="p5-17-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_5_17.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_5_17.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">class</span><span class="w"> </span><span class="nc">InsufficientBalanceError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+    <span class="k">pass</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">withdraw</span><span class="p">(</span><span class="n">balance</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">amount</span> <span class="o">&gt;</span> <span class="n">balance</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">InsufficientBalanceError</span><span class="p">(</span><span class="s2">"balance is only ₹"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">balance</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">balance</span> <span class="o">-</span> <span class="n">amount</span>
+
+<span class="n">balance</span> <span class="o">=</span> <span class="mi">15000</span>
+<span class="k">for</span> <span class="n">amount</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">4000</span><span class="p">,</span> <span class="mi">20000</span><span class="p">]:</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Withdrawal requested: ₹"</span><span class="p">,</span> <span class="n">amount</span><span class="p">)</span>
+        <span class="n">balance</span> <span class="o">=</span> <span class="n">withdraw</span><span class="p">(</span><span class="n">balance</span><span class="p">,</span> <span class="n">amount</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Remaining balance: ₹"</span><span class="p">,</span> <span class="n">balance</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">InsufficientBalanceError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Transaction failed:"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_5_17.py" data-kind="main">class InsufficientBalanceError(Exception):
+    pass
+
+def withdraw(balance, amount):
+    if amount &gt; balance:
+        raise InsufficientBalanceError(&quot;balance is only ₹&quot; + str(balance))
+    return balance - amount
+
+balance = 15000
+for amount in [4000, 20000]:
+    try:
+        print(&quot;Withdrawal requested: ₹&quot;, amount)
+        balance = withdraw(balance, amount)
+        print(&quot;Remaining balance: ₹&quot;, balance)
+    except InsufficientBalanceError as e:
+        print(&quot;Transaction failed:&quot;, e)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p5-17.png" alt="Output of Program 5.17" loading="lazy"><figcaption>Output of Program 5.17</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Withdrawal requested: ₹ 4000
+Remaining balance: ₹ 11000
+Withdrawal requested: ₹ 20000
+Transaction failed: balance is only ₹11000</pre></details>
+<h3>How the program works</h3><p>The loop makes two withdrawal requests. The first request of ₹4,000 is less than ₹15,000, so withdraw() returns 11000 and the remaining balance is printed. The second request of ₹20,000 is more than ₹11,000, so withdraw() raises InsufficientBalanceError with the message balance is only ₹11000. The assignment to balance is skipped, the except block prints Transaction failed: followed by the message, and the balance stays at ₹11,000.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_5_17.py</code>. Open Command Prompt in that folder and type <code>python program_5_17.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p5-18">
+<p class="kicker">Program 5.18</p><h2>Program to Show That the finally Block Always Runs</h2>
+<p class="intro">Program 5.18 shares a group fare of ₹1,800 among a number of tickets. It catches a ZeroDivisionError, uses an else block for the result and a finally block for a closing message. It does not catch a ValueError, so that the behaviour of finally with an unhandled exception can also be seen.</p>
+<div class="codebox" id="p5-18-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">booking.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="booking.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">try</span><span class="p">:</span>
+    <span class="n">tickets</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the number of tickets: "</span><span class="p">))</span>
+    <span class="n">fare</span> <span class="o">=</span> <span class="mi">1800</span> <span class="o">/</span> <span class="n">tickets</span>
+<span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"The number of tickets cannot be zero."</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Fare per ticket: ₹"</span><span class="p">,</span> <span class="n">fare</span><span class="p">)</span>
+<span class="k">finally</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Booking counter closed"</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="booking.py" data-kind="main">try:
+    tickets = int(input(&quot;Enter the number of tickets: &quot;))
+    fare = 1800 / tickets
+except ZeroDivisionError:
+    print(&quot;The number of tickets cannot be zero.&quot;)
+else:
+    print(&quot;Fare per ticket: ₹&quot;, fare)
+finally:
+    print(&quot;Booking counter closed&quot;)</textarea><textarea class="stdin-default" hidden>3</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox"><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p5-18.png" alt="Output of Program 5.18 (3 runs)" loading="lazy"><figcaption>Output of Program 5.18 (3 runs)</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Enter the number of tickets: 3
+Fare per ticket: ₹ 600.0
+Booking counter closed
+
+Enter the number of tickets: 0
+The number of tickets cannot be zero.
+Booking counter closed
+
+Enter the number of tickets: two
+Booking counter closed
+Traceback (most recent call last):
+  File &quot;booking.py&quot;, line 2, in &lt;module&gt;
+    tickets = int(input(&quot;Enter the number of tickets: &quot;))
+ValueError: invalid literal for int() with base 10: &#x27;two&#x27;</pre></details>
+<h3>How the program works</h3><p>The program, saved as booking.py, was run three times. With 3 tickets, no exception occurs, so the else block prints 600.0 and the finally block prints Booking counter closed. With 0 tickets, the ZeroDivisionError is handled by the except block, and the finally block again prints its message. With the text two, a ValueError occurs that no block catches; the finally block still prints Booking counter closed, and only after that does Python print the traceback and stop.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>booking.py</code>. Open Command Prompt in that folder and type <code>python booking.py</code>, or open the file in IDLE and press F5. Type each value after its prompt and press Enter.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p5-19">
+<p class="kicker">Program 5.19</p><h2>Program to Close a File Using the finally Block</h2>
+<p class="intro">The real value of finally appears when a resource must be released. Program 5.19 opens a file named marks.txt for writing and saves a list of marks one by one. One entry, abc, is not a number. The file is closed in the finally block, so it is closed whether or not every entry is saved.</p>
+<div class="codebox" id="p5-19-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_5_19.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_5_19.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">scores</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"78"</span><span class="p">,</span> <span class="s2">"85"</span><span class="p">,</span> <span class="s2">"abc"</span><span class="p">,</span> <span class="s2">"91"</span><span class="p">]</span>
+<span class="n">file</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"marks.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">score</span> <span class="ow">in</span> <span class="n">scores</span><span class="p">:</span>
+        <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">score</span><span class="p">))</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Saved"</span><span class="p">,</span> <span class="n">score</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Error:"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+<span class="k">finally</span><span class="p">:</span>
+    <span class="n">file</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"File closed:"</span><span class="p">,</span> <span class="n">file</span><span class="o">.</span><span class="n">closed</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_5_19.py" data-kind="main">scores = [&quot;78&quot;, &quot;85&quot;, &quot;abc&quot;, &quot;91&quot;]
+file = open(&quot;marks.txt&quot;, &quot;w&quot;)
+try:
+    for score in scores:
+        file.write(str(int(score)) + &quot;\n&quot;)
+        print(&quot;Saved&quot;, score)
+except ValueError as e:
+    print(&quot;Error:&quot;, e)
+finally:
+    file.close()
+    print(&quot;File closed:&quot;, file.closed)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p5-19.png" alt="Output of Program 5.19" loading="lazy"><figcaption>Output of Program 5.19</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Saved 78
+Saved 85
+Error: invalid literal for int() with base 10: &#x27;abc&#x27;
+File closed: True</pre></details>
+<h3>How the program works</h3><p>The marks 78 and 85 are converted and written, so Saved 78 and Saved 85 are printed. The entry abc raises a ValueError, which stops the loop, so 91 is never saved; the except block prints the error message. Next, the finally block closes the file, and the attribute file.closed gives True, confirming that the file was closed even though the loop ended early. After the run, the file marks.txt contains the two lines 78 and 85.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_5_19.py</code>. Open Command Prompt in that folder and type <code>python program_5_19.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p5-20">
+<p class="kicker">Program 5.20</p><h2>Program to Log and Re-raise an Exception</h2>
+<p class="intro">Program 5.20 defines a function convert_marks() that converts text into an integer. If the conversion fails, the function prints a log message and re-raises the exception. The main program catches it and decides what to tell the user.</p>
+<div class="codebox" id="p5-20-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_5_20.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_5_20.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">convert_marks</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"Log: could not convert"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+        <span class="k">raise</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">first</span> <span class="o">=</span> <span class="n">convert_marks</span><span class="p">(</span><span class="s2">"82"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"First marks:"</span><span class="p">,</span> <span class="n">first</span><span class="p">)</span>
+    <span class="n">second</span> <span class="o">=</span> <span class="n">convert_marks</span><span class="p">(</span><span class="s2">"eighty"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Second marks:"</span><span class="p">,</span> <span class="n">second</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Main program:"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_5_20.py" data-kind="main">def convert_marks(text):
+    try:
+        return int(text)
+    except ValueError:
+        print(&quot;Log: could not convert&quot;, text)
+        raise
+
+try:
+    first = convert_marks(&quot;82&quot;)
+    print(&quot;First marks:&quot;, first)
+    second = convert_marks(&quot;eighty&quot;)
+    print(&quot;Second marks:&quot;, second)
+except ValueError as e:
+    print(&quot;Main program:&quot;, e)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p5-20.png" alt="Output of Program 5.20" loading="lazy"><figcaption>Output of Program 5.20</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">First marks: 82
+Log: could not convert eighty
+Main program: invalid literal for int() with base 10: &#x27;eighty&#x27;</pre></details>
+<h3>How the program works</h3><p>The first call converts 82 without any problem, so First marks: 82 is printed. In the second call, int(&quot;eighty&quot;) raises a ValueError. The except block inside the function prints the log line and the bare raise sends the same exception out of the function. The statement that would print the second marks is skipped, and the except block of the main program prints Main program: followed by the original message.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_5_20.py</code>. Open Command Prompt in that folder and type <code>python program_5_20.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p5-21">
+<p class="kicker">Program 5.21</p><h2>Program to Show a Re-raised Exception That Is Not Handled</h2>
+<p class="intro">If no outer block catches the re-raised exception, it is reported in a traceback after the log message has been printed. The following program is saved as seats.py:</p>
+<div class="codebox" id="p5-21-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">seats.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="seats.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">try</span><span class="p">:</span>
+    <span class="n">seats</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="s2">"forty"</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Log: invalid seat count"</span><span class="p">)</span>
+    <span class="k">raise</span>
+</code></pre><textarea class="src" hidden data-name="seats.py" data-kind="main">try:
+    seats = int(&quot;forty&quot;)
+except ValueError:
+    print(&quot;Log: invalid seat count&quot;)
+    raise</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p5-21.png" alt="Output of Program 5.21" loading="lazy"><figcaption>Output of Program 5.21</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Log: invalid seat count
+Traceback (most recent call last):
+  File &quot;seats.py&quot;, line 2, in &lt;module&gt;
+    seats = int(&quot;forty&quot;)
+ValueError: invalid literal for int() with base 10: &#x27;forty&#x27;</pre></details>
+<h3>How the program works</h3><p>The conversion of forty raises a ValueError, and the except block prints Log: invalid seat count. The bare raise then raises the same exception again. Since no other block is waiting to catch it, Python prints the traceback, which still points to line 2, where the exception first occurred.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>seats.py</code>. Open Command Prompt in that folder and type <code>python seats.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p5-22">
+<p class="kicker">Program 5.22</p><h2>Program to Check an Assumption Using assert</h2>
+<p class="intro">Assertions are mainly used for checking assumptions during development. A programmer often relies on facts that should always hold if the program is correct, such as a total that is never zero or a list that is never empty. An assertion states such a fact in the code. If a mistake elsewhere in the program breaks the assumption, the assertion fails at once, close to the cause, instead of letting the program continue and fail later in a confusing way. Program 5.22 uses an assertion inside a function that calculates a percentage. It is saved as percent.py.</p>
+<div class="codebox" id="p5-22-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">percent.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="percent.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">percentage</span><span class="p">(</span><span class="n">obtained</span><span class="p">,</span> <span class="n">total</span><span class="p">):</span>
+    <span class="k">assert</span> <span class="n">total</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"Total marks must be greater than zero"</span>
+    <span class="k">return</span> <span class="n">obtained</span> <span class="o">/</span> <span class="n">total</span> <span class="o">*</span> <span class="mi">100</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Percentage:"</span><span class="p">,</span> <span class="n">percentage</span><span class="p">(</span><span class="mi">450</span><span class="p">,</span> <span class="mi">500</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Percentage:"</span><span class="p">,</span> <span class="n">percentage</span><span class="p">(</span><span class="mi">450</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+</code></pre><textarea class="src" hidden data-name="percent.py" data-kind="main">def percentage(obtained, total):
+    assert total &gt; 0, &quot;Total marks must be greater than zero&quot;
+    return obtained / total * 100
+
+print(&quot;Percentage:&quot;, percentage(450, 500))
+print(&quot;Percentage:&quot;, percentage(450, 0))</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p5-22.png" alt="Output of Program 5.22" loading="lazy"><figcaption>Output of Program 5.22</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Percentage: 90.0
+Traceback (most recent call last):
+  File &quot;percent.py&quot;, line 6, in &lt;module&gt;
+    print(&quot;Percentage:&quot;, percentage(450, 0))
+                         ~~~~~~~~~~^^^^^^^^
+  File &quot;percent.py&quot;, line 2, in percentage
+    assert total &gt; 0, &quot;Total marks must be greater than zero&quot;
+           ^^^^^^^^^
+AssertionError: Total marks must be greater than zero</pre></details>
+<h3>How the program works</h3><p>The first call passes a total of 500, so the assertion is true and the function returns 450 ÷ 500 × 100 = 90.0. The second call passes a total of 0, so the condition total &gt; 0 is false and Python raises an AssertionError. The traceback lists two File lines: line 6, where the function was called, and line 2, the assertion inside the function, followed by the message given in the assert statement.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>percent.py</code>. Open Command Prompt in that folder and type <code>python percent.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article>
+<nav class="pager"><a href="ch4.html">&larr; Chapter 4</a><a href="ch6.html">Chapter 6 &rarr;</a></nav></div></div></main>
+<footer class="foot"><div class="wrap">Appendix to <i>Python Programming</i> by Dr. Puneet Kumar. Programs tested with Python 3.13. The Run button uses <a href="https://pyodide.org" rel="noopener">Pyodide</a> (Python in the browser).</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

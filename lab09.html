@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab Practical 9 · Python Programming Practicals</title>
+<meta name="description" content="Create a dictionary with student roll number as keys and names/marks as values.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><span class="logo" aria-hidden="true">Py</span><span><b>Python Programming</b><small>Practical Companion</small></span></a>
+<button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<nav class="nav"><a href="index.html">Home</a><a href="chapters.html">Chapter Programs</a><a href="labs.html" class=on>Lab Practicals</a><a href="setup.html">Setup</a></nav></div></header>
+<main class="wrap"><div class="crumbs"><a href="index.html">Home</a> / <a href="labs.html">Lab Practicals</a> / Practical 9</div>
+<section class="hero small lab"><p class="kicker">Lab Practical 9 of 16</p><h1>Create a dictionary with student roll number as keys and names/marks as values.</h1><ul class="subs"><li>a. Accessing, adding, updating, and deleting key-value pairs.</li><li>b. Iterating through keys, values, and items.</li></ul>
+<p class="based">Based on Program 3.21 to Program 3.26 (Chapter 3)</p></section>
+<div class="labgrid">
+<section><h2>Aim</h2><p>To create a dictionary of students with roll numbers as keys and (name, marks) as values, to access, add, update and delete entries, and to iterate through its keys, values and items.</p></section>
+<section><h2>Concepts used</h2><ul><li>Dictionary creation</li><li>Access with [] and get()</li><li>Adding and updating by assignment</li><li>del, pop() and popitem()</li><li>keys(), values() and items()</li></ul><p class="muted">This program needs no keyboard input.</p></section>
+<section class="wide"><h2>Logic</h2><ol><li>(a) Create the dictionary and read a value with [] and get().</li><li>Add a new roll number, update an existing student&#x27;s marks and delete entries with del and pop().</li><li>(b) Loop over keys(), values() and items() and compute the class average.</li></ol></section></div>
+<h2>Program</h2>
+<div class="codebox" id="lab09-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">dict_lab.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="dict_lab.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="c1"># Lab 9: Dictionary with roll numbers as keys and (name, marks) as values</span>
+<span class="n">students</span> <span class="o">=</span> <span class="p">{</span><span class="mi">101</span><span class="p">:</span> <span class="p">(</span><span class="s2">"Ravi"</span><span class="p">,</span> <span class="mi">78</span><span class="p">),</span> <span class="mi">102</span><span class="p">:</span> <span class="p">(</span><span class="s2">"Sita"</span><span class="p">,</span> <span class="mi">92</span><span class="p">),</span> <span class="mi">103</span><span class="p">:</span> <span class="p">(</span><span class="s2">"Arjun"</span><span class="p">,</span> <span class="mi">65</span><span class="p">)}</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Dictionary          :"</span><span class="p">,</span> <span class="n">students</span><span class="p">)</span>
+
+<span class="c1"># (a) Accessing, adding, updating and deleting</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"(a) Roll 102        :"</span><span class="p">,</span> <span class="n">students</span><span class="p">[</span><span class="mi">102</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"    Name of 101     :"</span><span class="p">,</span> <span class="n">students</span><span class="p">[</span><span class="mi">101</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"    get(110)        :"</span><span class="p">,</span> <span class="n">students</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="mi">110</span><span class="p">,</span> <span class="s2">"Not found"</span><span class="p">))</span>
+<span class="n">students</span><span class="p">[</span><span class="mi">104</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"Meena"</span><span class="p">,</span> <span class="mi">88</span><span class="p">)</span>                 <span class="c1"># add</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"    After adding    :"</span><span class="p">,</span> <span class="n">students</span><span class="p">)</span>
+<span class="n">students</span><span class="p">[</span><span class="mi">103</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"Arjun"</span><span class="p">,</span> <span class="mi">70</span><span class="p">)</span>                 <span class="c1"># update</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"    After updating  :"</span><span class="p">,</span> <span class="n">students</span><span class="p">)</span>
+<span class="k">del</span> <span class="n">students</span><span class="p">[</span><span class="mi">101</span><span class="p">]</span>                             <span class="c1"># delete with del</span>
+<span class="n">removed</span> <span class="o">=</span> <span class="n">students</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">102</span><span class="p">)</span>                   <span class="c1"># delete with pop()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"    pop(102) gave   :"</span><span class="p">,</span> <span class="n">removed</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"    After deleting  :"</span><span class="p">,</span> <span class="n">students</span><span class="p">)</span>
+<span class="n">students</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="mi">101</span><span class="p">:</span> <span class="p">(</span><span class="s2">"Ravi"</span><span class="p">,</span> <span class="mi">80</span><span class="p">),</span> <span class="mi">105</span><span class="p">:</span> <span class="p">(</span><span class="s2">"Kiran"</span><span class="p">,</span> <span class="mi">59</span><span class="p">)})</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"    After update()  :"</span><span class="p">,</span> <span class="n">students</span><span class="p">)</span>
+
+<span class="c1"># (b) Iterating through keys, values and items</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"(b) Keys            :"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">students</span><span class="o">.</span><span class="n">keys</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"    Values          :"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">students</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
+<span class="k">for</span> <span class="n">roll</span> <span class="ow">in</span> <span class="n">students</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"    key -&gt;"</span><span class="p">,</span> <span class="n">roll</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">marks</span> <span class="ow">in</span> <span class="n">students</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"    value -&gt;"</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">marks</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"    Roll  Name    Marks"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">roll</span><span class="p">,</span> <span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">marks</span><span class="p">)</span> <span class="ow">in</span> <span class="n">students</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"   "</span><span class="p">,</span> <span class="n">roll</span><span class="p">,</span> <span class="s2">" "</span><span class="p">,</span> <span class="n">name</span><span class="o">.</span><span class="n">ljust</span><span class="p">(</span><span class="mi">7</span><span class="p">),</span> <span class="n">marks</span><span class="p">)</span>
+<span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">marks</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">marks</span> <span class="ow">in</span> <span class="n">students</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"    Class average   :"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">total</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">students</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
+</code></pre><textarea class="src" hidden data-name="dict_lab.py" data-kind="main"># Lab 9: Dictionary with roll numbers as keys and (name, marks) as values
+students = {101: (&quot;Ravi&quot;, 78), 102: (&quot;Sita&quot;, 92), 103: (&quot;Arjun&quot;, 65)}
+print(&quot;Dictionary          :&quot;, students)
+
+# (a) Accessing, adding, updating and deleting
+print(&quot;(a) Roll 102        :&quot;, students[102])
+print(&quot;    Name of 101     :&quot;, students[101][0])
+print(&quot;    get(110)        :&quot;, students.get(110, &quot;Not found&quot;))
+students[104] = (&quot;Meena&quot;, 88)                 # add
+print(&quot;    After adding    :&quot;, students)
+students[103] = (&quot;Arjun&quot;, 70)                 # update
+print(&quot;    After updating  :&quot;, students)
+del students[101]                             # delete with del
+removed = students.pop(102)                   # delete with pop()
+print(&quot;    pop(102) gave   :&quot;, removed)
+print(&quot;    After deleting  :&quot;, students)
+students.update({101: (&quot;Ravi&quot;, 80), 105: (&quot;Kiran&quot;, 59)})
+print(&quot;    After update()  :&quot;, students)
+
+# (b) Iterating through keys, values and items
+print(&quot;(b) Keys            :&quot;, list(students.keys()))
+print(&quot;    Values          :&quot;, list(students.values()))
+for roll in students.keys():
+    print(&quot;    key -&gt;&quot;, roll)
+for name, marks in students.values():
+    print(&quot;    value -&gt;&quot;, name, marks)
+print(&quot;    Roll  Name    Marks&quot;)
+for roll, (name, marks) in students.items():
+    print(&quot;   &quot;, roll, &quot; &quot;, name.ljust(7), marks)
+total = sum(marks for name, marks in students.values())
+print(&quot;    Class average   :&quot;, round(total / len(students), 2))
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h2>Output</h2><figure class="shot"><img src="img/lab09.png" alt="Output of Lab Practical 9" loading="lazy"><figcaption>Output of Lab Practical 9</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Dictionary          : {101: (&#x27;Ravi&#x27;, 78), 102: (&#x27;Sita&#x27;, 92), 103: (&#x27;Arjun&#x27;, 65)}
+(a) Roll 102        : (&#x27;Sita&#x27;, 92)
+    Name of 101     : Ravi
+    get(110)        : Not found
+    After adding    : {101: (&#x27;Ravi&#x27;, 78), 102: (&#x27;Sita&#x27;, 92), 103: (&#x27;Arjun&#x27;, 65), 104: (&#x27;Meena&#x27;, 88)}
+    After updating  : {101: (&#x27;Ravi&#x27;, 78), 102: (&#x27;Sita&#x27;, 92), 103: (&#x27;Arjun&#x27;, 70), 104: (&#x27;Meena&#x27;, 88)}
+    pop(102) gave   : (&#x27;Sita&#x27;, 92)
+    After deleting  : {103: (&#x27;Arjun&#x27;, 70), 104: (&#x27;Meena&#x27;, 88)}
+    After update()  : {103: (&#x27;Arjun&#x27;, 70), 104: (&#x27;Meena&#x27;, 88), 101: (&#x27;Ravi&#x27;, 80), 105: (&#x27;Kiran&#x27;, 59)}
+(b) Keys            : [103, 104, 101, 105]
+    Values          : [(&#x27;Arjun&#x27;, 70), (&#x27;Meena&#x27;, 88), (&#x27;Ravi&#x27;, 80), (&#x27;Kiran&#x27;, 59)]
+    key -&gt; 103
+    key -&gt; 104
+    key -&gt; 101
+    key -&gt; 105
+    value -&gt; Arjun 70
+    value -&gt; Meena 88
+    value -&gt; Ravi 80
+    value -&gt; Kiran 59
+    Roll  Name    Marks
+    103   Arjun   70
+    104   Meena   88
+    101   Ravi    80
+    105   Kiran   59
+    Class average   : 74.25</pre></details>
+<h2>How it works</h2><p>Each roll number is a key and each value is a tuple of name and marks. students[102] returns Sita&#x27;s tuple, and get(110, &quot;Not found&quot;) returns the default because 110 is absent. Assigning to a new key (104) adds an entry, while assigning to an existing key (103) replaces its value. del removes roll 101, and pop(102) removes roll 102 and returns its value. update() adds 105 and puts 101 back. In part (b), keys() gives the roll numbers, values() gives the tuples, which are unpacked into name and marks, and items() gives (key, value) pairs. The four marks 70, 88, 80 and 59 total 297, so the average is 74.25.</p>
+<h2>Running it on your computer</h2><p>Save the program as <code>dict_lab.py</code>. Open Command Prompt in the same folder and type <code>python dict_lab.py</code>, or open the file in IDLE and press <b>F5</b>.</p>
+<h2>Common mistakes</h2><ul><li>Reading a missing key with []; it raises KeyError. Use get() when the key may be absent.</li><li>Using a list as a key; keys must be immutable.</li><li>Changing a dictionary&#x27;s size while looping over it.</li></ul>
+<h2>Viva questions</h2><details class="qa"><summary>What happens when you assign to an existing key?</summary><p>Its old value is replaced.</p></details><details class="qa"><summary>Difference between d[key] and d.get(key)?</summary><p>d[key] raises KeyError for a missing key; get() returns None or a default.</p></details><details class="qa"><summary>What does items() return?</summary><p>A view of (key, value) pairs.</p></details>
+<nav class="pager"><a href="lab08.html">&larr; Practical 8</a><a href="lab10.html">Practical 10 &rarr;</a></nav></main>
+<footer class="foot"><div class="wrap">Appendix to <i>Python Programming</i> by Dr. Puneet Kumar. Programs tested with Python 3.13. The Run button uses <a href="https://pyodide.org" rel="noopener">Pyodide</a> (Python in the browser).</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

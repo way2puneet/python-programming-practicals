@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab Practical 3 · Python Programming Practicals</title>
+<meta name="description" content="Accept user input (name, age, height, student status) and display each value with its type using type().">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><span class="logo" aria-hidden="true">Py</span><span><b>Python Programming</b><small>Practical Companion</small></span></a>
+<button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<nav class="nav"><a href="index.html">Home</a><a href="chapters.html">Chapter Programs</a><a href="labs.html" class=on>Lab Practicals</a><a href="setup.html">Setup</a></nav></div></header>
+<main class="wrap"><div class="crumbs"><a href="index.html">Home</a> / <a href="labs.html">Lab Practicals</a> / Practical 3</div>
+<section class="hero small lab"><p class="kicker">Lab Practical 3 of 16</p><h1>Accept user input (name, age, height, student status) and display each value with its type using type().</h1>
+<p class="based">Based on Program 1.7, Program 1.8 and Program 1.21 (Chapter 1)</p></section>
+<div class="labgrid">
+<section><h2>Aim</h2><p>To read a name, age, height and student status from the keyboard, convert each value to a suitable data type and display it with its type.</p></section>
+<section><h2>Concepts used</h2><ul><li>input() function</li><li>Explicit type conversion with int(), float()</li><li>Comparison producing a bool</li><li>type() function</li></ul><p class="muted">Input used for the output below: <code>Ravi Teja</code>, <code>19</code>, <code>5.8</code>, <code>yes</code></p></section>
+<section class="wide"><h2>Logic</h2><ol><li>Read the name as a string; input() always returns a string.</li><li>Read the age and convert it to int.</li><li>Read the height and convert it to float.</li><li>Read yes or no and convert the answer to a Boolean value by comparison.</li><li>Display every value with type().</li></ol></section></div>
+<h2>Program</h2>
+<div class="codebox" id="lab03-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">user_input.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="user_input.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="c1"># Lab 3: Accept user input and display each value with its type</span>
+<span class="n">name</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Enter your name: "</span><span class="p">)</span>
+<span class="n">age_text</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Enter your age: "</span><span class="p">)</span>
+<span class="n">age</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">age_text</span><span class="p">)</span>
+<span class="n">height</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter your height in feet: "</span><span class="p">))</span>
+<span class="n">status</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Are you a student (yes/no)? "</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"yes"</span>
+
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Age as typed :"</span><span class="p">,</span> <span class="nb">repr</span><span class="p">(</span><span class="n">age_text</span><span class="p">),</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">age_text</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Name   :"</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">name</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Age    :"</span><span class="p">,</span> <span class="n">age</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">age</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Height :"</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">height</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Student:"</span><span class="p">,</span> <span class="n">status</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">status</span><span class="p">))</span>
+</code></pre><textarea class="src" hidden data-name="user_input.py" data-kind="main"># Lab 3: Accept user input and display each value with its type
+name = input(&quot;Enter your name: &quot;)
+age_text = input(&quot;Enter your age: &quot;)
+age = int(age_text)
+height = float(input(&quot;Enter your height in feet: &quot;))
+status = input(&quot;Are you a student (yes/no)? &quot;).strip().lower() == &quot;yes&quot;
+
+print()
+print(&quot;Age as typed :&quot;, repr(age_text), &quot;-&gt;&quot;, type(age_text))
+print()
+print(&quot;Name   :&quot;, name, &quot;-&gt;&quot;, type(name))
+print(&quot;Age    :&quot;, age, &quot;-&gt;&quot;, type(age))
+print(&quot;Height :&quot;, height, &quot;-&gt;&quot;, type(height))
+print(&quot;Student:&quot;, status, &quot;-&gt;&quot;, type(status))
+</textarea><textarea class="stdin-default" hidden>Ravi Teja
+19
+5.8
+yes</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox"><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h2>Output</h2><figure class="shot"><img src="img/lab03.png" alt="Output of Lab Practical 3" loading="lazy"><figcaption>Output of Lab Practical 3</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Enter your name: Ravi Teja
+Enter your age: 19
+Enter your height in feet: 5.8
+Are you a student (yes/no)? yes
+
+Age as typed : &#x27;19&#x27; -&gt; &lt;class &#x27;str&#x27;&gt;
+
+Name   : Ravi Teja -&gt; &lt;class &#x27;str&#x27;&gt;
+Age    : 19 -&gt; &lt;class &#x27;int&#x27;&gt;
+Height : 5.8 -&gt; &lt;class &#x27;float&#x27;&gt;
+Student: True -&gt; &lt;class &#x27;bool&#x27;&gt;</pre></details>
+<h2>How it works</h2><p>input() always returns a string, which the line Age as typed proves: the age arrives as &#x27;19&#x27; of type str. int() converts it to the integer 19, and float() converts 5.8 into the floating-point number 5.8. The name needs no conversion, so its type stays str. For the status, the answer is stripped of spaces, changed to small letters and compared with &quot;yes&quot;; the comparison gives True, a value of type bool.</p>
+<h2>Running it on your computer</h2><p>Save the program as <code>user_input.py</code>. Open Command Prompt in the same folder and type <code>python user_input.py</code>, or open the file in IDLE and press <b>F5</b>. Type each value after its prompt and press Enter. This program reads input. On the website, type one value per line in the Input box before pressing Run; in a terminal, type each value after its prompt and press Enter.</p>
+<h2>Common mistakes</h2><ul><li>Adding two values from input() without int(); &quot;25&quot; + &quot;40&quot; gives &quot;2540&quot;.</li><li>Typing a decimal value such as 19.5 for int(); it raises a ValueError.</li><li>Using bool(input(...)) for yes/no; any non-empty string, even &quot;no&quot;, gives True.</li></ul>
+<h2>Viva questions</h2><details class="qa"><summary>What type does input() return?</summary><p>Always str.</p></details><details class="qa"><summary>How do you read a whole number from the user?</summary><p>int(input(&quot;prompt&quot;)).</p></details><details class="qa"><summary>Why is bool(&quot;no&quot;) True?</summary><p>Any non-empty string is treated as True.</p></details>
+<nav class="pager"><a href="lab02.html">&larr; Practical 2</a><a href="lab04.html">Practical 4 &rarr;</a></nav></main>
+<footer class="foot"><div class="wrap">Appendix to <i>Python Programming</i> by Dr. Puneet Kumar. Programs tested with Python 3.13. The Run button uses <a href="https://pyodide.org" rel="noopener">Pyodide</a> (Python in the browser).</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

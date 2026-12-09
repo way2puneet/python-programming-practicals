@@ -1,0 +1,1307 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 3: Strings and Collections · Python Programming Practicals</title>
+<meta name="description" content="Programs 3.1 to 3.26 of Chapter 3, Strings and Collections, with code, output and Run button.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><span class="logo" aria-hidden="true">Py</span><span><b>Python Programming</b><small>Practical Companion</small></span></a>
+<button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<nav class="nav"><a href="index.html">Home</a><a href="chapters.html" class=on>Chapter Programs</a><a href="labs.html">Lab Practicals</a><a href="setup.html">Setup</a></nav></div></header>
+<main class="wrap"><div class="crumbs" id="top"><a href="index.html">Home</a> / <a href="chapters.html">Chapter Programs</a> / Chapter 3</div>
+<section class="hero small"><p class="kicker">Chapter 3 &middot; 26 programs</p><h1>Strings and Collections</h1>
+<p>Every program of Chapter 3 with its code, the real output and a Run button. Programs 3.1 to 3.26.</p></section>
+<div class="layout"><aside class="toc"><details open><summary>Programs in this chapter</summary><ol><li><a href="#p3-1"><b>3.1</b> Display Information about a Word Using Built-in Functions</a></li><li><a href="#p3-2"><b>3.2</b> Convert Lowercase Letters to Uppercase Using ord() and chr()</a></li><li><a href="#p3-3"><b>3.3</b> Compare City Names and Change the Case of a String</a></li><li><a href="#p3-4"><b>3.4</b> Search and Count Words in a Sentence</a></li><li><a href="#p3-5"><b>3.5</b> Count Letters, Digits, Spaces and Other Characters in a String</a></li><li><a href="#p3-6"><b>3.6</b> Check the Strength of a Password</a></li><li><a href="#p3-7"><b>3.7</b> Process a Student Record Stored as Comma-Separated Text</a></li><li><a href="#p3-8"><b>3.8</b> Reverse the Order of Words in a Sentence</a></li><li><a href="#p3-9"><b>3.9</b> Print a Fee Receipt Using Stripping and Alignment Methods</a></li><li><a href="#p3-10"><b>3.10</b> Display the Marks of a Student Using List Indexing</a></li><li><a href="#p3-11"><b>3.11</b> Update and Delete Elements of a List</a></li><li><a href="#p3-12"><b>3.12</b> Store and Display the Marks of Students Using a Nested List</a></li><li><a href="#p3-13"><b>3.13</b> Add Two Matrices Using Nested Lists</a></li><li><a href="#p3-14"><b>3.14</b> Perform Basic Operations on Lists</a></li><li><a href="#p3-15"><b>3.15</b> Manage a Railway Waiting List Using List Methods</a></li><li><a href="#p3-16"><b>3.16</b> Demonstrate Tuple Packing and Unpacking</a></li><li><a href="#p3-17"><b>3.17</b> Access the Elements of a Tuple of Months</a></li><li><a href="#p3-18"><b>3.18</b> Update a Tuple by Building a New Tuple</a></li><li><a href="#p3-19"><b>3.19</b> Remove Elements from a Tuple and Delete the Tuple</a></li><li><a href="#p3-20"><b>3.20</b> Display Railway Fares Stored in a Nested Tuple</a></li><li><a href="#p3-21"><b>3.21</b> Create Dictionaries in Different Ways</a></li><li><a href="#p3-22"><b>3.22</b> Look Up Numbers in a Telephone Directory</a></li><li><a href="#p3-23"><b>3.23</b> Modify and Add Entries in a Stock Dictionary</a></li><li><a href="#p3-24"><b>3.24</b> Count the Frequency of Words and Letters Using a Dictionary</a></li><li><a href="#p3-25"><b>3.25</b> Delete Items from a Dictionary</a></li><li><a href="#p3-26"><b>3.26</b> Prepare Student Results Using Dictionary Methods</a></li></ol></details></aside>
+<div class="main"><article class="prog" id="p3-1">
+<p class="kicker">Program 3.1</p><h2>Program to Display Information about a Word Using Built-in Functions</h2>
+<p class="intro">The function str() is needed whenever a number has to be joined to text with the + operator, because Python does not join a string and an integer directly. The expression &quot;Total: &quot; + str(500) gives &#x27;Total: 500&#x27;, whereas &quot;Total: &quot; + 500 produces a TypeError. All these functions are applied to the name of a city in Program 3.1:</p>
+<div class="codebox" id="p3-1-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_3_1.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_3_1.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">word</span> <span class="o">=</span> <span class="s2">"Visakhapatnam"</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Word:"</span><span class="p">,</span> <span class="n">word</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Number of characters:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">word</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Largest character:"</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">word</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Smallest character:"</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">word</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Characters in sorted order:"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">word</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Code of first character:"</span><span class="p">,</span> <span class="nb">ord</span><span class="p">(</span><span class="n">word</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Character with code 66:"</span><span class="p">,</span> <span class="nb">chr</span><span class="p">(</span><span class="mi">66</span><span class="p">))</span>
+<span class="n">pin</span> <span class="o">=</span> <span class="mi">530001</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"PIN code as text: "</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">pin</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Digits in PIN code:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">pin</span><span class="p">)))</span>
+</code></pre><textarea class="src" hidden data-name="program_3_1.py" data-kind="main">word = &quot;Visakhapatnam&quot;
+print(&quot;Word:&quot;, word)
+print(&quot;Number of characters:&quot;, len(word))
+print(&quot;Largest character:&quot;, max(word))
+print(&quot;Smallest character:&quot;, min(word))
+print(&quot;Characters in sorted order:&quot;, sorted(word))
+print(&quot;Code of first character:&quot;, ord(word[0]))
+print(&quot;Character with code 66:&quot;, chr(66))
+pin = 530001
+print(&quot;PIN code as text: &quot; + str(pin))
+print(&quot;Digits in PIN code:&quot;, len(str(pin)))</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p3-1.png" alt="Output of Program 3.1" loading="lazy"><figcaption>Output of Program 3.1</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Word: Visakhapatnam
+Number of characters: 13
+Largest character: t
+Smallest character: V
+Characters in sorted order: [&#x27;V&#x27;, &#x27;a&#x27;, &#x27;a&#x27;, &#x27;a&#x27;, &#x27;a&#x27;, &#x27;h&#x27;, &#x27;i&#x27;, &#x27;k&#x27;, &#x27;m&#x27;, &#x27;n&#x27;, &#x27;p&#x27;, &#x27;s&#x27;, &#x27;t&#x27;]
+Code of first character: 86
+Character with code 66: B
+PIN code as text: 530001
+Digits in PIN code: 6</pre></details>
+<h3>How the program works</h3><p>The word &quot;Visakhapatnam&quot; has 13 characters, so len() returns 13. Among its characters, the small letter t has the largest code and the capital V has the smallest code, so max() returns t and min() returns V; for the same reason, V comes first in the list returned by sorted(), followed by the four a characters. The first character V has the code 86. The code 66 belongs to the capital letter B. Finally, str(pin) converts the integer 530001 into the string &#x27;530001&#x27;, which can be joined with + and whose length is 6.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_3_1.py</code>. Open Command Prompt in that folder and type <code>python program_3_1.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p3-2">
+<p class="kicker">Program 3.2</p><h2>Program to Convert Lowercase Letters to Uppercase Using ord() and chr()</h2>
+<p class="intro">Since the codes of the small letters are exactly 32 more than the codes of the matching capital letters, ord() and chr() can convert the case of a letter without any string method:</p>
+<div class="codebox" id="p3-2-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_3_2.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_3_2.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">text</span> <span class="o">=</span> <span class="s2">"andhra pradesh"</span>
+<span class="n">result</span> <span class="o">=</span> <span class="s2">""</span>
+<span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
+    <span class="k">if</span> <span class="s2">"a"</span> <span class="o">&lt;=</span> <span class="n">ch</span> <span class="o">&lt;=</span> <span class="s2">"z"</span><span class="p">:</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">result</span> <span class="o">+</span> <span class="nb">chr</span><span class="p">(</span><span class="nb">ord</span><span class="p">(</span><span class="n">ch</span><span class="p">)</span> <span class="o">-</span> <span class="mi">32</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">result</span> <span class="o">+</span> <span class="n">ch</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Original text :"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Converted text:"</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_3_2.py" data-kind="main">text = &quot;andhra pradesh&quot;
+result = &quot;&quot;
+for ch in text:
+    if &quot;a&quot; &lt;= ch &lt;= &quot;z&quot;:
+        result = result + chr(ord(ch) - 32)
+    else:
+        result = result + ch
+print(&quot;Original text :&quot;, text)
+print(&quot;Converted text:&quot;, result)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p3-2.png" alt="Output of Program 3.2" loading="lazy"><figcaption>Output of Program 3.2</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Original text : andhra pradesh
+Converted text: ANDHRA PRADESH</pre></details>
+<h3>How the program works</h3><p>The loop takes the characters of &quot;andhra pradesh&quot; one by one. For each small letter, ord(ch) - 32 gives the code of the matching capital letter, and chr() turns that code back into a character; a (97) becomes A (65), n (110) becomes N (78), and so on. The space does not lie between &quot;a&quot; and &quot;z&quot;, so it is added to result unchanged, and the final string printed is ANDHRA PRADESH.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_3_2.py</code>. Open Command Prompt in that folder and type <code>python program_3_2.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p3-3">
+<p class="kicker">Program 3.3</p><h2>Program to Compare City Names and Change the Case of a String</h2>
+<p class="intro">For this reason, casefold() is the preferred method when two strings must be compared without considering case, while lower() is preferred when the text is only to be displayed in small letters. The method title() also needs some care, because it treats every non-letter character as the end of a word; it converts &quot;they&#x27;re&quot; into &quot;They&#x27;Re&quot;, which is not the expected form. Program 3.3 applies these methods to the name of a city and to the name of a university:</p>
+<div class="codebox" id="p3-3-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_3_3.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_3_3.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">city1</span> <span class="o">=</span> <span class="s2">"VIJAYAWADA"</span>
+<span class="n">city2</span> <span class="o">=</span> <span class="s2">"Vijayawada"</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Direct comparison :"</span><span class="p">,</span> <span class="n">city1</span> <span class="o">==</span> <span class="n">city2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Using lower()     :"</span><span class="p">,</span> <span class="n">city1</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="n">city2</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Using casefold()  :"</span><span class="p">,</span> <span class="n">city1</span><span class="o">.</span><span class="n">casefold</span><span class="p">()</span> <span class="o">==</span> <span class="n">city2</span><span class="o">.</span><span class="n">casefold</span><span class="p">())</span>
+<span class="n">name</span> <span class="o">=</span> <span class="s2">"sri venkateswara UNIVERSITY"</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"upper()      :"</span><span class="p">,</span> <span class="n">name</span><span class="o">.</span><span class="n">upper</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"lower()      :"</span><span class="p">,</span> <span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"capitalize() :"</span><span class="p">,</span> <span class="n">name</span><span class="o">.</span><span class="n">capitalize</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"title()      :"</span><span class="p">,</span> <span class="n">name</span><span class="o">.</span><span class="n">title</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"swapcase()   :"</span><span class="p">,</span> <span class="n">name</span><span class="o">.</span><span class="n">swapcase</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Original     :"</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_3_3.py" data-kind="main">city1 = &quot;VIJAYAWADA&quot;
+city2 = &quot;Vijayawada&quot;
+print(&quot;Direct comparison :&quot;, city1 == city2)
+print(&quot;Using lower()     :&quot;, city1.lower() == city2.lower())
+print(&quot;Using casefold()  :&quot;, city1.casefold() == city2.casefold())
+name = &quot;sri venkateswara UNIVERSITY&quot;
+print(&quot;upper()      :&quot;, name.upper())
+print(&quot;lower()      :&quot;, name.lower())
+print(&quot;capitalize() :&quot;, name.capitalize())
+print(&quot;title()      :&quot;, name.title())
+print(&quot;swapcase()   :&quot;, name.swapcase())
+print(&quot;Original     :&quot;, name)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p3-3.png" alt="Output of Program 3.3" loading="lazy"><figcaption>Output of Program 3.3</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Direct comparison : False
+Using lower()     : True
+Using casefold()  : True
+upper()      : SRI VENKATESWARA UNIVERSITY
+lower()      : sri venkateswara university
+capitalize() : Sri venkateswara university
+title()      : Sri Venkateswara University
+swapcase()   : SRI VENKATESWARA university
+Original     : sri venkateswara UNIVERSITY</pre></details>
+<h3>How the program works</h3><p>The strings &quot;VIJAYAWADA&quot; and &quot;Vijayawada&quot; differ in case, so the direct comparison with == gives False. After both strings are converted with lower() or with casefold(), they become &quot;vijayawada&quot;, so both comparisons give True. The next five lines show the five forms of the string name: all capitals with upper(), all small letters with lower(), only the first letter capital with capitalize(), every word starting with a capital with title(), and the case of every letter reversed with swapcase(). The last line prints name itself, which is still sri venkateswara UNIVERSITY, because none of the methods changed the original string.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_3_3.py</code>. Open Command Prompt in that folder and type <code>python program_3_3.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p3-4">
+<p class="kicker">Program 3.4</p><h2>Program to Search and Count Words in a Sentence</h2>
+<p class="intro">Therefore, find() is safer when the substring may not be present, and index() is suitable when its absence should be treated as an error. All these methods also accept two optional arguments, start and end, which limit the search to the slice from start up to, but not including, end. The call &quot;banana&quot;.find(&quot;a&quot;, 2) begins the search at index 2 and returns 3, and &quot;banana&quot;.count(&quot;a&quot;, 0, 3) counts only in &quot;ban&quot; and returns 1. The methods startswith() and endswith() also accept a tuple of choices, so &quot;report.pdf&quot;.endswith((&quot;.pdf&quot;, &quot;.doc&quot;)) returns True when the file name ends with any one of them. A sentence about Tirupati is searched in Program 3.4:</p>
+<div class="codebox" id="p3-4-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_3_4.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_3_4.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">sentence</span> <span class="o">=</span> <span class="s2">"Tirupati is a temple town and Tirupati is in Andhra Pradesh"</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Sentence:"</span><span class="p">,</span> <span class="n">sentence</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"First position of 'Tirupati':"</span><span class="p">,</span> <span class="n">sentence</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"Tirupati"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Last position of 'Tirupati' :"</span><span class="p">,</span> <span class="n">sentence</span><span class="o">.</span><span class="n">rfind</span><span class="p">(</span><span class="s2">"Tirupati"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Position of 'Guntur'        :"</span><span class="p">,</span> <span class="n">sentence</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"Guntur"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Occurrences of 'is'         :"</span><span class="p">,</span> <span class="n">sentence</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"is"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Occurrences of letter 'a'   :"</span><span class="p">,</span> <span class="n">sentence</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"a"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Starts with 'Tirupati'?     :"</span><span class="p">,</span> <span class="n">sentence</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"Tirupati"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Ends with 'Pradesh'?        :"</span><span class="p">,</span> <span class="n">sentence</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"Pradesh"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Index of 'temple'           :"</span><span class="p">,</span> <span class="n">sentence</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"temple"</span><span class="p">))</span>
+</code></pre><textarea class="src" hidden data-name="program_3_4.py" data-kind="main">sentence = &quot;Tirupati is a temple town and Tirupati is in Andhra Pradesh&quot;
+print(&quot;Sentence:&quot;, sentence)
+print(&quot;First position of &#x27;Tirupati&#x27;:&quot;, sentence.find(&quot;Tirupati&quot;))
+print(&quot;Last position of &#x27;Tirupati&#x27; :&quot;, sentence.rfind(&quot;Tirupati&quot;))
+print(&quot;Position of &#x27;Guntur&#x27;        :&quot;, sentence.find(&quot;Guntur&quot;))
+print(&quot;Occurrences of &#x27;is&#x27;         :&quot;, sentence.count(&quot;is&quot;))
+print(&quot;Occurrences of letter &#x27;a&#x27;   :&quot;, sentence.count(&quot;a&quot;))
+print(&quot;Starts with &#x27;Tirupati&#x27;?     :&quot;, sentence.startswith(&quot;Tirupati&quot;))
+print(&quot;Ends with &#x27;Pradesh&#x27;?        :&quot;, sentence.endswith(&quot;Pradesh&quot;))
+print(&quot;Index of &#x27;temple&#x27;           :&quot;, sentence.index(&quot;temple&quot;))</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p3-4.png" alt="Output of Program 3.4" loading="lazy"><figcaption>Output of Program 3.4</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Sentence: Tirupati is a temple town and Tirupati is in Andhra Pradesh
+First position of &#x27;Tirupati&#x27;: 0
+Last position of &#x27;Tirupati&#x27; : 30
+Position of &#x27;Guntur&#x27;        : -1
+Occurrences of &#x27;is&#x27;         : 2
+Occurrences of letter &#x27;a&#x27;   : 6
+Starts with &#x27;Tirupati&#x27;?     : True
+Ends with &#x27;Pradesh&#x27;?        : True
+Index of &#x27;temple&#x27;           : 14</pre></details>
+<h3>How the program works</h3><p>The word &quot;Tirupati&quot; begins the sentence, so find() returns 0, and its second occurrence begins after the 30 characters of &quot;Tirupati is a temple town and &quot;, so rfind() returns 30. The word &quot;Guntur&quot; does not occur, so find() returns -1 instead of stopping the program. The word &quot;is&quot; occurs twice, and the small letter a occurs six times; the capital A of &quot;Andhra&quot; is not counted, because the search is case-sensitive. The sentence begins with &quot;Tirupati&quot; and ends with &quot;Pradesh&quot;, so both startswith() and endswith() return True. Finally, index() finds &quot;temple&quot; at index 14, because the characters before it, &quot;Tirupati is a &quot;, number 14.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_3_4.py</code>. Open Command Prompt in that folder and type <code>python program_3_4.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p3-5">
+<p class="kicker">Program 3.5</p><h2>Program to Count Letters, Digits, Spaces and Other Characters in a String</h2>
+<p class="intro">When a program must convert the text into a number with int(), isdecimal() is the safest test, because every string that passes it can be converted. In Program 3.5, the testing methods classify every character of a postal address:</p>
+<div class="codebox" id="p3-5-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_3_5.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_3_5.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">address</span> <span class="o">=</span> <span class="s2">"Flat No. 12-B, MVP Colony, Visakhapatnam 530017"</span>
+<span class="n">letters</span> <span class="o">=</span> <span class="n">digits</span> <span class="o">=</span> <span class="n">spaces</span> <span class="o">=</span> <span class="n">others</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">address</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">ch</span><span class="o">.</span><span class="n">isalpha</span><span class="p">():</span>
+        <span class="n">letters</span> <span class="o">=</span> <span class="n">letters</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">elif</span> <span class="n">ch</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
+        <span class="n">digits</span> <span class="o">=</span> <span class="n">digits</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">elif</span> <span class="n">ch</span><span class="o">.</span><span class="n">isspace</span><span class="p">():</span>
+        <span class="n">spaces</span> <span class="o">=</span> <span class="n">spaces</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">others</span> <span class="o">=</span> <span class="n">others</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Address:"</span><span class="p">,</span> <span class="n">address</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Letters :"</span><span class="p">,</span> <span class="n">letters</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Digits  :"</span><span class="p">,</span> <span class="n">digits</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Spaces  :"</span><span class="p">,</span> <span class="n">spaces</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Others  :"</span><span class="p">,</span> <span class="n">others</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Total   :"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">address</span><span class="p">))</span>
+</code></pre><textarea class="src" hidden data-name="program_3_5.py" data-kind="main">address = &quot;Flat No. 12-B, MVP Colony, Visakhapatnam 530017&quot;
+letters = digits = spaces = others = 0
+for ch in address:
+    if ch.isalpha():
+        letters = letters + 1
+    elif ch.isdigit():
+        digits = digits + 1
+    elif ch.isspace():
+        spaces = spaces + 1
+    else:
+        others = others + 1
+print(&quot;Address:&quot;, address)
+print(&quot;Letters :&quot;, letters)
+print(&quot;Digits  :&quot;, digits)
+print(&quot;Spaces  :&quot;, spaces)
+print(&quot;Others  :&quot;, others)
+print(&quot;Total   :&quot;, len(address))</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p3-5.png" alt="Output of Program 3.5" loading="lazy"><figcaption>Output of Program 3.5</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Address: Flat No. 12-B, MVP Colony, Visakhapatnam 530017
+Letters : 29
+Digits  : 8
+Spaces  : 6
+Others  : 4
+Total   : 47</pre></details>
+<h3>How the program works</h3><p>The loop examines the 47 characters of the address one at a time. The 29 letters satisfy isalpha(), the eight digits of 12 and 530017 satisfy isdigit(), and the six spaces satisfy isspace(). The remaining four characters, the full stop, the hyphen and the two commas, satisfy none of these tests and are counted in others. The four counts, 29 + 8 + 6 + 4, add up to 47, which is the value returned by len(address).</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_3_5.py</code>. Open Command Prompt in that folder and type <code>python program_3_5.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p3-6">
+<p class="kicker">Program 3.6</p><h2>Program to Check the Strength of a Password</h2>
+<p class="intro">A password check applies the same methods to decide whether a password contains every required kind of character:</p>
+<div class="codebox" id="p3-6-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_3_6.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_3_6.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">password</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Enter password: "</span><span class="p">)</span>
+<span class="n">upper</span> <span class="o">=</span> <span class="n">lower</span> <span class="o">=</span> <span class="n">digit</span> <span class="o">=</span> <span class="n">special</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">password</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">ch</span><span class="o">.</span><span class="n">isupper</span><span class="p">():</span>
+        <span class="n">upper</span> <span class="o">=</span> <span class="n">upper</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">elif</span> <span class="n">ch</span><span class="o">.</span><span class="n">islower</span><span class="p">():</span>
+        <span class="n">lower</span> <span class="o">=</span> <span class="n">lower</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">elif</span> <span class="n">ch</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
+        <span class="n">digit</span> <span class="o">=</span> <span class="n">digit</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">elif</span> <span class="ow">not</span> <span class="n">ch</span><span class="o">.</span><span class="n">isalnum</span><span class="p">():</span>
+        <span class="n">special</span> <span class="o">=</span> <span class="n">special</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Uppercase letters :"</span><span class="p">,</span> <span class="n">upper</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Lowercase letters :"</span><span class="p">,</span> <span class="n">lower</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Digits            :"</span><span class="p">,</span> <span class="n">digit</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Special characters:"</span><span class="p">,</span> <span class="n">special</span><span class="p">)</span>
+<span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">password</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">8</span> <span class="ow">and</span> <span class="n">upper</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">lower</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">digit</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">special</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Password is strong"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Password is weak"</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_3_6.py" data-kind="main">password = input(&quot;Enter password: &quot;)
+upper = lower = digit = special = 0
+for ch in password:
+    if ch.isupper():
+        upper = upper + 1
+    elif ch.islower():
+        lower = lower + 1
+    elif ch.isdigit():
+        digit = digit + 1
+    elif not ch.isalnum():
+        special = special + 1
+print(&quot;Uppercase letters :&quot;, upper)
+print(&quot;Lowercase letters :&quot;, lower)
+print(&quot;Digits            :&quot;, digit)
+print(&quot;Special characters:&quot;, special)
+if len(password) &gt;= 8 and upper &gt; 0 and lower &gt; 0 and digit &gt; 0 and special &gt; 0:
+    print(&quot;Password is strong&quot;)
+else:
+    print(&quot;Password is weak&quot;)</textarea><textarea class="stdin-default" hidden>Vizag@2024</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox"><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p3-6.png" alt="Output of Program 3.6" loading="lazy"><figcaption>Output of Program 3.6</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Enter password: Vizag@2024
+Uppercase letters : 1
+Lowercase letters : 4
+Digits            : 4
+Special characters: 1
+Password is strong</pre></details>
+<h3>How the program works</h3><p>The password Vizag@2024 is entered at the prompt. Its first character V satisfies isupper(), the letters i, z, a and g satisfy islower(), and the four characters of 2024 satisfy isdigit(). The character @ fails isalnum(), so not ch.isalnum() is True and it is counted as a special character. The password has ten characters and at least one character of every kind, so the condition of the if statement is True and the message Password is strong is printed.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_3_6.py</code>. Open Command Prompt in that folder and type <code>python program_3_6.py</code>, or open the file in IDLE and press F5. Type each value after its prompt and press Enter.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p3-7">
+<p class="kicker">Program 3.7</p><h2>Program to Process a Student Record Stored as Comma-Separated Text</h2>
+<p class="intro">The method replace() replaces every occurrence of the old text, and it also accepts a third argument that limits the number of replacements; &quot;banana&quot;.replace(&quot;a&quot;, &quot;o&quot;, 2) gives &#x27;bonona&#x27;. The method partition() is useful when a string has exactly two parts around a known separator, such as the user name and domain of an e-mail address. It always returns three strings; when the separator is not found, the whole string comes first and the other two parts are empty strings, as in (&#x27;ravi.example.com&#x27;, &#x27;&#x27;, &#x27;&#x27;). Program 3.7 processes a student record stored as one line of comma-separated text:</p>
+<div class="codebox" id="p3-7-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_3_7.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_3_7.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">record</span> <span class="o">=</span> <span class="s2">"21BCA045,Lakshmi Prasanna,Guntur,BCA,82"</span>
+<span class="n">fields</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Fields      :"</span><span class="p">,</span> <span class="n">fields</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Roll number :"</span><span class="p">,</span> <span class="n">fields</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Name        :"</span><span class="p">,</span> <span class="n">fields</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Marks       :"</span><span class="p">,</span> <span class="n">fields</span><span class="p">[</span><span class="mi">4</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"City        :"</span><span class="p">,</span> <span class="n">fields</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">upper</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Joined again:"</span><span class="p">,</span> <span class="s2">" ; "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">fields</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Replaced    :"</span><span class="p">,</span> <span class="n">record</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"BCA"</span><span class="p">,</span> <span class="s2">"B.Sc.(CA)"</span><span class="p">))</span>
+<span class="n">email</span> <span class="o">=</span> <span class="s2">"lakshmi.p@example.com"</span>
+<span class="n">user</span><span class="p">,</span> <span class="n">sign</span><span class="p">,</span> <span class="n">domain</span> <span class="o">=</span> <span class="n">email</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">"@"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"User name   :"</span><span class="p">,</span> <span class="n">user</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Domain      :"</span><span class="p">,</span> <span class="n">domain</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_3_7.py" data-kind="main">record = &quot;21BCA045,Lakshmi Prasanna,Guntur,BCA,82&quot;
+fields = record.split(&quot;,&quot;)
+print(&quot;Fields      :&quot;, fields)
+print(&quot;Roll number :&quot;, fields[0])
+print(&quot;Name        :&quot;, fields[1])
+print(&quot;Marks       :&quot;, fields[4])
+print(&quot;City        :&quot;, fields[2].upper())
+print(&quot;Joined again:&quot;, &quot; ; &quot;.join(fields))
+print(&quot;Replaced    :&quot;, record.replace(&quot;BCA&quot;, &quot;B.Sc.(CA)&quot;))
+email = &quot;lakshmi.p@example.com&quot;
+user, sign, domain = email.partition(&quot;@&quot;)
+print(&quot;User name   :&quot;, user)
+print(&quot;Domain      :&quot;, domain)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p3-7.png" alt="Output of Program 3.7" loading="lazy"><figcaption>Output of Program 3.7</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Fields      : [&#x27;21BCA045&#x27;, &#x27;Lakshmi Prasanna&#x27;, &#x27;Guntur&#x27;, &#x27;BCA&#x27;, &#x27;82&#x27;]
+Roll number : 21BCA045
+Name        : Lakshmi Prasanna
+Marks       : 82
+City        : GUNTUR
+Joined again: 21BCA045 ; Lakshmi Prasanna ; Guntur ; BCA ; 82
+Replaced    : 21B.Sc.(CA)045,Lakshmi Prasanna,Guntur,B.Sc.(CA),82
+User name   : lakshmi.p
+Domain      : example.com</pre></details>
+<h3>How the program works</h3><p>The call record.split(&quot;,&quot;) breaks the record at its four commas and returns a list of five strings, which is printed on the first line. The roll number, name and marks are then reached by the indexes 0, 1 and 4, and the city at index 2 is printed in capitals with upper(). The call &quot; ; &quot;.join(fields) places &quot; ; &quot; between the five fields and builds one string again. The replace() line changes both the BCA field and the BCA inside the roll number 21BCA045, because replace() changes every occurrence of the old text. Finally, partition(&quot;@&quot;) divides the e-mail address into the three parts &#x27;lakshmi.p&#x27;, &#x27;@&#x27; and &#x27;example.com&#x27;, which are stored in user, sign and domain.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_3_7.py</code>. Open Command Prompt in that folder and type <code>python program_3_7.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p3-8">
+<p class="kicker">Program 3.8</p><h2>Program to Reverse the Order of Words in a Sentence</h2>
+<p class="intro">Splitting a sentence at its spaces gives its words, which can then be counted, rearranged and joined again:</p>
+<div class="codebox" id="p3-8-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_3_8.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_3_8.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">sentence</span> <span class="o">=</span> <span class="s2">"Python makes programming simple and enjoyable"</span>
+<span class="n">words</span> <span class="o">=</span> <span class="n">sentence</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Words           :"</span><span class="p">,</span> <span class="n">words</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Number of words :"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">words</span><span class="p">))</span>
+<span class="n">reversed_sentence</span> <span class="o">=</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">words</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Reversed order  :"</span><span class="p">,</span> <span class="n">reversed_sentence</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Joined with '_' :"</span><span class="p">,</span> <span class="s2">"_"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">words</span><span class="p">))</span>
+</code></pre><textarea class="src" hidden data-name="program_3_8.py" data-kind="main">sentence = &quot;Python makes programming simple and enjoyable&quot;
+words = sentence.split()
+print(&quot;Words           :&quot;, words)
+print(&quot;Number of words :&quot;, len(words))
+reversed_sentence = &quot; &quot;.join(words[::-1])
+print(&quot;Reversed order  :&quot;, reversed_sentence)
+print(&quot;Joined with &#x27;_&#x27; :&quot;, &quot;_&quot;.join(words))</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p3-8.png" alt="Output of Program 3.8" loading="lazy"><figcaption>Output of Program 3.8</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Words           : [&#x27;Python&#x27;, &#x27;makes&#x27;, &#x27;programming&#x27;, &#x27;simple&#x27;, &#x27;and&#x27;, &#x27;enjoyable&#x27;]
+Number of words : 6
+Reversed order  : enjoyable and simple programming makes Python
+Joined with &#x27;_&#x27; : Python_makes_programming_simple_and_enjoyable</pre></details>
+<h3>How the program works</h3><p>The call sentence.split() returns the six words of the sentence as a list, so len(words) gives 6. The slice words[::-1] reads the list from the last word to the first, and &quot; &quot;.join() places one space between these words, giving enjoyable and simple programming makes Python. The last line joins the same six words with the underscore character in their original order.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_3_8.py</code>. Open Command Prompt in that folder and type <code>python program_3_8.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p3-9">
+<p class="kicker">Program 3.9</p><h2>Program to Print a Fee Receipt Using Stripping and Alignment Methods</h2>
+<p class="intro">In the alignment methods, the fill character is optional and is a space by default. When the given width is smaller than the length of the string, the string is returned unchanged, so &quot;Guntur&quot;.center(4) simply gives &#x27;Guntur&#x27;. The method zfill() keeps a leading sign in front of the zeros, so &quot;-45&quot;.zfill(5) gives &#x27;-0045&#x27;. Stripping and alignment together produce the fee receipt printed by Program 3.9:</p>
+<div class="codebox" id="p3-9-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_3_9.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_3_9.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">name</span> <span class="o">=</span> <span class="s2">"   k. suresh kumar   "</span>
+<span class="n">roll</span> <span class="o">=</span> <span class="s2">"7"</span>
+<span class="n">clean_name</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">title</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">36</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"FEE RECEIPT"</span><span class="o">.</span><span class="n">center</span><span class="p">(</span><span class="mi">36</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">36</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Name"</span><span class="o">.</span><span class="n">ljust</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span> <span class="o">+</span> <span class="s2">": "</span> <span class="o">+</span> <span class="n">clean_name</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Roll Number"</span><span class="o">.</span><span class="n">ljust</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span> <span class="o">+</span> <span class="s2">": "</span> <span class="o">+</span> <span class="n">roll</span><span class="o">.</span><span class="n">zfill</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">36</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Item"</span><span class="o">.</span><span class="n">ljust</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"Amount (₹)"</span><span class="o">.</span><span class="n">rjust</span><span class="p">(</span><span class="mi">16</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Tuition Fee"</span><span class="o">.</span><span class="n">ljust</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="mi">25000</span><span class="p">)</span><span class="o">.</span><span class="n">rjust</span><span class="p">(</span><span class="mi">16</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Library Fee"</span><span class="o">.</span><span class="n">ljust</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="mi">1500</span><span class="p">)</span><span class="o">.</span><span class="n">rjust</span><span class="p">(</span><span class="mi">16</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Laboratory Fee"</span><span class="o">.</span><span class="n">ljust</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="mi">3500</span><span class="p">)</span><span class="o">.</span><span class="n">rjust</span><span class="p">(</span><span class="mi">16</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span> <span class="o">*</span> <span class="mi">36</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Total"</span><span class="o">.</span><span class="n">ljust</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="mi">25000</span> <span class="o">+</span> <span class="mi">1500</span> <span class="o">+</span> <span class="mi">3500</span><span class="p">)</span><span class="o">.</span><span class="n">rjust</span><span class="p">(</span><span class="mi">16</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"="</span> <span class="o">*</span> <span class="mi">36</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_3_9.py" data-kind="main">name = &quot;   k. suresh kumar   &quot;
+roll = &quot;7&quot;
+clean_name = name.strip().title()
+print(&quot;=&quot; * 36)
+print(&quot;FEE RECEIPT&quot;.center(36))
+print(&quot;=&quot; * 36)
+print(&quot;Name&quot;.ljust(12) + &quot;: &quot; + clean_name)
+print(&quot;Roll Number&quot;.ljust(12) + &quot;: &quot; + roll.zfill(4))
+print(&quot;-&quot; * 36)
+print(&quot;Item&quot;.ljust(20) + &quot;Amount (₹)&quot;.rjust(16))
+print(&quot;Tuition Fee&quot;.ljust(20) + str(25000).rjust(16))
+print(&quot;Library Fee&quot;.ljust(20) + str(1500).rjust(16))
+print(&quot;Laboratory Fee&quot;.ljust(20) + str(3500).rjust(16))
+print(&quot;-&quot; * 36)
+print(&quot;Total&quot;.ljust(20) + str(25000 + 1500 + 3500).rjust(16))
+print(&quot;=&quot; * 36)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p3-9.png" alt="Output of Program 3.9" loading="lazy"><figcaption>Output of Program 3.9</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">====================================
+            FEE RECEIPT             
+====================================
+Name        : K. Suresh Kumar
+Roll Number : 0007
+------------------------------------
+Item                      Amount (₹)
+Tuition Fee                    25000
+Library Fee                     1500
+Laboratory Fee                  3500
+------------------------------------
+Total                          30000
+====================================</pre></details>
+<h3>How the program works</h3><p>The name is stored with three spaces before it and three after it. The call strip() removes these spaces, and title() then capitalizes each word, so the receipt shows K. Suresh Kumar. The heading FEE RECEIPT has 11 characters, and center(36) adds spaces on both sides to fill 36 positions, which places it in the middle of the line of 36 = signs. The labels Name and Roll Number are padded to 12 characters with ljust(12), so both colons fall in the same column, and zfill(4) turns the roll number &quot;7&quot; into 0007. Each item name is padded to 20 characters with ljust(20), and each amount, converted to text with str(), is pushed to the right of a 16-character field with rjust(16); as a result, the amounts 25000, 1500 and 3500 and their total 30000 end in the same column.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_3_9.py</code>. Open Command Prompt in that folder and type <code>python program_3_9.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p3-10">
+<p class="kicker">Program 3.10</p><h2>Program to Display the Marks of a Student Using List Indexing</h2>
+<p class="intro">An index outside the range of the list produces an IndexError, because cities[5] asks for a sixth element that does not exist. Slicing, on the other hand, never produces this error; a slice that goes beyond the end simply stops at the last element. To visit every element in turn, a for loop can run either over the list itself or over the index numbers produced by range(len(list)). Program 3.10 reaches the elements of two related lists through the same index:</p>
+<div class="codebox" id="p3-10-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_3_10.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_3_10.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">subjects</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Python"</span><span class="p">,</span> <span class="s2">"Data Structures"</span><span class="p">,</span> <span class="s2">"DBMS"</span><span class="p">,</span> <span class="s2">"Statistics"</span><span class="p">,</span> <span class="s2">"English"</span><span class="p">]</span>
+<span class="n">marks</span> <span class="o">=</span> <span class="p">[</span><span class="mi">86</span><span class="p">,</span> <span class="mi">74</span><span class="p">,</span> <span class="mi">91</span><span class="p">,</span> <span class="mi">68</span><span class="p">,</span> <span class="mi">79</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"First subject :"</span><span class="p">,</span> <span class="n">subjects</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"-"</span><span class="p">,</span> <span class="n">marks</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Last subject  :"</span><span class="p">,</span> <span class="n">subjects</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="s2">"-"</span><span class="p">,</span> <span class="n">marks</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Middle three marks:"</span><span class="p">,</span> <span class="n">marks</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">4</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Subject-wise marks:"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">subjects</span><span class="p">)):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">subjects</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">ljust</span><span class="p">(</span><span class="mi">16</span><span class="p">),</span> <span class="n">marks</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+</code></pre><textarea class="src" hidden data-name="program_3_10.py" data-kind="main">subjects = [&quot;Python&quot;, &quot;Data Structures&quot;, &quot;DBMS&quot;, &quot;Statistics&quot;, &quot;English&quot;]
+marks = [86, 74, 91, 68, 79]
+print(&quot;First subject :&quot;, subjects[0], &quot;-&quot;, marks[0])
+print(&quot;Last subject  :&quot;, subjects[-1], &quot;-&quot;, marks[-1])
+print(&quot;Middle three marks:&quot;, marks[1:4])
+print(&quot;Subject-wise marks:&quot;)
+for i in range(len(subjects)):
+    print(subjects[i].ljust(16), marks[i])</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p3-10.png" alt="Output of Program 3.10" loading="lazy"><figcaption>Output of Program 3.10</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">First subject : Python - 86
+Last subject  : English - 79
+Middle three marks: [74, 91, 68]
+Subject-wise marks:
+Python           86
+Data Structures  74
+DBMS             91
+Statistics       68
+English          79</pre></details>
+<h3>How the program works</h3><p>The index 0 gives the first subject, Python, and its mark 86 from the two lists, while the index -1 gives the last subject, English, and its mark 79. The slice marks[1:4] returns the elements at indexes 1, 2 and 3, which are 74, 91 and 68. Inside the loop, range(len(subjects)) produces the indexes 0 to 4, so each line prints the subject and the mark that share the same index; ljust(16) pads each subject name to 16 characters so that the marks form a column.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_3_10.py</code>. Open Command Prompt in that folder and type <code>python program_3_10.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p3-11">
+<p class="kicker">Program 3.11</p><h2>Program to Update and Delete Elements of a List</h2>
+<p class="intro">A single element is changed by assigning a new value to its index, as in cities[2] = &quot;Ongole&quot;. A group of consecutive elements is changed by assigning a list to a slice, as in cities[0:2] = [&quot;Eluru&quot;, &quot;Kakinada&quot;, &quot;Rajahmundry&quot;]. The new list given to a slice need not have the same length as the slice, so slice assignment can make the list longer or shorter. Elements are removed with the del statement, which deletes the element at an index (del cities[1]) or the elements of a slice (del cities[1:3]). Program 3.11 performs each of these updates on a list of cities:</p>
+<div class="codebox" id="p3-11-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_3_11.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_3_11.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">cities</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"Vijayawada"</span><span class="p">,</span> <span class="s2">"Tirupati"</span><span class="p">,</span> <span class="s2">"Nellore"</span><span class="p">,</span> <span class="s2">"Kurnool"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Original list       :"</span><span class="p">,</span> <span class="n">cities</span><span class="p">)</span>
+<span class="n">cities</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"Ongole"</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After cities[2]     :"</span><span class="p">,</span> <span class="n">cities</span><span class="p">)</span>
+<span class="n">cities</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"Kadapa"</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After cities[-1]    :"</span><span class="p">,</span> <span class="n">cities</span><span class="p">)</span>
+<span class="n">cities</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Eluru"</span><span class="p">,</span> <span class="s2">"Kakinada"</span><span class="p">,</span> <span class="s2">"Rajahmundry"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After slice change  :"</span><span class="p">,</span> <span class="n">cities</span><span class="p">)</span>
+<span class="k">del</span> <span class="n">cities</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After del cities[1] :"</span><span class="p">,</span> <span class="n">cities</span><span class="p">)</span>
+<span class="k">del</span> <span class="n">cities</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After del [1:3]     :"</span><span class="p">,</span> <span class="n">cities</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_3_11.py" data-kind="main">cities = [&quot;Guntur&quot;, &quot;Vijayawada&quot;, &quot;Tirupati&quot;, &quot;Nellore&quot;, &quot;Kurnool&quot;]
+print(&quot;Original list       :&quot;, cities)
+cities[2] = &quot;Ongole&quot;
+print(&quot;After cities[2]     :&quot;, cities)
+cities[-1] = &quot;Kadapa&quot;
+print(&quot;After cities[-1]    :&quot;, cities)
+cities[0:2] = [&quot;Eluru&quot;, &quot;Kakinada&quot;, &quot;Rajahmundry&quot;]
+print(&quot;After slice change  :&quot;, cities)
+del cities[1]
+print(&quot;After del cities[1] :&quot;, cities)
+del cities[1:3]
+print(&quot;After del [1:3]     :&quot;, cities)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p3-11.png" alt="Output of Program 3.11" loading="lazy"><figcaption>Output of Program 3.11</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Original list       : [&#x27;Guntur&#x27;, &#x27;Vijayawada&#x27;, &#x27;Tirupati&#x27;, &#x27;Nellore&#x27;, &#x27;Kurnool&#x27;]
+After cities[2]     : [&#x27;Guntur&#x27;, &#x27;Vijayawada&#x27;, &#x27;Ongole&#x27;, &#x27;Nellore&#x27;, &#x27;Kurnool&#x27;]
+After cities[-1]    : [&#x27;Guntur&#x27;, &#x27;Vijayawada&#x27;, &#x27;Ongole&#x27;, &#x27;Nellore&#x27;, &#x27;Kadapa&#x27;]
+After slice change  : [&#x27;Eluru&#x27;, &#x27;Kakinada&#x27;, &#x27;Rajahmundry&#x27;, &#x27;Ongole&#x27;, &#x27;Nellore&#x27;, &#x27;Kadapa&#x27;]
+After del cities[1] : [&#x27;Eluru&#x27;, &#x27;Rajahmundry&#x27;, &#x27;Ongole&#x27;, &#x27;Nellore&#x27;, &#x27;Kadapa&#x27;]
+After del [1:3]     : [&#x27;Eluru&#x27;, &#x27;Nellore&#x27;, &#x27;Kadapa&#x27;]</pre></details>
+<h3>How the program works</h3><p>The assignment cities[2] = &quot;Ongole&quot; replaces Tirupati, the element at index 2, and cities[-1] = &quot;Kadapa&quot; replaces the last element, Kurnool. The slice cities[0:2] covers the two elements Guntur and Vijayawada, and assigning a list of three cities to it replaces those two elements with three, so the list grows from five to six elements. The statement del cities[1] removes Kakinada, the element now at index 1. Finally, del cities[1:3] removes the elements at indexes 1 and 2, Rajahmundry and Ongole, leaving three cities.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_3_11.py</code>. Open Command Prompt in that folder and type <code>python program_3_11.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p3-12">
+<p class="kicker">Program 3.12</p><h2>Program to Store and Display the Marks of Students Using a Nested List</h2>
+<p class="intro">A nested list is usually processed with a loop over the outer list, in which each pass receives one inner list. Program 3.12 uses this method to print the total and average of each student:</p>
+<div class="codebox" id="p3-12-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_3_12.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_3_12.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">students</span> <span class="o">=</span> <span class="p">[[</span><span class="s2">"Ravi"</span><span class="p">,</span> <span class="mi">78</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">69</span><span class="p">],</span>
+            <span class="p">[</span><span class="s2">"Sita"</span><span class="p">,</span> <span class="mi">92</span><span class="p">,</span> <span class="mi">88</span><span class="p">,</span> <span class="mi">95</span><span class="p">],</span>
+            <span class="p">[</span><span class="s2">"Arjun"</span><span class="p">,</span> <span class="mi">65</span><span class="p">,</span> <span class="mi">72</span><span class="p">,</span> <span class="mi">58</span><span class="p">]]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Second student   :"</span><span class="p">,</span> <span class="n">students</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Sita's third mark:"</span><span class="p">,</span> <span class="n">students</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">3</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Name"</span><span class="o">.</span><span class="n">ljust</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span> <span class="s2">"Total"</span><span class="p">,</span> <span class="s2">"Average"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">students</span><span class="p">:</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">row</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="n">row</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">ljust</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">total</span><span class="p">)</span><span class="o">.</span><span class="n">rjust</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">total</span> <span class="o">/</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+</code></pre><textarea class="src" hidden data-name="program_3_12.py" data-kind="main">students = [[&quot;Ravi&quot;, 78, 85, 69],
+            [&quot;Sita&quot;, 92, 88, 95],
+            [&quot;Arjun&quot;, 65, 72, 58]]
+print(&quot;Second student   :&quot;, students[1])
+print(&quot;Sita&#x27;s third mark:&quot;, students[1][3])
+print(&quot;Name&quot;.ljust(8), &quot;Total&quot;, &quot;Average&quot;)
+for row in students:
+    total = row[1] + row[2] + row[3]
+    print(row[0].ljust(8), str(total).rjust(5), round(total / 3, 2))</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p3-12.png" alt="Output of Program 3.12" loading="lazy"><figcaption>Output of Program 3.12</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Second student   : [&#x27;Sita&#x27;, 92, 88, 95]
+Sita&#x27;s third mark: 95
+Name     Total Average
+Ravi       232 77.33
+Sita       275 91.67
+Arjun      195 65.0</pre></details>
+<h3>How the program works</h3><p>The expression students[1] prints the complete second row, and students[1][3] prints 95, the element at index 3 of that row. The variable row receives one inner list in each pass of the loop. For Ravi, row[1] + row[2] + row[3] gives 78 + 85 + 69 = 232, and round(232 / 3, 2) gives 77.33. In the same way, Sita&#x27;s total is 275 with an average of 91.67, and Arjun&#x27;s total is 195 with an average of exactly 65.0. The name is padded with ljust(8) and the total with rjust(5) so that the values line up under the headings.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_3_12.py</code>. Open Command Prompt in that folder and type <code>python program_3_12.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p3-13">
+<p class="kicker">Program 3.13</p><h2>Program to Add Two Matrices Using Nested Lists</h2>
+<p class="intro">Matrices are a common use of nested lists, and two nested loops reach every element of a matrix: the outer loop selects the row, and the inner loop selects the column within that row.</p>
+<div class="codebox" id="p3-13-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_3_13.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_3_13.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">a</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
+     <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]]</span>
+<span class="n">b</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">9</span><span class="p">],</span>
+     <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]]</span>
+<span class="n">result</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+          <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]]</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+        <span class="n">result</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">a</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="n">b</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Sum of the two matrices:"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">result</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_3_13.py" data-kind="main">a = [[1, 2, 3],
+     [4, 5, 6]]
+b = [[7, 8, 9],
+     [1, 2, 3]]
+result = [[0, 0, 0],
+          [0, 0, 0]]
+for i in range(2):
+    for j in range(3):
+        result[i][j] = a[i][j] + b[i][j]
+print(&quot;Sum of the two matrices:&quot;)
+for row in result:
+    print(row)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p3-13.png" alt="Output of Program 3.13" loading="lazy"><figcaption>Output of Program 3.13</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Sum of the two matrices:
+[8, 10, 12]
+[5, 7, 9]</pre></details>
+<h3>How the program works</h3><p>Each matrix has two rows and three columns. The outer loop gives i the values 0 and 1, and for each value of i, the inner loop gives j the values 0, 1 and 2. The statement result[i][j] = a[i][j] + b[i][j] therefore adds the six pairs of matching elements: 1 + 7 = 8, 2 + 8 = 10 and 3 + 9 = 12 in the first row, and 4 + 1 = 5, 5 + 2 = 7 and 6 + 3 = 9 in the second row. The final loop prints each row of result on a separate line.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_3_13.py</code>. Open Command Prompt in that folder and type <code>python program_3_13.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p3-14">
+<p class="kicker">Program 3.14</p><h2>Program to Perform Basic Operations on Lists</h2>
+<p class="intro">The functions max() and min() work on any list whose elements can be compared with one another, such as a list of numbers or a list of strings; for strings, the comparison is alphabetical, so max([&quot;Guntur&quot;, &quot;Anantapur&quot;, &quot;Nellore&quot;]) gives &#x27;Nellore&#x27;. The function sum() works only on numbers, so it produces a TypeError for a list of strings. Program 3.14 applies these operations to lists of subjects and fees:</p>
+<div class="codebox" id="p3-14-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_3_14.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_3_14.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">first_year</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Python"</span><span class="p">,</span> <span class="s2">"C"</span><span class="p">,</span> <span class="s2">"Mathematics"</span><span class="p">]</span>
+<span class="n">second_year</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"DBMS"</span><span class="p">,</span> <span class="s2">"Java"</span><span class="p">]</span>
+<span class="n">all_subjects</span> <span class="o">=</span> <span class="n">first_year</span> <span class="o">+</span> <span class="n">second_year</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Concatenation    :"</span><span class="p">,</span> <span class="n">all_subjects</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Repetition       :"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"Pass"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"'Java' in list   :"</span><span class="p">,</span> <span class="s2">"Java"</span> <span class="ow">in</span> <span class="n">all_subjects</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"'Biology' absent :"</span><span class="p">,</span> <span class="s2">"Biology"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">all_subjects</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Slice [1:4]      :"</span><span class="p">,</span> <span class="n">all_subjects</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">4</span><span class="p">])</span>
+<span class="n">fees</span> <span class="o">=</span> <span class="p">[</span><span class="mi">25000</span><span class="p">,</span> <span class="mi">18000</span><span class="p">,</span> <span class="mi">32000</span><span class="p">,</span> <span class="mi">21500</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Fees    :"</span><span class="p">,</span> <span class="n">fees</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Count   :"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">fees</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Highest :"</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">fees</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Lowest  :"</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">fees</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Total   :"</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">fees</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Average :"</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">fees</span><span class="p">)</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">fees</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Each fee with 10</span><span class="si">% i</span><span class="s2">ncrease:"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">fee</span> <span class="ow">in</span> <span class="n">fees</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">fee</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">fee</span> <span class="o">+</span> <span class="n">fee</span> <span class="o">*</span> <span class="mi">10</span> <span class="o">//</span> <span class="mi">100</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_3_14.py" data-kind="main">first_year = [&quot;Python&quot;, &quot;C&quot;, &quot;Mathematics&quot;]
+second_year = [&quot;DBMS&quot;, &quot;Java&quot;]
+all_subjects = first_year + second_year
+print(&quot;Concatenation    :&quot;, all_subjects)
+print(&quot;Repetition       :&quot;, [&quot;Pass&quot;] * 3)
+print(&quot;&#x27;Java&#x27; in list   :&quot;, &quot;Java&quot; in all_subjects)
+print(&quot;&#x27;Biology&#x27; absent :&quot;, &quot;Biology&quot; not in all_subjects)
+print(&quot;Slice [1:4]      :&quot;, all_subjects[1:4])
+fees = [25000, 18000, 32000, 21500]
+print(&quot;Fees    :&quot;, fees)
+print(&quot;Count   :&quot;, len(fees))
+print(&quot;Highest :&quot;, max(fees))
+print(&quot;Lowest  :&quot;, min(fees))
+print(&quot;Total   :&quot;, sum(fees))
+print(&quot;Average :&quot;, sum(fees) / len(fees))
+print(&quot;Each fee with 10% increase:&quot;)
+for fee in fees:
+    print(fee, &quot;-&gt;&quot;, fee + fee * 10 // 100)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p3-14.png" alt="Output of Program 3.14" loading="lazy"><figcaption>Output of Program 3.14</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Concatenation    : [&#x27;Python&#x27;, &#x27;C&#x27;, &#x27;Mathematics&#x27;, &#x27;DBMS&#x27;, &#x27;Java&#x27;]
+Repetition       : [&#x27;Pass&#x27;, &#x27;Pass&#x27;, &#x27;Pass&#x27;]
+&#x27;Java&#x27; in list   : True
+&#x27;Biology&#x27; absent : True
+Slice [1:4]      : [&#x27;C&#x27;, &#x27;Mathematics&#x27;, &#x27;DBMS&#x27;]
+Fees    : [25000, 18000, 32000, 21500]
+Count   : 4
+Highest : 32000
+Lowest  : 18000
+Total   : 96500
+Average : 24125.0
+Each fee with 10% increase:
+25000 -&gt; 27500
+18000 -&gt; 19800
+32000 -&gt; 35200
+21500 -&gt; 23650</pre></details>
+<h3>How the program works</h3><p>The + operator joins the three first-year subjects and the two second-year subjects into one list of five, and [&quot;Pass&quot;] * 3 repeats the single element three times. &quot;Java&quot; is found in the joined list and &quot;Biology&quot; is not, so both membership tests print True. The slice [1:4] gives the elements at indexes 1 to 3. For the four fees, len() gives 4, max() gives 32000, min() gives 18000, and sum() gives 25000 + 18000 + 32000 + 21500 = 96500, so the average is 96500 / 4 = 24125.0. In the loop, fee * 10 // 100 gives ten per cent of each fee, which is added to the fee; for instance, 25000 becomes 27500 and 21500 becomes 23650.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_3_14.py</code>. Open Command Prompt in that folder and type <code>python program_3_14.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p3-15">
+<p class="kicker">Program 3.15</p><h2>Program to Manage a Railway Waiting List Using List Methods</h2>
+<p class="intro">Program 3.15 uses these methods to manage a waiting list of railway passengers:</p>
+<div class="codebox" id="p3-15-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_3_15.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_3_15.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">waiting</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Ravi"</span><span class="p">,</span> <span class="s2">"Sita"</span><span class="p">,</span> <span class="s2">"Arjun"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Initial waiting list :"</span><span class="p">,</span> <span class="n">waiting</span><span class="p">)</span>
+<span class="n">waiting</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Meena"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After append()       :"</span><span class="p">,</span> <span class="n">waiting</span><span class="p">)</span>
+<span class="n">waiting</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="s2">"Kiran"</span><span class="p">,</span> <span class="s2">"Ravi"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After extend()       :"</span><span class="p">,</span> <span class="n">waiting</span><span class="p">)</span>
+<span class="n">waiting</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"Lakshmi"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After insert()       :"</span><span class="p">,</span> <span class="n">waiting</span><span class="p">)</span>
+<span class="n">waiting</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="s2">"Ravi"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After remove('Ravi') :"</span><span class="p">,</span> <span class="n">waiting</span><span class="p">)</span>
+<span class="n">confirmed</span> <span class="o">=</span> <span class="n">waiting</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Confirmed passenger  :"</span><span class="p">,</span> <span class="n">confirmed</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After pop(0)         :"</span><span class="p">,</span> <span class="n">waiting</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Position of 'Kiran'  :"</span><span class="p">,</span> <span class="n">waiting</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"Kiran"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Times 'Ravi' appears :"</span><span class="p">,</span> <span class="n">waiting</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"Ravi"</span><span class="p">))</span>
+<span class="n">backup</span> <span class="o">=</span> <span class="n">waiting</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">waiting</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After sort()         :"</span><span class="p">,</span> <span class="n">waiting</span><span class="p">)</span>
+<span class="n">waiting</span><span class="o">.</span><span class="n">reverse</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After reverse()      :"</span><span class="p">,</span> <span class="n">waiting</span><span class="p">)</span>
+<span class="n">waiting</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After clear()        :"</span><span class="p">,</span> <span class="n">waiting</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Backup copy          :"</span><span class="p">,</span> <span class="n">backup</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_3_15.py" data-kind="main">waiting = [&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arjun&quot;]
+print(&quot;Initial waiting list :&quot;, waiting)
+waiting.append(&quot;Meena&quot;)
+print(&quot;After append()       :&quot;, waiting)
+waiting.extend([&quot;Kiran&quot;, &quot;Ravi&quot;])
+print(&quot;After extend()       :&quot;, waiting)
+waiting.insert(1, &quot;Lakshmi&quot;)
+print(&quot;After insert()       :&quot;, waiting)
+waiting.remove(&quot;Ravi&quot;)
+print(&quot;After remove(&#x27;Ravi&#x27;) :&quot;, waiting)
+confirmed = waiting.pop(0)
+print(&quot;Confirmed passenger  :&quot;, confirmed)
+print(&quot;After pop(0)         :&quot;, waiting)
+print(&quot;Position of &#x27;Kiran&#x27;  :&quot;, waiting.index(&quot;Kiran&quot;))
+print(&quot;Times &#x27;Ravi&#x27; appears :&quot;, waiting.count(&quot;Ravi&quot;))
+backup = waiting.copy()
+waiting.sort()
+print(&quot;After sort()         :&quot;, waiting)
+waiting.reverse()
+print(&quot;After reverse()      :&quot;, waiting)
+waiting.clear()
+print(&quot;After clear()        :&quot;, waiting)
+print(&quot;Backup copy          :&quot;, backup)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p3-15.png" alt="Output of Program 3.15" loading="lazy"><figcaption>Output of Program 3.15</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Initial waiting list : [&#x27;Ravi&#x27;, &#x27;Sita&#x27;, &#x27;Arjun&#x27;]
+After append()       : [&#x27;Ravi&#x27;, &#x27;Sita&#x27;, &#x27;Arjun&#x27;, &#x27;Meena&#x27;]
+After extend()       : [&#x27;Ravi&#x27;, &#x27;Sita&#x27;, &#x27;Arjun&#x27;, &#x27;Meena&#x27;, &#x27;Kiran&#x27;, &#x27;Ravi&#x27;]
+After insert()       : [&#x27;Ravi&#x27;, &#x27;Lakshmi&#x27;, &#x27;Sita&#x27;, &#x27;Arjun&#x27;, &#x27;Meena&#x27;, &#x27;Kiran&#x27;, &#x27;Ravi&#x27;]
+After remove(&#x27;Ravi&#x27;) : [&#x27;Lakshmi&#x27;, &#x27;Sita&#x27;, &#x27;Arjun&#x27;, &#x27;Meena&#x27;, &#x27;Kiran&#x27;, &#x27;Ravi&#x27;]
+Confirmed passenger  : Lakshmi
+After pop(0)         : [&#x27;Sita&#x27;, &#x27;Arjun&#x27;, &#x27;Meena&#x27;, &#x27;Kiran&#x27;, &#x27;Ravi&#x27;]
+Position of &#x27;Kiran&#x27;  : 3
+Times &#x27;Ravi&#x27; appears : 1
+After sort()         : [&#x27;Arjun&#x27;, &#x27;Kiran&#x27;, &#x27;Meena&#x27;, &#x27;Ravi&#x27;, &#x27;Sita&#x27;]
+After reverse()      : [&#x27;Sita&#x27;, &#x27;Ravi&#x27;, &#x27;Meena&#x27;, &#x27;Kiran&#x27;, &#x27;Arjun&#x27;]
+After clear()        : []
+Backup copy          : [&#x27;Sita&#x27;, &#x27;Arjun&#x27;, &#x27;Meena&#x27;, &#x27;Kiran&#x27;, &#x27;Ravi&#x27;]</pre></details>
+<h3>How the program works</h3><p>The list begins with three passengers. The call append(&quot;Meena&quot;) adds one name at the end, and extend([&quot;Kiran&quot;, &quot;Ravi&quot;]) adds two more names, so Ravi now appears twice. The call insert(1, &quot;Lakshmi&quot;) places Lakshmi before index 1. The call remove(&quot;Ravi&quot;) removes only the first Ravi, at index 0, so the second Ravi remains at the end. The call pop(0) removes Lakshmi, now at index 0, and returns her name, which is stored in confirmed and printed. In the remaining list, Kiran stands at index 3, and Ravi occurs once. A copy of the list is saved in backup before sort() arranges the names alphabetically and reverse() turns that order around. Finally, clear() empties the list, but backup still holds the five names, because copy() created a separate list.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_3_15.py</code>. Open Command Prompt in that folder and type <code>python program_3_15.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p3-16">
+<p class="kicker">Program 3.16</p><h2>Program to Demonstrate Tuple Packing and Unpacking</h2>
+<p class="intro">Writing several values separated by commas without brackets, as in student = &quot;21BCA045&quot;, &quot;Ravi Teja&quot;, &quot;Guntur&quot;, 82, also creates a tuple. Collecting several values into one tuple in this way is called tuple packing. The reverse process, in which the elements of a tuple are assigned to the same number of variables in one statement, is called tuple unpacking:</p>
+<div class="codebox" id="p3-16-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_3_16.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_3_16.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">student</span> <span class="o">=</span> <span class="s2">"21BCA045"</span><span class="p">,</span> <span class="s2">"Ravi Teja"</span><span class="p">,</span> <span class="s2">"Guntur"</span><span class="p">,</span> <span class="mi">82</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Packed tuple :"</span><span class="p">,</span> <span class="n">student</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Type         :"</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">student</span><span class="p">))</span>
+<span class="n">roll</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">city</span><span class="p">,</span> <span class="n">marks</span> <span class="o">=</span> <span class="n">student</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Roll number  :"</span><span class="p">,</span> <span class="n">roll</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Name         :"</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"City         :"</span><span class="p">,</span> <span class="n">city</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Marks        :"</span><span class="p">,</span> <span class="n">marks</span><span class="p">)</span>
+<span class="n">x</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">y</span> <span class="o">=</span> <span class="mi">25</span>
+<span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">y</span><span class="p">,</span> <span class="n">x</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After swapping, x ="</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="s2">"and y ="</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_3_16.py" data-kind="main">student = &quot;21BCA045&quot;, &quot;Ravi Teja&quot;, &quot;Guntur&quot;, 82
+print(&quot;Packed tuple :&quot;, student)
+print(&quot;Type         :&quot;, type(student))
+roll, name, city, marks = student
+print(&quot;Roll number  :&quot;, roll)
+print(&quot;Name         :&quot;, name)
+print(&quot;City         :&quot;, city)
+print(&quot;Marks        :&quot;, marks)
+x = 10
+y = 25
+x, y = y, x
+print(&quot;After swapping, x =&quot;, x, &quot;and y =&quot;, y)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p3-16.png" alt="Output of Program 3.16" loading="lazy"><figcaption>Output of Program 3.16</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Packed tuple : (&#x27;21BCA045&#x27;, &#x27;Ravi Teja&#x27;, &#x27;Guntur&#x27;, 82)
+Type         : &lt;class &#x27;tuple&#x27;&gt;
+Roll number  : 21BCA045
+Name         : Ravi Teja
+City         : Guntur
+Marks        : 82
+After swapping, x = 25 and y = 10</pre></details>
+<h3>How the program works</h3><p>The four values on the right side of the first assignment are packed into one tuple, which is printed with its parentheses, and type() reports the class tuple. The statement roll, name, city, marks = student unpacks the tuple, so the four variables receive 21BCA045, Ravi Teja, Guntur and 82 in order, and each is printed on its own line. In x, y = y, x, the right side first packs the current values into the tuple (25, 10), and this tuple is then unpacked into x and y, so the two values are exchanged without a third variable.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_3_16.py</code>. Open Command Prompt in that folder and type <code>python program_3_16.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p3-17">
+<p class="kicker">Program 3.17</p><h2>Program to Access the Elements of a Tuple of Months</h2>
+<p class="intro">The grade &quot;A&quot; occurs three times, so count(&quot;A&quot;) returns 3. The grade &quot;C&quot; first occurs at index 3, and the grade &quot;D&quot; is not present, so index(&quot;D&quot;) stops with an error. Program 3.17 reaches the elements of two related tuples that hold the names of the months and the monthly rainfall of a town:</p>
+<div class="codebox" id="p3-17-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_3_17.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_3_17.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">months</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"Jan"</span><span class="p">,</span> <span class="s2">"Feb"</span><span class="p">,</span> <span class="s2">"Mar"</span><span class="p">,</span> <span class="s2">"Apr"</span><span class="p">,</span> <span class="s2">"May"</span><span class="p">,</span> <span class="s2">"Jun"</span><span class="p">,</span>
+          <span class="s2">"Jul"</span><span class="p">,</span> <span class="s2">"Aug"</span><span class="p">,</span> <span class="s2">"Sep"</span><span class="p">,</span> <span class="s2">"Oct"</span><span class="p">,</span> <span class="s2">"Nov"</span><span class="p">,</span> <span class="s2">"Dec"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"First month      :"</span><span class="p">,</span> <span class="n">months</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Last month       :"</span><span class="p">,</span> <span class="n">months</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Second quarter   :"</span><span class="p">,</span> <span class="n">months</span><span class="p">[</span><span class="mi">3</span><span class="p">:</span><span class="mi">6</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Alternate months :"</span><span class="p">,</span> <span class="n">months</span><span class="p">[::</span><span class="mi">2</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Is 'Aug' present?:"</span><span class="p">,</span> <span class="s2">"Aug"</span> <span class="ow">in</span> <span class="n">months</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Position of 'Oct':"</span><span class="p">,</span> <span class="n">months</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"Oct"</span><span class="p">))</span>
+<span class="n">rainfall</span> <span class="o">=</span> <span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">110</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">95</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Total rainfall   :"</span><span class="p">,</span> <span class="nb">sum</span><span class="p">(</span><span class="n">rainfall</span><span class="p">),</span> <span class="s2">"mm"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Highest rainfall :"</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">rainfall</span><span class="p">),</span> <span class="s2">"mm in"</span><span class="p">,</span> <span class="n">months</span><span class="p">[</span><span class="n">rainfall</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">rainfall</span><span class="p">))])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Months with 15 mm:"</span><span class="p">,</span> <span class="n">rainfall</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="mi">15</span><span class="p">))</span>
+</code></pre><textarea class="src" hidden data-name="program_3_17.py" data-kind="main">months = (&quot;Jan&quot;, &quot;Feb&quot;, &quot;Mar&quot;, &quot;Apr&quot;, &quot;May&quot;, &quot;Jun&quot;,
+          &quot;Jul&quot;, &quot;Aug&quot;, &quot;Sep&quot;, &quot;Oct&quot;, &quot;Nov&quot;, &quot;Dec&quot;)
+print(&quot;First month      :&quot;, months[0])
+print(&quot;Last month       :&quot;, months[-1])
+print(&quot;Second quarter   :&quot;, months[3:6])
+print(&quot;Alternate months :&quot;, months[::2])
+print(&quot;Is &#x27;Aug&#x27; present?:&quot;, &quot;Aug&quot; in months)
+print(&quot;Position of &#x27;Oct&#x27;:&quot;, months.index(&quot;Oct&quot;))
+rainfall = (12, 8, 15, 30, 55, 110, 160, 150, 120, 95, 40, 15)
+print(&quot;Total rainfall   :&quot;, sum(rainfall), &quot;mm&quot;)
+print(&quot;Highest rainfall :&quot;, max(rainfall), &quot;mm in&quot;, months[rainfall.index(max(rainfall))])
+print(&quot;Months with 15 mm:&quot;, rainfall.count(15))</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p3-17.png" alt="Output of Program 3.17" loading="lazy"><figcaption>Output of Program 3.17</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">First month      : Jan
+Last month       : Dec
+Second quarter   : (&#x27;Apr&#x27;, &#x27;May&#x27;, &#x27;Jun&#x27;)
+Alternate months : (&#x27;Jan&#x27;, &#x27;Mar&#x27;, &#x27;May&#x27;, &#x27;Jul&#x27;, &#x27;Sep&#x27;, &#x27;Nov&#x27;)
+Is &#x27;Aug&#x27; present?: True
+Position of &#x27;Oct&#x27;: 9
+Total rainfall   : 810 mm
+Highest rainfall : 160 mm in Jul
+Months with 15 mm: 2</pre></details>
+<h3>How the program works</h3><p>The index 0 gives Jan and the index -1 gives Dec. The slice months[3:6] returns the elements at indexes 3, 4 and 5, which form the second quarter, and months[::2] returns every second month starting from Jan. The membership test finds Aug, and index(&quot;Oct&quot;) returns 9, because October is the tenth element. The twelve rainfall values add up to 810. The largest value is 160; rainfall.index(160) gives its position 6, and months[6] is Jul, so the program reports 160 mm in Jul. The value 15 occurs in March and December, so count(15) returns 2.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_3_17.py</code>. Open Command Prompt in that folder and type <code>python program_3_17.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p3-18">
+<p class="kicker">Program 3.18</p><h2>Program to Update a Tuple by Building a New Tuple</h2>
+<p class="intro">In both methods, the original tuple object is not changed; the variable simply refers to a new tuple afterwards. A tuple may, however, contain a mutable element such as a list. The tuple still cannot be made to refer to a different object at that position, but the list stored there can be changed through its own methods. Program 3.18 shows both methods of building a new tuple and a tuple that holds a list:</p>
+<div class="codebox" id="p3-18-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_3_18.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_3_18.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">cities</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"Guntur"</span><span class="p">,</span> <span class="s2">"Nellore"</span><span class="p">,</span> <span class="s2">"Kurnool"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Original tuple       :"</span><span class="p">,</span> <span class="n">cities</span><span class="p">)</span>
+<span class="n">cities</span> <span class="o">=</span> <span class="n">cities</span> <span class="o">+</span> <span class="p">(</span><span class="s2">"Tirupati"</span><span class="p">,)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After concatenation  :"</span><span class="p">,</span> <span class="n">cities</span><span class="p">)</span>
+<span class="n">temp</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">cities</span><span class="p">)</span>
+<span class="n">temp</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"Ongole"</span>
+<span class="n">cities</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">temp</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After list conversion:"</span><span class="p">,</span> <span class="n">cities</span><span class="p">)</span>
+<span class="n">record</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"Ravi"</span><span class="p">,</span> <span class="p">[</span><span class="mi">78</span><span class="p">,</span> <span class="mi">85</span><span class="p">])</span>
+<span class="n">record</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="mi">90</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Tuple holding a list :"</span><span class="p">,</span> <span class="n">record</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_3_18.py" data-kind="main">cities = (&quot;Guntur&quot;, &quot;Nellore&quot;, &quot;Kurnool&quot;)
+print(&quot;Original tuple       :&quot;, cities)
+cities = cities + (&quot;Tirupati&quot;,)
+print(&quot;After concatenation  :&quot;, cities)
+temp = list(cities)
+temp[1] = &quot;Ongole&quot;
+cities = tuple(temp)
+print(&quot;After list conversion:&quot;, cities)
+record = (&quot;Ravi&quot;, [78, 85])
+record[1].append(90)
+print(&quot;Tuple holding a list :&quot;, record)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p3-18.png" alt="Output of Program 3.18" loading="lazy"><figcaption>Output of Program 3.18</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Original tuple       : (&#x27;Guntur&#x27;, &#x27;Nellore&#x27;, &#x27;Kurnool&#x27;)
+After concatenation  : (&#x27;Guntur&#x27;, &#x27;Nellore&#x27;, &#x27;Kurnool&#x27;, &#x27;Tirupati&#x27;)
+After list conversion: (&#x27;Guntur&#x27;, &#x27;Ongole&#x27;, &#x27;Kurnool&#x27;, &#x27;Tirupati&#x27;)
+Tuple holding a list : (&#x27;Ravi&#x27;, [78, 85, 90])</pre></details>
+<h3>How the program works</h3><p>The tuple begins with three cities. Concatenating it with the single-element tuple (&quot;Tirupati&quot;,) produces a new tuple of four cities, which is assigned back to cities. The call list(cities) then copies the four cities into the list temp, in which temp[1] = &quot;Ongole&quot; replaces Nellore, and tuple(temp) turns the changed list into a new tuple. In the last part, record[1] is the list [78, 85] stored inside the tuple; append(90) changes that list, so the tuple is printed as (&#x27;Ravi&#x27;, [78, 85, 90]), even though the tuple itself still holds the same two objects.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_3_18.py</code>. Open Command Prompt in that folder and type <code>python program_3_18.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p3-19">
+<p class="kicker">Program 3.19</p><h2>Program to Remove Elements from a Tuple and Delete the Tuple</h2>
+<p class="intro">An attempt to delete codes[1] fails with a TypeError. The expression codes[:1] + codes[2:] joins the part before index 1 with the part after it, which leaves out 102. Deleting the tuple with del codes removes the name codes altogether, so the final line produces a NameError. Program 3.19 removes stations from a tuple by both methods and then deletes the tuple:</p>
+<div class="codebox" id="p3-19-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_3_19.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_3_19.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">stations</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"Chennai"</span><span class="p">,</span> <span class="s2">"Nellore"</span><span class="p">,</span> <span class="s2">"Ongole"</span><span class="p">,</span> <span class="s2">"Vijayawada"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Original stations        :"</span><span class="p">,</span> <span class="n">stations</span><span class="p">)</span>
+<span class="n">pos</span> <span class="o">=</span> <span class="n">stations</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"Ongole"</span><span class="p">)</span>
+<span class="n">stations</span> <span class="o">=</span> <span class="n">stations</span><span class="p">[:</span><span class="n">pos</span><span class="p">]</span> <span class="o">+</span> <span class="n">stations</span><span class="p">[</span><span class="n">pos</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After removing by slicing:"</span><span class="p">,</span> <span class="n">stations</span><span class="p">)</span>
+<span class="n">temp</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">stations</span><span class="p">)</span>
+<span class="n">temp</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="s2">"Nellore"</span><span class="p">)</span>
+<span class="n">stations</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">temp</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After removing by list   :"</span><span class="p">,</span> <span class="n">stations</span><span class="p">)</span>
+<span class="k">del</span> <span class="n">stations</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"The tuple stations has been deleted"</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_3_19.py" data-kind="main">stations = (&quot;Chennai&quot;, &quot;Nellore&quot;, &quot;Ongole&quot;, &quot;Vijayawada&quot;)
+print(&quot;Original stations        :&quot;, stations)
+pos = stations.index(&quot;Ongole&quot;)
+stations = stations[:pos] + stations[pos + 1:]
+print(&quot;After removing by slicing:&quot;, stations)
+temp = list(stations)
+temp.remove(&quot;Nellore&quot;)
+stations = tuple(temp)
+print(&quot;After removing by list   :&quot;, stations)
+del stations
+print(&quot;The tuple stations has been deleted&quot;)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p3-19.png" alt="Output of Program 3.19" loading="lazy"><figcaption>Output of Program 3.19</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Original stations        : (&#x27;Chennai&#x27;, &#x27;Nellore&#x27;, &#x27;Ongole&#x27;, &#x27;Vijayawada&#x27;)
+After removing by slicing: (&#x27;Chennai&#x27;, &#x27;Nellore&#x27;, &#x27;Vijayawada&#x27;)
+After removing by list   : (&#x27;Chennai&#x27;, &#x27;Vijayawada&#x27;)
+The tuple stations has been deleted</pre></details>
+<h3>How the program works</h3><p>The call stations.index(&quot;Ongole&quot;) returns 2, so stations[:2] + stations[3:] joins (&#x27;Chennai&#x27;, &#x27;Nellore&#x27;) with (&#x27;Vijayawada&#x27;,), and the new tuple of three stations is assigned to stations. The tuple is then converted into the list temp, remove(&quot;Nellore&quot;) deletes Nellore from that list, and tuple(temp) produces (&#x27;Chennai&#x27;, &#x27;Vijayawada&#x27;). Finally, del stations deletes the whole tuple, and the program prints a message confirming the deletion.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_3_19.py</code>. Open Command Prompt in that folder and type <code>python program_3_19.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p3-20">
+<p class="kicker">Program 3.20</p><h2>Program to Display Railway Fares Stored in a Nested Tuple</h2>
+<p class="intro">Here, student[1] is the inner tuple (12, 5, 2004), and student[1][2] is its third element, 2004. In the unpacking statement, the variables day, month and year are written in their own parentheses to match the inner tuple. A for loop over a nested tuple receives one inner tuple in each pass, and the inner tuple can be unpacked in the loop header itself, as Program 3.20 shows:</p>
+<div class="codebox" id="p3-20-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_3_20.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_3_20.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">fares</span> <span class="o">=</span> <span class="p">((</span><span class="s2">"Vijayawada"</span><span class="p">,</span> <span class="s2">"Guntur"</span><span class="p">,</span> <span class="mi">60</span><span class="p">),</span>
+         <span class="p">(</span><span class="s2">"Vijayawada"</span><span class="p">,</span> <span class="s2">"Tirupati"</span><span class="p">,</span> <span class="mi">385</span><span class="p">),</span>
+         <span class="p">(</span><span class="s2">"Vijayawada"</span><span class="p">,</span> <span class="s2">"Visakhapatnam"</span><span class="p">,</span> <span class="mi">330</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Second journey :"</span><span class="p">,</span> <span class="n">fares</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Its fare       :"</span><span class="p">,</span> <span class="n">fares</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">2</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Destination    :"</span><span class="p">,</span> <span class="n">fares</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"All journeys:"</span><span class="p">)</span>
+<span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">source</span><span class="p">,</span> <span class="n">destination</span><span class="p">,</span> <span class="n">fare</span> <span class="ow">in</span> <span class="n">fares</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="s2">"to"</span><span class="p">,</span> <span class="n">destination</span><span class="o">.</span><span class="n">ljust</span><span class="p">(</span><span class="mi">14</span><span class="p">),</span> <span class="s2">"₹"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">fare</span><span class="p">))</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="n">total</span> <span class="o">+</span> <span class="n">fare</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Total of all fares: ₹"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">total</span><span class="p">))</span>
+</code></pre><textarea class="src" hidden data-name="program_3_20.py" data-kind="main">fares = ((&quot;Vijayawada&quot;, &quot;Guntur&quot;, 60),
+         (&quot;Vijayawada&quot;, &quot;Tirupati&quot;, 385),
+         (&quot;Vijayawada&quot;, &quot;Visakhapatnam&quot;, 330))
+print(&quot;Second journey :&quot;, fares[1])
+print(&quot;Its fare       :&quot;, fares[1][2])
+print(&quot;Destination    :&quot;, fares[2][1])
+print(&quot;All journeys:&quot;)
+total = 0
+for source, destination, fare in fares:
+    print(source, &quot;to&quot;, destination.ljust(14), &quot;₹&quot; + str(fare))
+    total = total + fare
+print(&quot;Total of all fares: ₹&quot; + str(total))</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p3-20.png" alt="Output of Program 3.20" loading="lazy"><figcaption>Output of Program 3.20</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Second journey : (&#x27;Vijayawada&#x27;, &#x27;Tirupati&#x27;, 385)
+Its fare       : 385
+Destination    : Visakhapatnam
+All journeys:
+Vijayawada to Guntur         ₹60
+Vijayawada to Tirupati       ₹385
+Vijayawada to Visakhapatnam  ₹330
+Total of all fares: ₹775</pre></details>
+<h3>How the program works</h3><p>The expression fares[1] gives the second inner tuple, the journey to Tirupati, and fares[1][2] gives its fare, 385. fares[2][1] gives the destination of the third journey, Visakhapatnam. In the loop header for source, destination, fare in fares, each inner tuple is unpacked into three variables, so each journey is printed on one line with the destination padded to 14 characters. The three fares, 60 + 385 + 330, are added in total, which gives ₹775.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_3_20.py</code>. Open Command Prompt in that folder and type <code>python program_3_20.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p3-21">
+<p class="kicker">Program 3.21</p><h2>Program to Create Dictionaries in Different Ways</h2>
+<p class="intro">In the first line, the key &quot;Ravi&quot; appears twice, and the dictionary keeps only &#x27;Ravi&#x27;: 85. The tuple of coordinates is accepted as a key, but the list [&quot;VJA&quot;] produces a TypeError. Program 3.21 creates dictionaries by all the methods described above:</p>
+<div class="codebox" id="p3-21-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_3_21.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_3_21.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">student</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"roll"</span><span class="p">:</span> <span class="s2">"21BCA045"</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Ravi Teja"</span><span class="p">,</span> <span class="s2">"marks"</span><span class="p">:</span> <span class="p">[</span><span class="mi">78</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">90</span><span class="p">]}</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Using braces       :"</span><span class="p">,</span> <span class="n">student</span><span class="p">)</span>
+<span class="n">streams</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">BCA</span><span class="o">=</span><span class="s2">"Computer Applications"</span><span class="p">,</span> <span class="n">BCOM</span><span class="o">=</span><span class="s2">"Commerce"</span><span class="p">,</span> <span class="n">BSC</span><span class="o">=</span><span class="s2">"Science"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Using dict() names :"</span><span class="p">,</span> <span class="n">streams</span><span class="p">)</span>
+<span class="n">pairs</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"Guntur"</span><span class="p">,</span> <span class="mi">522001</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Nellore"</span><span class="p">,</span> <span class="mi">524001</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Tirupati"</span><span class="p">,</span> <span class="mi">517501</span><span class="p">)]</span>
+<span class="n">pincodes</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">pairs</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"From list of pairs :"</span><span class="p">,</span> <span class="n">pincodes</span><span class="p">)</span>
+<span class="n">empty</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Empty dictionary   :"</span><span class="p">,</span> <span class="n">empty</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">empty</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Number of entries  :"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">student</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">streams</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">pincodes</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">empty</span><span class="p">))</span>
+</code></pre><textarea class="src" hidden data-name="program_3_21.py" data-kind="main">student = {&quot;roll&quot;: &quot;21BCA045&quot;, &quot;name&quot;: &quot;Ravi Teja&quot;, &quot;marks&quot;: [78, 85, 90]}
+print(&quot;Using braces       :&quot;, student)
+streams = dict(BCA=&quot;Computer Applications&quot;, BCOM=&quot;Commerce&quot;, BSC=&quot;Science&quot;)
+print(&quot;Using dict() names :&quot;, streams)
+pairs = [(&quot;Guntur&quot;, 522001), (&quot;Nellore&quot;, 524001), (&quot;Tirupati&quot;, 517501)]
+pincodes = dict(pairs)
+print(&quot;From list of pairs :&quot;, pincodes)
+empty = {}
+print(&quot;Empty dictionary   :&quot;, empty, type(empty))
+print(&quot;Number of entries  :&quot;, len(student), len(streams), len(pincodes), len(empty))</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p3-21.png" alt="Output of Program 3.21" loading="lazy"><figcaption>Output of Program 3.21</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Using braces       : {&#x27;roll&#x27;: &#x27;21BCA045&#x27;, &#x27;name&#x27;: &#x27;Ravi Teja&#x27;, &#x27;marks&#x27;: [78, 85, 90]}
+Using dict() names : {&#x27;BCA&#x27;: &#x27;Computer Applications&#x27;, &#x27;BCOM&#x27;: &#x27;Commerce&#x27;, &#x27;BSC&#x27;: &#x27;Science&#x27;}
+From list of pairs : {&#x27;Guntur&#x27;: 522001, &#x27;Nellore&#x27;: 524001, &#x27;Tirupati&#x27;: 517501}
+Empty dictionary   : {} &lt;class &#x27;dict&#x27;&gt;
+Number of entries  : 3 3 3 0</pre></details>
+<h3>How the program works</h3><p>The dictionary student is written with braces; its value for the key &quot;marks&quot; is a list, which shows that a value may be of any type. The call dict(BCA=&quot;Computer Applications&quot;, ...) turns each keyword argument into a key-value pair, so the keys are the strings &#x27;BCA&#x27;, &#x27;BCOM&#x27; and &#x27;BSC&#x27;. The list pairs holds three tuples, and dict(pairs) makes the city names the keys and the PIN codes the values. The empty braces give {}, whose type is dict. The function len() counts key-value pairs, so it returns 3 for each of the first three dictionaries and 0 for the empty one.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_3_21.py</code>. Open Command Prompt in that folder and type <code>python program_3_21.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p3-22">
+<p class="kicker">Program 3.22</p><h2>Program to Look Up Numbers in a Telephone Directory</h2>
+<p class="intro">The call fees.get(&quot;Meena&quot;) returns None, which the interactive prompt does not display, while fees.get(&quot;Meena&quot;, 0) returns 0. The operator in checks only the keys of a dictionary, not its values, so &quot;Ravi&quot; in fees is True but 25000 in fees is False. A for loop over a dictionary also receives its keys one by one, in insertion order, and each value is then read with the key. Program 3.22 uses these methods on a small telephone directory:</p>
+<div class="codebox" id="p3-22-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_3_22.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_3_22.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">phone</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Ravi"</span><span class="p">:</span> <span class="s2">"9000000001"</span><span class="p">,</span> <span class="s2">"Sita"</span><span class="p">:</span> <span class="s2">"9000000002"</span><span class="p">,</span> <span class="s2">"Arjun"</span><span class="p">:</span> <span class="s2">"9000000003"</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Sita's number   :"</span><span class="p">,</span> <span class="n">phone</span><span class="p">[</span><span class="s2">"Sita"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Meena's number  :"</span><span class="p">,</span> <span class="n">phone</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"Meena"</span><span class="p">,</span> <span class="s2">"Not found"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Is Arjun listed?:"</span><span class="p">,</span> <span class="s2">"Arjun"</span> <span class="ow">in</span> <span class="n">phone</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Full directory:"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">phone</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="o">.</span><span class="n">ljust</span><span class="p">(</span><span class="mi">8</span><span class="p">),</span> <span class="n">phone</span><span class="p">[</span><span class="n">name</span><span class="p">])</span>
+</code></pre><textarea class="src" hidden data-name="program_3_22.py" data-kind="main">phone = {&quot;Ravi&quot;: &quot;9000000001&quot;, &quot;Sita&quot;: &quot;9000000002&quot;, &quot;Arjun&quot;: &quot;9000000003&quot;}
+print(&quot;Sita&#x27;s number   :&quot;, phone[&quot;Sita&quot;])
+print(&quot;Meena&#x27;s number  :&quot;, phone.get(&quot;Meena&quot;, &quot;Not found&quot;))
+print(&quot;Is Arjun listed?:&quot;, &quot;Arjun&quot; in phone)
+print(&quot;Full directory:&quot;)
+for name in phone:
+    print(name.ljust(8), phone[name])</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p3-22.png" alt="Output of Program 3.22" loading="lazy"><figcaption>Output of Program 3.22</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Sita&#x27;s number   : 9000000002
+Meena&#x27;s number  : Not found
+Is Arjun listed?: True
+Full directory:
+Ravi     9000000001
+Sita     9000000002
+Arjun    9000000003</pre></details>
+<h3>How the program works</h3><p>The key &quot;Sita&quot; is present, so phone[&quot;Sita&quot;] returns her number. The key &quot;Meena&quot; is absent, so get() returns the default text Not found instead of stopping the program. The membership test finds the key &quot;Arjun&quot; and prints True. In the loop, name receives the keys Ravi, Sita and Arjun in the order in which they were inserted, and phone[name] gives the number stored under each key.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_3_22.py</code>. Open Command Prompt in that folder and type <code>python program_3_22.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p3-23">
+<p class="kicker">Program 3.23</p><h2>Program to Modify and Add Entries in a Stock Dictionary</h2>
+<p class="intro">Modifying an entry means changing the value stored under an existing key. It is done with an assignment statement of the form dictionary[key] = new_value. The same statement performs two different actions depending on the key: if the key already exists, its old value is replaced, and if the key does not exist, a new key-value pair is added at the end of the dictionary. A key itself cannot be renamed; to change a key, the old pair is deleted and a new pair is added.</p>
+<div class="codebox" id="p3-23-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_3_23.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_3_23.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">stock</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Rice"</span><span class="p">:</span> <span class="mi">50</span><span class="p">,</span> <span class="s2">"Sugar"</span><span class="p">:</span> <span class="mi">20</span><span class="p">,</span> <span class="s2">"Dal"</span><span class="p">:</span> <span class="mi">35</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Opening stock :"</span><span class="p">,</span> <span class="n">stock</span><span class="p">)</span>
+<span class="n">stock</span><span class="p">[</span><span class="s2">"Sugar"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">45</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Sugar updated :"</span><span class="p">,</span> <span class="n">stock</span><span class="p">)</span>
+<span class="n">stock</span><span class="p">[</span><span class="s2">"Oil"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">15</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Oil added     :"</span><span class="p">,</span> <span class="n">stock</span><span class="p">)</span>
+<span class="n">stock</span><span class="p">[</span><span class="s2">"Rice"</span><span class="p">]</span> <span class="o">=</span> <span class="n">stock</span><span class="p">[</span><span class="s2">"Rice"</span><span class="p">]</span> <span class="o">-</span> <span class="mi">12</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Rice sold     :"</span><span class="p">,</span> <span class="n">stock</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Number of items:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">stock</span><span class="p">))</span>
+</code></pre><textarea class="src" hidden data-name="program_3_23.py" data-kind="main">stock = {&quot;Rice&quot;: 50, &quot;Sugar&quot;: 20, &quot;Dal&quot;: 35}
+print(&quot;Opening stock :&quot;, stock)
+stock[&quot;Sugar&quot;] = 45
+print(&quot;Sugar updated :&quot;, stock)
+stock[&quot;Oil&quot;] = 15
+print(&quot;Oil added     :&quot;, stock)
+stock[&quot;Rice&quot;] = stock[&quot;Rice&quot;] - 12
+print(&quot;Rice sold     :&quot;, stock)
+print(&quot;Number of items:&quot;, len(stock))</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p3-23.png" alt="Output of Program 3.23" loading="lazy"><figcaption>Output of Program 3.23</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Opening stock : {&#x27;Rice&#x27;: 50, &#x27;Sugar&#x27;: 20, &#x27;Dal&#x27;: 35}
+Sugar updated : {&#x27;Rice&#x27;: 50, &#x27;Sugar&#x27;: 45, &#x27;Dal&#x27;: 35}
+Oil added     : {&#x27;Rice&#x27;: 50, &#x27;Sugar&#x27;: 45, &#x27;Dal&#x27;: 35, &#x27;Oil&#x27;: 15}
+Rice sold     : {&#x27;Rice&#x27;: 38, &#x27;Sugar&#x27;: 45, &#x27;Dal&#x27;: 35, &#x27;Oil&#x27;: 15}
+Number of items: 4</pre></details>
+<h3>How the program works</h3><p>The key &quot;Sugar&quot; already exists, so stock[&quot;Sugar&quot;] = 45 replaces its value 20 with 45. The key &quot;Oil&quot; does not exist, so stock[&quot;Oil&quot;] = 15 adds a new pair at the end. The statement stock[&quot;Rice&quot;] = stock[&quot;Rice&quot;] - 12 reads the old value 50, subtracts 12 and stores 38 under the same key. After these changes, the dictionary holds four pairs, so len(stock) returns 4.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_3_23.py</code>. Open Command Prompt in that folder and type <code>python program_3_23.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p3-24">
+<p class="kicker">Program 3.24</p><h2>Program to Count the Frequency of Words and Letters Using a Dictionary</h2>
+<p class="intro">Modifying and adding entries in a loop is the standard way to count how often each item occurs in a collection. The value stored under each item is its count; get(item, 0) gives the present count, or 0 for an item seen for the first time, and 1 is added to it:</p>
+<div class="codebox" id="p3-24-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_3_24.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_3_24.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">text</span> <span class="o">=</span> <span class="s2">"guntur tenali guntur ongole tenali guntur"</span>
+<span class="n">frequency</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">():</span>
+    <span class="n">frequency</span><span class="p">[</span><span class="n">word</span><span class="p">]</span> <span class="o">=</span> <span class="n">frequency</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Word frequency:"</span><span class="p">,</span> <span class="n">frequency</span><span class="p">)</span>
+<span class="n">letters</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="s2">"vijayawada"</span><span class="p">:</span>
+    <span class="n">letters</span><span class="p">[</span><span class="n">ch</span><span class="p">]</span> <span class="o">=</span> <span class="n">letters</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ch</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Letter count  :"</span><span class="p">,</span> <span class="n">letters</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_3_24.py" data-kind="main">text = &quot;guntur tenali guntur ongole tenali guntur&quot;
+frequency = {}
+for word in text.split():
+    frequency[word] = frequency.get(word, 0) + 1
+print(&quot;Word frequency:&quot;, frequency)
+letters = {}
+for ch in &quot;vijayawada&quot;:
+    letters[ch] = letters.get(ch, 0) + 1
+print(&quot;Letter count  :&quot;, letters)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p3-24.png" alt="Output of Program 3.24" loading="lazy"><figcaption>Output of Program 3.24</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Word frequency: {&#x27;guntur&#x27;: 3, &#x27;tenali&#x27;: 2, &#x27;ongole&#x27;: 1}
+Letter count  : {&#x27;v&#x27;: 1, &#x27;i&#x27;: 1, &#x27;j&#x27;: 1, &#x27;a&#x27;: 4, &#x27;y&#x27;: 1, &#x27;w&#x27;: 1, &#x27;d&#x27;: 1}</pre></details>
+<h3>How the program works</h3><p>The call text.split() gives six words. When guntur is met for the first time, frequency.get(&quot;guntur&quot;, 0) returns 0, so the pair &#x27;guntur&#x27;: 1 is added; at its second and third occurrences, the existing count is increased to 2 and then 3. Likewise, tenali reaches 2 and ongole stays at 1. The second loop counts the letters of &quot;vijayawada&quot;, in which a occurs four times and each of the other six letters occurs once. The keys appear in the order in which each word or letter was first met.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_3_24.py</code>. Open Command Prompt in that folder and type <code>python program_3_24.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p3-25">
+<p class="kicker">Program 3.25</p><h2>Program to Delete Items from a Dictionary</h2>
+<p class="intro">Program 3.25 applies each of these tools to a dictionary of marks:</p>
+<div class="codebox" id="p3-25-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_3_25.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_3_25.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">marks</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Ravi"</span><span class="p">:</span> <span class="mi">78</span><span class="p">,</span> <span class="s2">"Sita"</span><span class="p">:</span> <span class="mi">92</span><span class="p">,</span> <span class="s2">"Arjun"</span><span class="p">:</span> <span class="mi">65</span><span class="p">,</span> <span class="s2">"Meena"</span><span class="p">:</span> <span class="mi">88</span><span class="p">,</span> <span class="s2">"Kiran"</span><span class="p">:</span> <span class="mi">71</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Original      :"</span><span class="p">,</span> <span class="n">marks</span><span class="p">)</span>
+
+<span class="k">del</span> <span class="n">marks</span><span class="p">[</span><span class="s2">"Arjun"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After del     :"</span><span class="p">,</span> <span class="n">marks</span><span class="p">)</span>
+
+<span class="n">removed</span> <span class="o">=</span> <span class="n">marks</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"Sita"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"pop('Sita')   :"</span><span class="p">,</span> <span class="n">removed</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">marks</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"pop('Hari', 0):"</span><span class="p">,</span> <span class="n">marks</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"Hari"</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+
+<span class="n">last</span> <span class="o">=</span> <span class="n">marks</span><span class="o">.</span><span class="n">popitem</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"popitem()     :"</span><span class="p">,</span> <span class="n">last</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">marks</span><span class="p">)</span>
+<span class="n">marks</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After clear() :"</span><span class="p">,</span> <span class="n">marks</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_3_25.py" data-kind="main">marks = {&quot;Ravi&quot;: 78, &quot;Sita&quot;: 92, &quot;Arjun&quot;: 65, &quot;Meena&quot;: 88, &quot;Kiran&quot;: 71}
+print(&quot;Original      :&quot;, marks)
+
+del marks[&quot;Arjun&quot;]
+print(&quot;After del     :&quot;, marks)
+
+removed = marks.pop(&quot;Sita&quot;)
+print(&quot;pop(&#x27;Sita&#x27;)   :&quot;, removed, &quot;-&gt;&quot;, marks)
+print(&quot;pop(&#x27;Hari&#x27;, 0):&quot;, marks.pop(&quot;Hari&quot;, 0))
+
+last = marks.popitem()
+print(&quot;popitem()     :&quot;, last, &quot;-&gt;&quot;, marks)
+marks.clear()
+print(&quot;After clear() :&quot;, marks)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p3-25.png" alt="Output of Program 3.25" loading="lazy"><figcaption>Output of Program 3.25</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Original      : {&#x27;Ravi&#x27;: 78, &#x27;Sita&#x27;: 92, &#x27;Arjun&#x27;: 65, &#x27;Meena&#x27;: 88, &#x27;Kiran&#x27;: 71}
+After del     : {&#x27;Ravi&#x27;: 78, &#x27;Sita&#x27;: 92, &#x27;Meena&#x27;: 88, &#x27;Kiran&#x27;: 71}
+pop(&#x27;Sita&#x27;)   : 92 -&gt; {&#x27;Ravi&#x27;: 78, &#x27;Meena&#x27;: 88, &#x27;Kiran&#x27;: 71}
+pop(&#x27;Hari&#x27;, 0): 0
+popitem()     : (&#x27;Kiran&#x27;, 71) -&gt; {&#x27;Ravi&#x27;: 78, &#x27;Meena&#x27;: 88}
+After clear() : {}</pre></details>
+<h3>How the program works</h3><p>The statement del marks[&quot;Arjun&quot;] removes Arjun and his mark 65. The call pop(&quot;Sita&quot;) removes Sita and returns her mark, 92, which is printed before the remaining dictionary. The key &quot;Hari&quot; does not exist, so pop(&quot;Hari&quot;, 0) returns the default 0 without any error. The call popitem() removes Kiran, the last pair inserted, and returns the tuple (&#x27;Kiran&#x27;, 71). Finally, clear() removes the remaining two pairs, leaving an empty dictionary.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_3_25.py</code>. Open Command Prompt in that folder and type <code>python program_3_25.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p3-26">
+<p class="kicker">Program 3.26</p><h2>Program to Prepare Student Results Using Dictionary Methods</h2>
+<p class="intro">Program 3.26 combines several dictionary methods to prepare the result of a small group of students:</p>
+<div class="codebox" id="p3-26-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_3_26.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_3_26.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">results</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Ravi"</span><span class="p">:</span> <span class="mi">78</span><span class="p">,</span> <span class="s2">"Sita"</span><span class="p">:</span> <span class="mi">92</span><span class="p">,</span> <span class="s2">"Arjun"</span><span class="p">:</span> <span class="mi">65</span><span class="p">}</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Keys     :"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">keys</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Values   :"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Items    :"</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">items</span><span class="p">()))</span>
+<span class="n">results</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">"Meena"</span><span class="p">:</span> <span class="mi">88</span><span class="p">,</span> <span class="s2">"Arjun"</span><span class="p">:</span> <span class="mi">70</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After update()     :"</span><span class="p">,</span> <span class="n">results</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"setdefault('Kiran'):"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"Kiran"</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"setdefault('Ravi') :"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"Ravi"</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="n">backup</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">attendance</span> <span class="o">=</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">([</span><span class="s2">"Ravi"</span><span class="p">,</span> <span class="s2">"Sita"</span><span class="p">,</span> <span class="s2">"Arjun"</span><span class="p">],</span> <span class="s2">"Present"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"fromkeys()         :"</span><span class="p">,</span> <span class="n">attendance</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Student-wise result:"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">mark</span> <span class="ow">in</span> <span class="n">results</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="k">if</span> <span class="n">mark</span> <span class="o">&gt;=</span> <span class="mi">75</span><span class="p">:</span>
+        <span class="n">grade</span> <span class="o">=</span> <span class="s2">"Distinction"</span>
+    <span class="k">elif</span> <span class="n">mark</span> <span class="o">&gt;=</span> <span class="mi">60</span><span class="p">:</span>
+        <span class="n">grade</span> <span class="o">=</span> <span class="s2">"First Class"</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">grade</span> <span class="o">=</span> <span class="s2">"Pending"</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="o">.</span><span class="n">ljust</span><span class="p">(</span><span class="mi">6</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">mark</span><span class="p">)</span><span class="o">.</span><span class="n">rjust</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">grade</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Class average      :"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">values</span><span class="p">())</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">results</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="n">results</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After clear()      :"</span><span class="p">,</span> <span class="n">results</span><span class="p">,</span> <span class="s2">"Backup size:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">backup</span><span class="p">))</span>
+</code></pre><textarea class="src" hidden data-name="program_3_26.py" data-kind="main">results = {&quot;Ravi&quot;: 78, &quot;Sita&quot;: 92, &quot;Arjun&quot;: 65}
+print(&quot;Keys     :&quot;, list(results.keys()))
+print(&quot;Values   :&quot;, list(results.values()))
+print(&quot;Items    :&quot;, list(results.items()))
+results.update({&quot;Meena&quot;: 88, &quot;Arjun&quot;: 70})
+print(&quot;After update()     :&quot;, results)
+print(&quot;setdefault(&#x27;Kiran&#x27;):&quot;, results.setdefault(&quot;Kiran&quot;, 0))
+print(&quot;setdefault(&#x27;Ravi&#x27;) :&quot;, results.setdefault(&quot;Ravi&quot;, 0))
+backup = results.copy()
+attendance = dict.fromkeys([&quot;Ravi&quot;, &quot;Sita&quot;, &quot;Arjun&quot;], &quot;Present&quot;)
+print(&quot;fromkeys()         :&quot;, attendance)
+print(&quot;Student-wise result:&quot;)
+for name, mark in results.items():
+    if mark &gt;= 75:
+        grade = &quot;Distinction&quot;
+    elif mark &gt;= 60:
+        grade = &quot;First Class&quot;
+    else:
+        grade = &quot;Pending&quot;
+    print(name.ljust(6), str(mark).rjust(3), grade)
+print(&quot;Class average      :&quot;, round(sum(results.values()) / len(results), 2))
+results.clear()
+print(&quot;After clear()      :&quot;, results, &quot;Backup size:&quot;, len(backup))</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p3-26.png" alt="Output of Program 3.26" loading="lazy"><figcaption>Output of Program 3.26</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Keys     : [&#x27;Ravi&#x27;, &#x27;Sita&#x27;, &#x27;Arjun&#x27;]
+Values   : [78, 92, 65]
+Items    : [(&#x27;Ravi&#x27;, 78), (&#x27;Sita&#x27;, 92), (&#x27;Arjun&#x27;, 65)]
+After update()     : {&#x27;Ravi&#x27;: 78, &#x27;Sita&#x27;: 92, &#x27;Arjun&#x27;: 70, &#x27;Meena&#x27;: 88}
+setdefault(&#x27;Kiran&#x27;): 0
+setdefault(&#x27;Ravi&#x27;) : 78
+fromkeys()         : {&#x27;Ravi&#x27;: &#x27;Present&#x27;, &#x27;Sita&#x27;: &#x27;Present&#x27;, &#x27;Arjun&#x27;: &#x27;Present&#x27;}
+Student-wise result:
+Ravi    78 Distinction
+Sita    92 Distinction
+Arjun   70 First Class
+Meena   88 Distinction
+Kiran    0 Pending
+Class average      : 65.6
+After clear()      : {} Backup size: 5</pre></details>
+<h3>How the program works</h3><p>The views returned by keys(), values() and items() are converted into lists and printed. The call update({&quot;Meena&quot;: 88, &quot;Arjun&quot;: 70}) adds the new key Meena and replaces Arjun&#x27;s mark 65 with 70. The key &quot;Kiran&quot; is absent, so setdefault(&quot;Kiran&quot;, 0) adds it with the value 0 and returns 0, while the key &quot;Ravi&quot; is present, so setdefault(&quot;Ravi&quot;, 0) returns his existing mark 78 and changes nothing. A copy of the five pairs is saved in backup, and dict.fromkeys() builds a new attendance dictionary in which all three names have the value Present. In the loop over results.items(), each pair is unpacked into name and mark; marks of 75 and above are shown as Distinction, 70 as First Class, and Kiran&#x27;s 0 as Pending. The five marks add up to 78 + 92 + 70 + 88 + 0 = 328, and 328 / 5 gives the class average 65.6. Finally, clear() empties results, while backup still holds five pairs.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_3_26.py</code>. Open Command Prompt in that folder and type <code>python program_3_26.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article>
+<nav class="pager"><a href="ch2.html">&larr; Chapter 2</a><a href="ch4.html">Chapter 4 &rarr;</a></nav></div></div></main>
+<footer class="foot"><div class="wrap">Appendix to <i>Python Programming</i> by Dr. Puneet Kumar. Programs tested with Python 3.13. The Run button uses <a href="https://pyodide.org" rel="noopener">Pyodide</a> (Python in the browser).</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

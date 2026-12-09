@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab Practical 15 · Python Programming Practicals</title>
+<meta name="description" content="Working with Datasets using Numpy and Pandas.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><span class="logo" aria-hidden="true">Py</span><span><b>Python Programming</b><small>Practical Companion</small></span></a>
+<button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<nav class="nav"><a href="index.html">Home</a><a href="chapters.html">Chapter Programs</a><a href="labs.html" class=on>Lab Practicals</a><a href="setup.html">Setup</a></nav></div></header>
+<main class="wrap"><div class="crumbs"><a href="index.html">Home</a> / <a href="labs.html">Lab Practicals</a> / Practical 15</div>
+<section class="hero small lab"><p class="kicker">Lab Practical 15 of 16</p><h1>Working with Datasets using Numpy and Pandas.</h1>
+<p class="based">Website only (NumPy and pandas are introduced here for the laboratory)</p></section>
+<div class="labgrid">
+<section><h2>Aim</h2><p>To create a small dataset, load it into a pandas DataFrame, analyse it with pandas and NumPy, and save a result to a CSV file.</p></section>
+<section><h2>Concepts used</h2><ul><li>NumPy arrays and statistical functions</li><li>pandas DataFrame and read_csv()</li><li>Selecting, filtering and sorting rows</li><li>groupby() and adding new columns</li><li>to_csv()</li></ul><p class="muted">This program needs no keyboard input.</p></section>
+<section class="wide"><h2>Logic</h2><ol><li>Write a CSV file marks.csv containing the marks of eight students.</li><li>Read it into a DataFrame with pd.read_csv() and display it.</li><li>Use NumPy on one column to find mean, maximum, minimum and standard deviation.</li><li>Add total and percentage columns, filter, sort and group the data.</li><li>Save the toppers to toppers.csv.</li></ol></section></div>
+<h2>Program</h2>
+<div class="codebox" id="lab15-code" data-packages="numpy,pandas">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">dataset_lab.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="dataset_lab.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="c1"># Lab 15: Working with a dataset using NumPy and pandas</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">csv_text</span> <span class="o">=</span> <span class="s2">"""roll,name,course,python,dbms,maths</span>
+<span class="s2">101,Ravi,BCA,78,65,70</span>
+<span class="s2">102,Sita,B.Sc,92,88,95</span>
+<span class="s2">103,Arjun,BCA,65,72,58</span>
+<span class="s2">104,Meena,B.Com,88,79,84</span>
+<span class="s2">105,Kiran,BCA,55,60,49</span>
+<span class="s2">106,Lakshmi,B.Sc,81,90,77</span>
+<span class="s2">107,Imran,B.Com,73,68,80</span>
+<span class="s2">108,Priya,BCA,95,85,91</span>
+<span class="s2">"""</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"marks.csv"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">csv_text</span><span class="p">)</span>
+
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"marks.csv"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Dataset (first 5 rows):"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Rows and columns:"</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+
+<span class="c1"># NumPy on one column</span>
+<span class="n">py</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"python"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Python marks array :"</span><span class="p">,</span> <span class="n">py</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Mean               :"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">py</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Maximum / Minimum  :"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">py</span><span class="p">),</span> <span class="s2">"/"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">py</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Standard deviation :"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">py</span><span class="p">)),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Above 80           :"</span><span class="p">,</span> <span class="n">py</span><span class="p">[</span><span class="n">py</span> <span class="o">&gt;</span> <span class="mi">80</span><span class="p">])</span>
+
+<span class="c1"># pandas analysis</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"total"</span><span class="p">]</span> <span class="o">=</span> <span class="n">df</span><span class="p">[[</span><span class="s2">"python"</span><span class="p">,</span> <span class="s2">"dbms"</span><span class="p">,</span> <span class="s2">"maths"</span><span class="p">]]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"percent"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"total"</span><span class="p">]</span> <span class="o">/</span> <span class="mi">300</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Students with percentage &gt;= 80:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"percent"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">80</span><span class="p">][[</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"course"</span><span class="p">,</span> <span class="s2">"percent"</span><span class="p">]]</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Average percentage by course:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"course"</span><span class="p">)[</span><span class="s2">"percent"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Subject averages:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df</span><span class="p">[[</span><span class="s2">"python"</span><span class="p">,</span> <span class="s2">"dbms"</span><span class="p">,</span> <span class="s2">"maths"</span><span class="p">]]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+
+<span class="n">toppers</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"total"</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">toppers</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s2">"toppers.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Top 3 saved to toppers.csv:"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">toppers</span><span class="p">[[</span><span class="s2">"roll"</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">,</span> <span class="s2">"total"</span><span class="p">]]</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+</code></pre><textarea class="src" hidden data-name="dataset_lab.py" data-kind="main"># Lab 15: Working with a dataset using NumPy and pandas
+import numpy as np
+import pandas as pd
+
+csv_text = &quot;&quot;&quot;roll,name,course,python,dbms,maths
+101,Ravi,BCA,78,65,70
+102,Sita,B.Sc,92,88,95
+103,Arjun,BCA,65,72,58
+104,Meena,B.Com,88,79,84
+105,Kiran,BCA,55,60,49
+106,Lakshmi,B.Sc,81,90,77
+107,Imran,B.Com,73,68,80
+108,Priya,BCA,95,85,91
+&quot;&quot;&quot;
+with open(&quot;marks.csv&quot;, &quot;w&quot;) as f:
+    f.write(csv_text)
+
+df = pd.read_csv(&quot;marks.csv&quot;)
+print(&quot;Dataset (first 5 rows):&quot;)
+print(df.head())
+print(&quot;Rows and columns:&quot;, df.shape)
+
+# NumPy on one column
+py = df[&quot;python&quot;].to_numpy()
+print(&quot;\nPython marks array :&quot;, py)
+print(&quot;Mean               :&quot;, np.mean(py))
+print(&quot;Maximum / Minimum  :&quot;, np.max(py), &quot;/&quot;, np.min(py))
+print(&quot;Standard deviation :&quot;, round(float(np.std(py)), 2))
+print(&quot;Above 80           :&quot;, py[py &gt; 80])
+
+# pandas analysis
+df[&quot;total&quot;] = df[[&quot;python&quot;, &quot;dbms&quot;, &quot;maths&quot;]].sum(axis=1)
+df[&quot;percent&quot;] = (df[&quot;total&quot;] / 300 * 100).round(2)
+print(&quot;\nStudents with percentage &gt;= 80:&quot;)
+print(df[df[&quot;percent&quot;] &gt;= 80][[&quot;name&quot;, &quot;course&quot;, &quot;percent&quot;]].to_string(index=False))
+print(&quot;\nAverage percentage by course:&quot;)
+print(df.groupby(&quot;course&quot;)[&quot;percent&quot;].mean().round(2).to_string())
+print(&quot;\nSubject averages:&quot;)
+print(df[[&quot;python&quot;, &quot;dbms&quot;, &quot;maths&quot;]].mean().round(2).to_string())
+
+toppers = df.sort_values(&quot;total&quot;, ascending=False).head(3)
+toppers.to_csv(&quot;toppers.csv&quot;, index=False)
+print(&quot;\nTop 3 saved to toppers.csv:&quot;)
+print(toppers[[&quot;roll&quot;, &quot;name&quot;, &quot;total&quot;]].to_string(index=False))
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h2>Output</h2><figure class="shot"><img src="img/lab15.png" alt="Output of Lab Practical 15" loading="lazy"><figcaption>Output of Lab Practical 15</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Dataset (first 5 rows):
+   roll   name course  python  dbms  maths
+0   101   Ravi    BCA      78    65     70
+1   102   Sita   B.Sc      92    88     95
+2   103  Arjun    BCA      65    72     58
+3   104  Meena  B.Com      88    79     84
+4   105  Kiran    BCA      55    60     49
+Rows and columns: (8, 6)
+
+Python marks array : [78 92 65 88 55 81 73 95]
+Mean               : 78.375
+Maximum / Minimum  : 95 / 55
+Standard deviation : 12.83
+Above 80           : [92 88 81 95]
+
+Students with percentage &gt;= 80:
+   name course  percent
+   Sita   B.Sc    91.67
+  Meena  B.Com    83.67
+Lakshmi   B.Sc    82.67
+  Priya    BCA    90.33
+
+Average percentage by course:
+course
+B.Com    78.67
+B.Sc     87.17
+BCA      70.25
+
+Subject averages:
+python    78.38
+dbms      75.88
+maths     75.50
+
+Top 3 saved to toppers.csv:
+ roll  name  total
+  102  Sita    275
+  108 Priya    271
+  104 Meena    251</pre></details>
+<h2>How it works</h2><p>The program writes marks.csv and reads it back with pd.read_csv(), which turns the header row into column names. head() shows the first five rows and shape gives (8, 6). to_numpy() converts the python column into a NumPy array, on which np.mean(), np.max(), np.min() and np.std() work directly, and the Boolean mask py &gt; 80 selects the high marks. In pandas, sum(axis=1) adds the three subject columns of each row to form total, and percent is total out of 300. A Boolean condition filters the rows, groupby(&quot;course&quot;) finds the average percentage of each course, and sort_values() with head(3) picks the three toppers, which to_csv() saves to a new file.</p>
+<h2>Running it on your computer</h2><p>Save the program as <code>dataset_lab.py</code>. Open Command Prompt in the same folder and type <code>python dataset_lab.py</code>, or open the file in IDLE and press <b>F5</b>. NumPy and pandas are not part of the standard library. On your computer install them once with: pip install numpy pandas. On the website they are loaded automatically the first time you press Run (this takes a few seconds).</p>
+<h2>Common mistakes</h2><ul><li>Running the program without installing pandas, which gives ModuleNotFoundError.</li><li>Forgetting axis=1 in sum(), which adds down the columns instead of across a row.</li><li>Using and/or between pandas conditions; use &amp; and | with brackets around each condition.</li></ul>
+<h2>Viva questions</h2><details class="qa"><summary>What is a DataFrame?</summary><p>A two-dimensional table of rows and labelled columns in pandas.</p></details><details class="qa"><summary>Which function reads a CSV file into a DataFrame?</summary><p>pandas.read_csv().</p></details><details class="qa"><summary>What does np.std() compute?</summary><p>The standard deviation of the array values.</p></details>
+<nav class="pager"><a href="lab14.html">&larr; Practical 14</a><a href="lab16.html">Practical 16 &rarr;</a></nav></main>
+<footer class="foot"><div class="wrap">Appendix to <i>Python Programming</i> by Dr. Puneet Kumar. Programs tested with Python 3.13. The Run button uses <a href="https://pyodide.org" rel="noopener">Pyodide</a> (Python in the browser).</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

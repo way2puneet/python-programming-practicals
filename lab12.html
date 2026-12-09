@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab Practical 12 · Python Programming Practicals</title>
+<meta name="description" content="Write a program to demonstrate globals(), locals(), and reload() functions.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><span class="logo" aria-hidden="true">Py</span><span><b>Python Programming</b><small>Practical Companion</small></span></a>
+<button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<nav class="nav"><a href="index.html">Home</a><a href="chapters.html">Chapter Programs</a><a href="labs.html" class=on>Lab Practicals</a><a href="setup.html">Setup</a></nav></div></header>
+<main class="wrap"><div class="crumbs"><a href="index.html">Home</a> / <a href="labs.html">Lab Practicals</a> / Practical 12</div>
+<section class="hero small lab"><p class="kicker">Lab Practical 12 of 16</p><h1>Write a program to demonstrate globals(), locals(), and reload() functions.</h1>
+<p class="based">Based on Program 4.31, Program 4.32 and Section 4.13.3 (Chapter 4)</p></section>
+<div class="labgrid">
+<section><h2>Aim</h2><p>To display global and local namespaces with globals() and locals(), and to reload a changed module with importlib.reload().</p></section>
+<section><h2>Concepts used</h2><ul><li>Namespaces</li><li>globals() returning the global dictionary</li><li>locals() inside a function</li><li>Module caching and importlib.reload()</li></ul><p class="muted">This program needs no keyboard input.</p></section>
+<section class="wide"><h2>Logic</h2><ol><li>Create global variables and read them through globals().</li><li>Call a function that prints its locals().</li><li>Write a module file feeinfo.py, import it and call its function.</li><li>Rewrite the file, show that a second import uses the old copy, then reload() it.</li></ol></section></div>
+<h2>Program</h2>
+<div class="codebox" id="lab12-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">namespaces.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="namespaces.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="c1"># Lab 12: globals(), locals() and reload()</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">importlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">reload</span>
+
+<span class="n">college</span> <span class="o">=</span> <span class="s2">"Andhra Degree College"</span>
+<span class="n">students</span> <span class="o">=</span> <span class="mi">450</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">interest</span><span class="p">(</span><span class="n">principal</span><span class="p">,</span> <span class="n">years</span><span class="p">):</span>
+    <span class="n">rate</span> <span class="o">=</span> <span class="mf">7.5</span>
+    <span class="n">amount</span> <span class="o">=</span> <span class="n">principal</span> <span class="o">*</span> <span class="n">years</span> <span class="o">*</span> <span class="n">rate</span> <span class="o">/</span> <span class="mi">100</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"locals() inside interest():"</span><span class="p">,</span> <span class="nb">locals</span><span class="p">())</span>
+    <span class="k">return</span> <span class="n">amount</span>
+
+<span class="n">g</span> <span class="o">=</span> <span class="nb">globals</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Is 'college' global?  :"</span><span class="p">,</span> <span class="s2">"college"</span> <span class="ow">in</span> <span class="n">g</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Value through globals :"</span><span class="p">,</span> <span class="n">g</span><span class="p">[</span><span class="s2">"students"</span><span class="p">])</span>
+<span class="n">g</span><span class="p">[</span><span class="s2">"students"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">475</span>                     <span class="c1"># changes the real global variable</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"students is now       :"</span><span class="p">,</span> <span class="n">students</span><span class="p">)</span>
+<span class="n">interest</span><span class="p">(</span><span class="mi">20000</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+
+<span class="c1"># reload(): write a module, import it, change it, reload it</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"feeinfo.py"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'fee = 12000</span><span class="se">\n</span><span class="s1">def show_fee():</span><span class="se">\n</span><span class="s1">    print("Tuition fee is", fee)</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">feeinfo</span>
+<span class="n">feeinfo</span><span class="o">.</span><span class="n">show_fee</span><span class="p">()</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"feeinfo.py"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'fee = 13500</span><span class="se">\n</span><span class="s1">def show_fee():</span><span class="se">\n</span><span class="s1">    print("Revised tuition fee is", fee)</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">feeinfo</span>                          <span class="c1"># module already loaded: no change</span>
+<span class="n">feeinfo</span><span class="o">.</span><span class="n">show_fee</span><span class="p">()</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">importlib</span>
+<span class="n">importlib</span><span class="o">.</span><span class="n">invalidate_caches</span><span class="p">()</span>
+<span class="n">feeinfo</span> <span class="o">=</span> <span class="n">reload</span><span class="p">(</span><span class="n">feeinfo</span><span class="p">)</span>               <span class="c1"># load the changed file again</span>
+<span class="n">feeinfo</span><span class="o">.</span><span class="n">show_fee</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"feeinfo.fee           :"</span><span class="p">,</span> <span class="n">feeinfo</span><span class="o">.</span><span class="n">fee</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="namespaces.py" data-kind="main"># Lab 12: globals(), locals() and reload()
+from importlib import reload
+
+college = &quot;Andhra Degree College&quot;
+students = 450
+
+def interest(principal, years):
+    rate = 7.5
+    amount = principal * years * rate / 100
+    print(&quot;locals() inside interest():&quot;, locals())
+    return amount
+
+g = globals()
+print(&quot;Is &#x27;college&#x27; global?  :&quot;, &quot;college&quot; in g)
+print(&quot;Value through globals :&quot;, g[&quot;students&quot;])
+g[&quot;students&quot;] = 475                     # changes the real global variable
+print(&quot;students is now       :&quot;, students)
+interest(20000, 3)
+
+# reload(): write a module, import it, change it, reload it
+with open(&quot;feeinfo.py&quot;, &quot;w&quot;) as f:
+    f.write(&#x27;fee = 12000\ndef show_fee():\n    print(&quot;Tuition fee is&quot;, fee)\n&#x27;)
+import feeinfo
+feeinfo.show_fee()
+
+with open(&quot;feeinfo.py&quot;, &quot;w&quot;) as f:
+    f.write(&#x27;fee = 13500\ndef show_fee():\n    print(&quot;Revised tuition fee is&quot;, fee)\n&#x27;)
+import feeinfo                          # module already loaded: no change
+feeinfo.show_fee()
+import importlib
+importlib.invalidate_caches()
+feeinfo = reload(feeinfo)               # load the changed file again
+feeinfo.show_fee()
+print(&quot;feeinfo.fee           :&quot;, feeinfo.fee)
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h2>Output</h2><figure class="shot"><img src="img/lab12.png" alt="Output of Lab Practical 12" loading="lazy"><figcaption>Output of Lab Practical 12</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Is &#x27;college&#x27; global?  : True
+Value through globals : 450
+students is now       : 475
+locals() inside interest(): {&#x27;principal&#x27;: 20000, &#x27;years&#x27;: 3, &#x27;rate&#x27;: 7.5, &#x27;amount&#x27;: 4500.0}
+Tuition fee is 12000
+Tuition fee is 12000
+Revised tuition fee is 13500
+feeinfo.fee           : 13500</pre></details>
+<h2>How it works</h2><p>globals() returns the dictionary of global names, so &quot;college&quot; in g is True and g[&quot;students&quot;] gives 450; assigning through the dictionary changes the real variable to 475. Inside interest(), locals() shows only the parameters and the local variables rate and amount. The program then writes feeinfo.py and imports it, which prints the fee 12000. After the file is rewritten, a second import feeinfo does nothing because Python keeps the module already in memory, so the old message appears again. reload(feeinfo) executes the changed file afresh, and the revised fee 13500 is printed.</p>
+<h2>Running it on your computer</h2><p>Save the program as <code>namespaces.py</code>. Open Command Prompt in the same folder and type <code>python namespaces.py</code>, or open the file in IDLE and press <b>F5</b>. The program creates feeinfo.py in the current folder. Run it from a folder in which you are allowed to create files. On the website the file is created in the browser&#x27;s temporary file system.</p>
+<h2>Common mistakes</h2><ul><li>Expecting a second import to load a changed module; use importlib.reload().</li><li>Calling reload() as a built-in in Python 3; import it from importlib.</li><li>Trying to change a local variable by assigning into the dictionary returned by locals().</li></ul>
+<h2>Viva questions</h2><details class="qa"><summary>What does globals() return?</summary><p>A dictionary of the global names of the current module.</p></details><details class="qa"><summary>Where is reload() found in Python 3?</summary><p>In the importlib module.</p></details><details class="qa"><summary>Why is reload() needed?</summary><p>Python executes a module only once per run; reload() executes the changed file again.</p></details>
+<nav class="pager"><a href="lab11.html">&larr; Practical 11</a><a href="lab13.html">Practical 13 &rarr;</a></nav></main>
+<footer class="foot"><div class="wrap">Appendix to <i>Python Programming</i> by Dr. Puneet Kumar. Programs tested with Python 3.13. The Run button uses <a href="https://pyodide.org" rel="noopener">Pyodide</a> (Python in the browser).</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab Practical 6 · Python Programming Practicals</title>
+<meta name="description" content="Write a program for slicing, sorting, and list comprehension.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><span class="logo" aria-hidden="true">Py</span><span><b>Python Programming</b><small>Practical Companion</small></span></a>
+<button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<nav class="nav"><a href="index.html">Home</a><a href="chapters.html">Chapter Programs</a><a href="labs.html" class=on>Lab Practicals</a><a href="setup.html">Setup</a></nav></div></header>
+<main class="wrap"><div class="crumbs"><a href="index.html">Home</a> / <a href="labs.html">Lab Practicals</a> / Practical 6</div>
+<section class="hero small lab"><p class="kicker">Lab Practical 6 of 16</p><h1>Write a program for slicing, sorting, and list comprehension.</h1>
+<p class="based">Based on Program 3.10, Program 3.14 and Section 3.3.5 (Chapter 3)</p></section>
+<div class="labgrid">
+<section><h2>Aim</h2><p>To take slices of a list, sort it in different ways and build new lists with list comprehension.</p></section>
+<section><h2>Concepts used</h2><ul><li>List slicing [start:stop:step]</li><li>sort() and sorted()</li><li>reverse=True and key</li><li>List comprehension</li></ul><p class="muted">This program needs no keyboard input.</p></section>
+<section class="wide"><h2>Logic</h2><ol><li>Create a list of marks.</li><li>Take slices: first three, last two, every second and reversed.</li><li>Sort with sorted() (new list) and with sort() (in place), in both orders.</li><li>Use list comprehension to build squares, passed marks and grace marks.</li><li>Sort names alphabetically and by length.</li></ol></section></div>
+<h2>Program</h2>
+<div class="codebox" id="lab06-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">slicing_sorting.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="slicing_sorting.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="c1"># Lab 6: Slicing, sorting and list comprehension</span>
+<span class="n">marks</span> <span class="o">=</span> <span class="p">[</span><span class="mi">78</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">92</span><span class="p">,</span> <span class="mi">36</span><span class="p">,</span> <span class="mi">88</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">55</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Marks              :"</span><span class="p">,</span> <span class="n">marks</span><span class="p">)</span>
+
+<span class="c1"># slicing</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"First three        :"</span><span class="p">,</span> <span class="n">marks</span><span class="p">[:</span><span class="mi">3</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Last two           :"</span><span class="p">,</span> <span class="n">marks</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">:])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Index 2 to 4       :"</span><span class="p">,</span> <span class="n">marks</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="mi">5</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Every second       :"</span><span class="p">,</span> <span class="n">marks</span><span class="p">[::</span><span class="mi">2</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Reversed           :"</span><span class="p">,</span> <span class="n">marks</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+
+<span class="c1"># sorting</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sorted() ascending :"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">marks</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sorted() descending:"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">marks</span><span class="p">,</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Original unchanged :"</span><span class="p">,</span> <span class="n">marks</span><span class="p">)</span>
+<span class="n">marks</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After sort()       :"</span><span class="p">,</span> <span class="n">marks</span><span class="p">)</span>
+
+<span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Sita"</span><span class="p">,</span> <span class="s2">"Ravi"</span><span class="p">,</span> <span class="s2">"Arjun"</span><span class="p">,</span> <span class="s2">"Meena"</span><span class="p">,</span> <span class="s2">"Kiran"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Names A to Z       :"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">names</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Names by length    :"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="nb">len</span><span class="p">))</span>
+
+<span class="c1"># list comprehension</span>
+<span class="n">squares</span> <span class="o">=</span> <span class="p">[</span><span class="n">n</span> <span class="o">*</span> <span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">)]</span>
+<span class="n">passed</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">marks</span> <span class="k">if</span> <span class="n">m</span> <span class="o">&gt;=</span> <span class="mi">40</span><span class="p">]</span>
+<span class="n">grace</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span> <span class="o">+</span> <span class="mi">5</span> <span class="k">if</span> <span class="n">m</span> <span class="o">&lt;</span> <span class="mi">40</span> <span class="k">else</span> <span class="n">m</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">marks</span><span class="p">]</span>
+<span class="n">initials</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Squares 1 to 5     :"</span><span class="p">,</span> <span class="n">squares</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Passed marks       :"</span><span class="p">,</span> <span class="n">passed</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"With grace marks   :"</span><span class="p">,</span> <span class="n">grace</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Initials           :"</span><span class="p">,</span> <span class="n">initials</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="slicing_sorting.py" data-kind="main"># Lab 6: Slicing, sorting and list comprehension
+marks = [78, 45, 92, 36, 88, 64, 55]
+print(&quot;Marks              :&quot;, marks)
+
+# slicing
+print(&quot;First three        :&quot;, marks[:3])
+print(&quot;Last two           :&quot;, marks[-2:])
+print(&quot;Index 2 to 4       :&quot;, marks[2:5])
+print(&quot;Every second       :&quot;, marks[::2])
+print(&quot;Reversed           :&quot;, marks[::-1])
+
+# sorting
+print(&quot;sorted() ascending :&quot;, sorted(marks))
+print(&quot;sorted() descending:&quot;, sorted(marks, reverse=True))
+print(&quot;Original unchanged :&quot;, marks)
+marks.sort()
+print(&quot;After sort()       :&quot;, marks)
+
+names = [&quot;Sita&quot;, &quot;Ravi&quot;, &quot;Arjun&quot;, &quot;Meena&quot;, &quot;Kiran&quot;]
+print(&quot;Names A to Z       :&quot;, sorted(names))
+print(&quot;Names by length    :&quot;, sorted(names, key=len))
+
+# list comprehension
+squares = [n * n for n in range(1, 6)]
+passed = [m for m in marks if m &gt;= 40]
+grace = [m + 5 if m &lt; 40 else m for m in marks]
+initials = [name[0] for name in names]
+print(&quot;Squares 1 to 5     :&quot;, squares)
+print(&quot;Passed marks       :&quot;, passed)
+print(&quot;With grace marks   :&quot;, grace)
+print(&quot;Initials           :&quot;, initials)
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h2>Output</h2><figure class="shot"><img src="img/lab06.png" alt="Output of Lab Practical 6" loading="lazy"><figcaption>Output of Lab Practical 6</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Marks              : [78, 45, 92, 36, 88, 64, 55]
+First three        : [78, 45, 92]
+Last two           : [64, 55]
+Index 2 to 4       : [92, 36, 88]
+Every second       : [78, 92, 88, 55]
+Reversed           : [55, 64, 88, 36, 92, 45, 78]
+sorted() ascending : [36, 45, 55, 64, 78, 88, 92]
+sorted() descending: [92, 88, 78, 64, 55, 45, 36]
+Original unchanged : [78, 45, 92, 36, 88, 64, 55]
+After sort()       : [36, 45, 55, 64, 78, 88, 92]
+Names A to Z       : [&#x27;Arjun&#x27;, &#x27;Kiran&#x27;, &#x27;Meena&#x27;, &#x27;Ravi&#x27;, &#x27;Sita&#x27;]
+Names by length    : [&#x27;Sita&#x27;, &#x27;Ravi&#x27;, &#x27;Arjun&#x27;, &#x27;Meena&#x27;, &#x27;Kiran&#x27;]
+Squares 1 to 5     : [1, 4, 9, 16, 25]
+Passed marks       : [45, 55, 64, 78, 88, 92]
+With grace marks   : [41, 45, 55, 64, 78, 88, 92]
+Initials           : [&#x27;S&#x27;, &#x27;R&#x27;, &#x27;A&#x27;, &#x27;M&#x27;, &#x27;K&#x27;]</pre></details>
+<h2>How it works</h2><p>A slice returns a new list from start up to, but not including, stop. marks[:3] gives the first three marks, marks[-2:] the last two, marks[::2] every second mark and marks[::-1] the list in reverse. sorted() returns a new sorted list and leaves marks unchanged, whereas marks.sort() rearranges the list itself. key=len sorts the names by their number of letters. A list comprehension builds a new list in one line: [n * n for n in range(1, 6)] gives the squares, the if clause keeps only marks of 40 and above, and the conditional expression adds 5 grace marks to each mark below 40.</p>
+<h2>Running it on your computer</h2><p>Save the program as <code>slicing_sorting.py</code>. Open Command Prompt in the same folder and type <code>python slicing_sorting.py</code>, or open the file in IDLE and press <b>F5</b>.</p>
+<h2>Common mistakes</h2><ul><li>Writing result = marks.sort(); sort() returns None.</li><li>Expecting the stop index to be included in a slice.</li><li>Placing the if ... else of a conditional expression after the for in a comprehension.</li></ul>
+<h2>Viva questions</h2><details class="qa"><summary>Difference between sort() and sorted()?</summary><p>sort() changes the list in place and returns None; sorted() returns a new list.</p></details><details class="qa"><summary>What does marks[::-1] give?</summary><p>A reversed copy of the list.</p></details><details class="qa"><summary>What is a list comprehension?</summary><p>A compact way to build a list: [expression for item in iterable if condition].</p></details>
+<nav class="pager"><a href="lab05.html">&larr; Practical 5</a><a href="lab07.html">Practical 7 &rarr;</a></nav></main>
+<footer class="foot"><div class="wrap">Appendix to <i>Python Programming</i> by Dr. Puneet Kumar. Programs tested with Python 3.13. The Run button uses <a href="https://pyodide.org" rel="noopener">Pyodide</a> (Python in the browser).</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

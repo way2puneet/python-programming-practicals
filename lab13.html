@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab Practical 13 · Python Programming Practicals</title>
+<meta name="description" content="Demonstrate exception handling and assertions in Python.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><span class="logo" aria-hidden="true">Py</span><span><b>Python Programming</b><small>Practical Companion</small></span></a>
+<button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<nav class="nav"><a href="index.html">Home</a><a href="chapters.html">Chapter Programs</a><a href="labs.html" class=on>Lab Practicals</a><a href="setup.html">Setup</a></nav></div></header>
+<main class="wrap"><div class="crumbs"><a href="index.html">Home</a> / <a href="labs.html">Lab Practicals</a> / Practical 13</div>
+<section class="hero small lab"><p class="kicker">Lab Practical 13 of 16</p><h1>Demonstrate exception handling and assertions in Python.</h1>
+<p class="based">Based on Program 5.5 to Program 5.22 (Chapter 5)</p></section>
+<div class="labgrid">
+<section><h2>Aim</h2><p>To handle runtime errors with try, except, else and finally, raise built-in and user-defined exceptions, and check assumptions with assert.</p></section>
+<section><h2>Concepts used</h2><ul><li>try-except with multiple except blocks</li><li>else and finally</li><li>raise and user-defined exceptions</li><li>assert and AssertionError</li></ul><p class="muted">This program needs no keyboard input.</p></section>
+<section class="wide"><h2>Logic</h2><ol><li>Write a function that divides two values and handles ValueError and ZeroDivisionError separately.</li><li>Use else for the success case and finally for the closing message.</li><li>Define InsufficientBalanceError and raise it for a large withdrawal.</li><li>Use assert to check that total marks are greater than zero.</li></ol></section></div>
+<h2>Program</h2>
+<div class="codebox" id="lab13-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">exceptions_lab.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="exceptions_lab.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="c1"># Lab 13: Exception handling and assertions</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">InsufficientBalanceError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
+    <span class="k">pass</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">share</span><span class="p">(</span><span class="n">amount</span><span class="p">,</span> <span class="n">persons</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span> <span class="o">/</span> <span class="nb">int</span><span class="p">(</span><span class="n">persons</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"  Error: please enter whole numbers only"</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"  Error: persons cannot be zero"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"  Share of each person:"</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"  -- calculation over --"</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">withdraw</span><span class="p">(</span><span class="n">balance</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">amount</span> <span class="o">&gt;</span> <span class="n">balance</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">InsufficientBalanceError</span><span class="p">(</span><span class="s2">"balance is only "</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">balance</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">balance</span> <span class="o">-</span> <span class="n">amount</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">percentage</span><span class="p">(</span><span class="n">obtained</span><span class="p">,</span> <span class="n">total</span><span class="p">):</span>
+    <span class="k">assert</span> <span class="n">total</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"Total marks must be greater than zero"</span>
+    <span class="k">return</span> <span class="n">obtained</span> <span class="o">/</span> <span class="n">total</span> <span class="o">*</span> <span class="mi">100</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"1. share('2400', '4')"</span><span class="p">);</span>   <span class="n">share</span><span class="p">(</span><span class="s2">"2400"</span><span class="p">,</span> <span class="s2">"4"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"2. share('2400', '0')"</span><span class="p">);</span>   <span class="n">share</span><span class="p">(</span><span class="s2">"2400"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"3. share('2400', 'two')"</span><span class="p">);</span> <span class="n">share</span><span class="p">(</span><span class="s2">"2400"</span><span class="p">,</span> <span class="s2">"two"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"4. User-defined exception"</span><span class="p">)</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"  Balance after withdrawal:"</span><span class="p">,</span> <span class="n">withdraw</span><span class="p">(</span><span class="mi">15000</span><span class="p">,</span> <span class="mi">4000</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"  Balance after withdrawal:"</span><span class="p">,</span> <span class="n">withdraw</span><span class="p">(</span><span class="mi">11000</span><span class="p">,</span> <span class="mi">20000</span><span class="p">))</span>
+<span class="k">except</span> <span class="n">InsufficientBalanceError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"  Transaction failed:"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"5. Assertion"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"  Percentage:"</span><span class="p">,</span> <span class="n">percentage</span><span class="p">(</span><span class="mi">450</span><span class="p">,</span> <span class="mi">500</span><span class="p">))</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">percentage</span><span class="p">(</span><span class="mi">450</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">AssertionError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"  AssertionError:"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"6. Catching any other error"</span><span class="p">)</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">][</span><span class="mi">5</span><span class="p">])</span>
+<span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"  "</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="exceptions_lab.py" data-kind="main"># Lab 13: Exception handling and assertions
+class InsufficientBalanceError(Exception):
+    pass
+
+def share(amount, persons):
+    try:
+        result = int(amount) / int(persons)
+    except ValueError:
+        print(&quot;  Error: please enter whole numbers only&quot;)
+    except ZeroDivisionError:
+        print(&quot;  Error: persons cannot be zero&quot;)
+    else:
+        print(&quot;  Share of each person:&quot;, result)
+    finally:
+        print(&quot;  -- calculation over --&quot;)
+
+def withdraw(balance, amount):
+    if amount &gt; balance:
+        raise InsufficientBalanceError(&quot;balance is only &quot; + str(balance))
+    return balance - amount
+
+def percentage(obtained, total):
+    assert total &gt; 0, &quot;Total marks must be greater than zero&quot;
+    return obtained / total * 100
+
+print(&quot;1. share(&#x27;2400&#x27;, &#x27;4&#x27;)&quot;);   share(&quot;2400&quot;, &quot;4&quot;)
+print(&quot;2. share(&#x27;2400&#x27;, &#x27;0&#x27;)&quot;);   share(&quot;2400&quot;, &quot;0&quot;)
+print(&quot;3. share(&#x27;2400&#x27;, &#x27;two&#x27;)&quot;); share(&quot;2400&quot;, &quot;two&quot;)
+
+print(&quot;4. User-defined exception&quot;)
+try:
+    print(&quot;  Balance after withdrawal:&quot;, withdraw(15000, 4000))
+    print(&quot;  Balance after withdrawal:&quot;, withdraw(11000, 20000))
+except InsufficientBalanceError as e:
+    print(&quot;  Transaction failed:&quot;, e)
+
+print(&quot;5. Assertion&quot;)
+print(&quot;  Percentage:&quot;, percentage(450, 500))
+try:
+    percentage(450, 0)
+except AssertionError as e:
+    print(&quot;  AssertionError:&quot;, e)
+
+print(&quot;6. Catching any other error&quot;)
+try:
+    print([10, 20, 30][5])
+except Exception as e:
+    print(&quot;  &quot;, type(e).__name__, &quot;-&quot;, e)
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h2>Output</h2><figure class="shot"><img src="img/lab13.png" alt="Output of Lab Practical 13" loading="lazy"><figcaption>Output of Lab Practical 13</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">1. share(&#x27;2400&#x27;, &#x27;4&#x27;)
+  Share of each person: 600.0
+  -- calculation over --
+2. share(&#x27;2400&#x27;, &#x27;0&#x27;)
+  Error: persons cannot be zero
+  -- calculation over --
+3. share(&#x27;2400&#x27;, &#x27;two&#x27;)
+  Error: please enter whole numbers only
+  -- calculation over --
+4. User-defined exception
+  Balance after withdrawal: 11000
+  Transaction failed: balance is only 11000
+5. Assertion
+  Percentage: 90.0
+  AssertionError: Total marks must be greater than zero
+6. Catching any other error
+   IndexError - list index out of range</pre></details>
+<h2>How it works</h2><p>In share(), int() and the division are placed in the try block. With 2400 and 4 no exception occurs, so else prints 600.0. With 0 persons a ZeroDivisionError is caught, and with the text two a ValueError is caught; finally prints its closing line in all three calls. withdraw() raises the user-defined InsufficientBalanceError when ₹20,000 is asked from a balance of ₹11,000, and the except block prints the message. percentage() uses assert to check its assumption: with a total of 500 it returns 90.0, and with 0 the assertion fails and raises AssertionError with the given message. The last block catches an IndexError through the general Exception class and prints its name and message.</p>
+<h2>Running it on your computer</h2><p>Save the program as <code>exceptions_lab.py</code>. Open Command Prompt in the same folder and type <code>python exceptions_lab.py</code>, or open the file in IDLE and press <b>F5</b>.</p>
+<h2>Common mistakes</h2><ul><li>Writing a general except Exception block before specific ones; the specific blocks are never reached.</li><li>Using a bare except:, which also hides programming mistakes and Ctrl+C.</li><li>Using assert to validate user input; assertions are skipped when Python runs with -O.</li></ul>
+<h2>Viva questions</h2><details class="qa"><summary>When does the else block of a try statement run?</summary><p>Only when the try block raises no exception.</p></details><details class="qa"><summary>When does finally run?</summary><p>Always, whether an exception occurs or not.</p></details><details class="qa"><summary>How is a user-defined exception created?</summary><p>As a class derived from Exception.</p></details>
+<nav class="pager"><a href="lab12.html">&larr; Practical 12</a><a href="lab14.html">Practical 14 &rarr;</a></nav></main>
+<footer class="foot"><div class="wrap">Appendix to <i>Python Programming</i> by Dr. Puneet Kumar. Programs tested with Python 3.13. The Run button uses <a href="https://pyodide.org" rel="noopener">Pyodide</a> (Python in the browser).</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

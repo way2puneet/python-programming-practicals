@@ -1,0 +1,1380 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 6: File Handling and Database Connectivity · Python Programming Practicals</title>
+<meta name="description" content="Programs 6.1 to 6.30 of Chapter 6, File Handling and Database Connectivity, with code, output and Run button.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><span class="logo" aria-hidden="true">Py</span><span><b>Python Programming</b><small>Practical Companion</small></span></a>
+<button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<nav class="nav"><a href="index.html">Home</a><a href="chapters.html" class=on>Chapter Programs</a><a href="labs.html">Lab Practicals</a><a href="setup.html">Setup</a></nav></div></header>
+<main class="wrap"><div class="crumbs" id="top"><a href="index.html">Home</a> / <a href="chapters.html">Chapter Programs</a> / Chapter 6</div>
+<section class="hero small"><p class="kicker">Chapter 6 &middot; 30 programs</p><h1>File Handling and Database Connectivity</h1>
+<p>Every program of Chapter 6 with its code, the real output and a Run button. Programs 6.1 to 6.30.</p></section>
+<div class="layout"><aside class="toc"><details open><summary>Programs in this chapter</summary><ol><li><a href="#p6-1"><b>6.1</b> Open a File and Display the Attributes of the File Object</a></li><li><a href="#p6-2"><b>6.2</b> Show the Effect of the &#x27;w&#x27; and &#x27;x&#x27; Modes on an Existing File</a></li><li><a href="#p6-3"><b>6.3</b> Show the closed Attribute Before and After Closing a File</a></li><li><a href="#p6-4"><b>6.4</b> Close a File Automatically Using the with Statement</a></li><li><a href="#p6-5"><b>6.5</b> Write Student Records to a Text File Using write()</a></li><li><a href="#p6-6"><b>6.6</b> Write a List of City Names to a File Using writelines()</a></li><li><a href="#p6-7"><b>6.7</b> Append Records to an Existing File</a></li><li><a href="#p6-8"><b>6.8</b> Read a Whole File Using read()</a></li><li><a href="#p6-9"><b>6.9</b> Read Part of a File Using read(n) and readline()</a></li><li><a href="#p6-10"><b>6.10</b> Read All Lines into a List Using readlines()</a></li><li><a href="#p6-11"><b>6.11</b> Display a File with Line Numbers by Iterating over the File Object</a></li><li><a href="#p6-12"><b>6.12</b> Split Each Line of a File into Words</a></li><li><a href="#p6-13"><b>6.13</b> Count the Lines, Words and Characters in a File</a></li><li><a href="#p6-14"><b>6.14</b> Find the Frequency of a Given Word in a File</a></li><li><a href="#p6-15"><b>6.15</b> Read Comma-Separated Records and Find the Average Marks</a></li><li><a href="#p6-16"><b>6.16</b> Use tell() and seek() on a Text File</a></li><li><a href="#p6-17"><b>6.17</b> Move the File Pointer in a Binary File Using seek() with whence 0, 1 and 2</a></li><li><a href="#p6-18"><b>6.18</b> Connect to an SQLite Database and Create a Cursor</a></li><li><a href="#p6-19"><b>6.19</b> Create the student Table in the college.db Database</a></li><li><a href="#p6-20"><b>6.20</b> Insert One Record into the student Table</a></li><li><a href="#p6-21"><b>6.21</b> Insert a Record Entered by the User Using a Parameterized Query</a></li><li><a href="#p6-22"><b>6.22</b> Insert Several Records at Once Using executemany()</a></li><li><a href="#p6-23"><b>6.23</b> Update the Marks of a Student</a></li><li><a href="#p6-24"><b>6.24</b> Delete the Record of a Student</a></li><li><a href="#p6-25"><b>6.25</b> Cancel an Accidental Deletion Using rollback()</a></li><li><a href="#p6-26"><b>6.26</b> Display All Rows of the student Table by Iterating over the Cursor</a></li><li><a href="#p6-27"><b>6.27</b> Read Rows One at a Time Using fetchone()</a></li><li><a href="#p6-28"><b>6.28</b> Search for a Student by Roll Number</a></li><li><a href="#p6-29"><b>6.29</b> Display a Merit List Using fetchall()</a></li><li><a href="#p6-30"><b>6.30</b> Read Rows in Groups of Two Using fetchmany()</a></li></ol></details></aside>
+<div class="main"><article class="prog" id="p6-1">
+<p class="kicker">Program 6.1</p><h2>Program to Open a File and Display the Attributes of the File Object</h2>
+<p class="intro">mode: The mode in which the file was opened.</p>
+<div class="codebox" id="p6-1-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_6_1.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_6_1.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"marks.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"File name:"</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"File mode:"</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">mode</span><span class="p">)</span>
+<span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</code></pre><textarea class="src" hidden data-name="program_6_1.py" data-kind="main">f = open(&quot;marks.txt&quot;, &quot;w&quot;)
+print(&quot;File name:&quot;, f.name)
+print(&quot;File mode:&quot;, f.mode)
+f.close()</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p6-1.png" alt="Output of Program 6.1" loading="lazy"><figcaption>Output of Program 6.1</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">File name: marks.txt
+File mode: w</pre></details>
+<h3>How the program works</h3><p>The call open(&quot;marks.txt&quot;, &quot;w&quot;) creates an empty file named marks.txt in the current working directory and stores the file object in f. The attribute f.name prints marks.txt, the name passed to open(), and f.mode prints w, the mode in which the file was opened. The last line closes the file.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_6_1.py</code>. Open Command Prompt in that folder and type <code>python program_6_1.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p6-2">
+<p class="kicker">Program 6.2</p><h2>Program to Show the Effect of the &#x27;w&#x27; and &#x27;x&#x27; Modes on an Existing File</h2>
+<p class="intro">The effect of the &quot;w&quot; and &quot;x&quot; modes on an existing file is shown in Program 6.2. The write() method used in it, which places a string in the file, is explained in Section 6.4.1, and read() returns the whole content of the file as a string.</p>
+<div class="codebox" id="p6-2-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_6_2.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_6_2.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"city.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span>
+<span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"Vijayawada</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+
+<span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"city.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span>
+<span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"Guntur</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+
+<span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"city.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Content of city.txt:"</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(),</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
+<span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"city.txt"</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">FileExistsError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Mode 'x' refused to open city.txt because it already exists"</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_6_2.py" data-kind="main">f = open(&quot;city.txt&quot;, &quot;w&quot;)
+f.write(&quot;Vijayawada\n&quot;)
+f.close()
+
+f = open(&quot;city.txt&quot;, &quot;w&quot;)
+f.write(&quot;Guntur\n&quot;)
+f.close()
+
+f = open(&quot;city.txt&quot;, &quot;r&quot;)
+print(&quot;Content of city.txt:&quot;, f.read(), end=&quot;&quot;)
+f.close()
+
+try:
+    f = open(&quot;city.txt&quot;, &quot;x&quot;)
+except FileExistsError:
+    print(&quot;Mode &#x27;x&#x27; refused to open city.txt because it already exists&quot;)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p6-2.png" alt="Output of Program 6.2" loading="lazy"><figcaption>Output of Program 6.2</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Content of city.txt: Guntur
+Mode &#x27;x&#x27; refused to open city.txt because it already exists</pre><p class="lbl">Contents of <code>city.txt</code> after the program</p><pre class="term file">Guntur
+</pre></details>
+<h3>How the program works</h3><p>The first open() call creates city.txt and writes Vijayawada in it. The second open() call in &quot;w&quot; mode erases this line before writing Guntur, so reading the file prints only Guntur. The final open() call in &quot;x&quot; mode raises FileExistsError because city.txt already exists, and the except block prints the message in the second output line.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_6_2.py</code>. Open Command Prompt in that folder and type <code>python program_6_2.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p6-3">
+<p class="kicker">Program 6.3</p><h2>Program to Show the closed Attribute Before and After Closing a File</h2>
+<p class="intro">The file object has an attribute named closed, which holds False while the file is open and True after it has been closed. Program 6.3 displays this attribute before and after close().</p>
+<div class="codebox" id="p6-3-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_6_3.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_6_3.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"marks.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Before close():"</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">closed</span><span class="p">)</span>
+<span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After close():"</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">closed</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_6_3.py" data-kind="main">f = open(&quot;marks.txt&quot;, &quot;w&quot;)
+print(&quot;Before close():&quot;, f.closed)
+f.close()
+print(&quot;After close():&quot;, f.closed)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p6-3.png" alt="Output of Program 6.3" loading="lazy"><figcaption>Output of Program 6.3</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Before close(): False
+After close(): True</pre></details>
+<h3>How the program works</h3><p>Immediately after open(), the file is open, so f.closed prints False. Once f.close() has run, the same attribute prints True.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_6_3.py</code>. Open Command Prompt in that folder and type <code>python program_6_3.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p6-4">
+<p class="kicker">Program 6.4</p><h2>Program to Close a File Automatically Using the with Statement</h2>
+<p class="intro">The file object returned by open() is stored in the variable written after as. The indented statements form the body of the with statement, and the file is closed as soon as control leaves this body. Program 6.4 shows this behaviour.</p>
+<div class="codebox" id="p6-4-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_6_4.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_6_4.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"marks.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"Ravi Kumar 78</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Inside the with block, closed ="</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">closed</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"After the with block, closed ="</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">closed</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_6_4.py" data-kind="main">with open(&quot;marks.txt&quot;, &quot;w&quot;) as f:
+    f.write(&quot;Ravi Kumar 78\n&quot;)
+    print(&quot;Inside the with block, closed =&quot;, f.closed)
+print(&quot;After the with block, closed =&quot;, f.closed)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p6-4.png" alt="Output of Program 6.4" loading="lazy"><figcaption>Output of Program 6.4</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Inside the with block, closed = False
+After the with block, closed = True</pre><p class="lbl">Contents of <code>marks.txt</code> after the program</p><pre class="term file">Ravi Kumar 78
+</pre></details>
+<h3>How the program works</h3><p>Inside the indented body, the file is open, so the first output line shows closed = False, and the line Ravi Kumar 78 is written to marks.txt. The last print() statement is outside the body; by then the with statement has closed the file, so the second output line shows closed = True.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_6_4.py</code>. Open Command Prompt in that folder and type <code>python program_6_4.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p6-5">
+<p class="kicker">Program 6.5</p><h2>Program to Write Student Records to a Text File Using write()</h2>
+<p class="intro">Program 6.5 writes the records of three students into a file named students.txt, one record per line, with the name, course and marks separated by commas.</p>
+<div class="codebox" id="p6-5-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_6_5.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_6_5.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">f</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"students.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span>
+<span class="n">count</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"Ravi Kumar,BCA,78</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Characters written in first call:"</span><span class="p">,</span> <span class="n">count</span><span class="p">)</span>
+<span class="n">count</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"Lakshmi Devi,B.Sc,85</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Characters written in second call:"</span><span class="p">,</span> <span class="n">count</span><span class="p">)</span>
+<span class="n">marks</span> <span class="o">=</span> <span class="mi">64</span>
+<span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"Suresh Babu,BCA,"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">marks</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">f</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Three records written to students.txt"</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_6_5.py" data-kind="main">f = open(&quot;students.txt&quot;, &quot;w&quot;)
+count = f.write(&quot;Ravi Kumar,BCA,78\n&quot;)
+print(&quot;Characters written in first call:&quot;, count)
+count = f.write(&quot;Lakshmi Devi,B.Sc,85\n&quot;)
+print(&quot;Characters written in second call:&quot;, count)
+marks = 64
+f.write(&quot;Suresh Babu,BCA,&quot; + str(marks) + &quot;\n&quot;)
+f.close()
+print(&quot;Three records written to students.txt&quot;)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p6-5.png" alt="Output of Program 6.5" loading="lazy"><figcaption>Output of Program 6.5</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Characters written in first call: 18
+Characters written in second call: 21
+Three records written to students.txt</pre><p class="lbl">Contents of <code>students.txt</code> after the program</p><pre class="term file">Ravi Kumar,BCA,78
+Lakshmi Devi,B.Sc,85
+Suresh Babu,BCA,64
+</pre></details>
+<h3>How the program works</h3><p>The string &quot;Ravi Kumar,BCA,78\n&quot; has 17 visible characters and one newline character, so the first write() call returns 18. The second string has 20 visible characters and a newline, so the second call returns 21. The marks 64 are stored in an integer variable, so str(marks) converts them into the string &quot;64&quot; before they are joined to the rest of the record. Each string ends with \n, so the three records appear on three separate lines of students.txt.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_6_5.py</code>. Open Command Prompt in that folder and type <code>python program_6_5.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p6-6">
+<p class="kicker">Program 6.6</p><h2>Program to Write a List of City Names to a File Using writelines()</h2>
+<p class="intro">Like write(), the writelines() method does not add newline characters. If each string should appear on its own line, every string in the list must end with \n; otherwise the strings are joined together on one line. Unlike write(), it returns None, not a count of characters.</p>
+<div class="codebox" id="p6-6-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_6_6.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_6_6.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">cities</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Visakhapatnam</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"Vijayawada</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"Guntur</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"Tirupati</span><span class="se">\n</span><span class="s2">"</span><span class="p">]</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"cities.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">writelines</span><span class="p">(</span><span class="n">cities</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">cities</span><span class="p">),</span> <span class="s2">"city names written to cities.txt"</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_6_6.py" data-kind="main">cities = [&quot;Visakhapatnam\n&quot;, &quot;Vijayawada\n&quot;, &quot;Guntur\n&quot;, &quot;Tirupati\n&quot;]
+with open(&quot;cities.txt&quot;, &quot;w&quot;) as f:
+    f.writelines(cities)
+print(len(cities), &quot;city names written to cities.txt&quot;)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p6-6.png" alt="Output of Program 6.6" loading="lazy"><figcaption>Output of Program 6.6</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">4 city names written to cities.txt</pre><p class="lbl">Contents of <code>cities.txt</code> after the program</p><pre class="term file">Visakhapatnam
+Vijayawada
+Guntur
+Tirupati
+</pre></details>
+<h3>How the program works</h3><p>The list cities holds four strings, each ending with \n. A single call f.writelines(cities) writes all four strings to cities.txt, and because of the newline characters, each city name appears on its own line. The print() statement displays len(cities), which is 4. Had the newline characters been left out, the file would contain the single line VisakhapatnamVijayawadaGunturTirupati.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_6_6.py</code>. Open Command Prompt in that folder and type <code>python program_6_6.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p6-7">
+<p class="kicker">Program 6.7</p><h2>Program to Append Records to an Existing File</h2>
+<p class="intro">Program 6.7 adds two more records to students.txt, which already holds three records written by Program 6.5.</p>
+<div class="codebox" id="p6-7-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_6_7.py</button><button class="tab" data-i="1">students.txt <em>input file</em></button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_6_7.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"students.txt"</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"Anjali Reddy,B.Com,91</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">writelines</span><span class="p">([</span><span class="s2">"Mohammed Imran,B.Sc,72</span><span class="se">\n</span><span class="s2">"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Two records appended to students.txt"</span><span class="p">)</span>
+</code></pre><pre class="code" hidden data-i="1"><code>Ravi Kumar,BCA,78
+Lakshmi Devi,B.Sc,85
+Suresh Babu,BCA,64
+</code></pre><textarea class="src" hidden data-name="program_6_7.py" data-kind="main">with open(&quot;students.txt&quot;, &quot;a&quot;) as f:
+    f.write(&quot;Anjali Reddy,B.Com,91\n&quot;)
+    f.writelines([&quot;Mohammed Imran,B.Sc,72\n&quot;])
+print(&quot;Two records appended to students.txt&quot;)</textarea><textarea class="src" hidden data-name="students.txt" data-kind="data">Ravi Kumar,BCA,78
+Lakshmi Devi,B.Sc,85
+Suresh Babu,BCA,64
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p6-7.png" alt="Output of Program 6.7" loading="lazy"><figcaption>Output of Program 6.7</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Two records appended to students.txt</pre><p class="lbl">Contents of <code>students.txt</code> after the program</p><pre class="term file">Ravi Kumar,BCA,78
+Lakshmi Devi,B.Sc,85
+Suresh Babu,BCA,64
+Anjali Reddy,B.Com,91
+Mohammed Imran,B.Sc,72
+</pre></details>
+<h3>How the program works</h3><p>The file students.txt is opened in &quot;a&quot; mode, so its three old records are kept and the file pointer starts after the last of them. The write() call adds the record of Anjali Reddy as the fourth line, and the writelines() call adds the record of Mohammed Imran as the fifth line. The file now holds five records, as the contents box shows.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_6_7.py</code>, and keep <code>students.txt</code> (shown in its tab) in the same folder. Open Command Prompt in that folder and type <code>python program_6_7.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p6-8">
+<p class="kicker">Program 6.8</p><h2>Program to Read a Whole File Using read()</h2>
+<p class="intro">Program 6.8 reads the complete students.txt file written in Program 6.5 and Program 6.7.</p>
+<div class="codebox" id="p6-8-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_6_8.py</button><button class="tab" data-i="1">students.txt <em>input file</em></button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_6_8.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"students.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Type of data:"</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Total characters:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
+</code></pre><pre class="code" hidden data-i="1"><code>Ravi Kumar,BCA,78
+Lakshmi Devi,B.Sc,85
+Suresh Babu,BCA,64
+Anjali Reddy,B.Com,91
+Mohammed Imran,B.Sc,72
+</code></pre><textarea class="src" hidden data-name="program_6_8.py" data-kind="main">with open(&quot;students.txt&quot;, &quot;r&quot;) as f:
+    data = f.read()
+print(data, end=&quot;&quot;)
+print(&quot;Type of data:&quot;, type(data))
+print(&quot;Total characters:&quot;, len(data))</textarea><textarea class="src" hidden data-name="students.txt" data-kind="data">Ravi Kumar,BCA,78
+Lakshmi Devi,B.Sc,85
+Suresh Babu,BCA,64
+Anjali Reddy,B.Com,91
+Mohammed Imran,B.Sc,72
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p6-8.png" alt="Output of Program 6.8" loading="lazy"><figcaption>Output of Program 6.8</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Ravi Kumar,BCA,78
+Lakshmi Devi,B.Sc,85
+Suresh Babu,BCA,64
+Anjali Reddy,B.Com,91
+Mohammed Imran,B.Sc,72
+Type of data: &lt;class &#x27;str&#x27;&gt;
+Total characters: 103</pre></details>
+<h3>How the program works</h3><p>The call f.read() returns all five records as one string, including the newline character at the end of each line, and the string is stored in data. Printing data with end=&quot;&quot; displays the five lines exactly as they are stored. The type of data is str, and len(data) gives 103, which is the total of the line lengths 18, 21, 19, 22 and 23, each including its newline character.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_6_8.py</code>, and keep <code>students.txt</code> (shown in its tab) in the same folder. Open Command Prompt in that folder and type <code>python program_6_8.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p6-9">
+<p class="kicker">Program 6.9</p><h2>Program to Read Part of a File Using read(n) and readline()</h2>
+<p class="intro">When a number is given, read(n) returns at most n characters. The readline() method reads characters from the current position up to and including the next newline character, so it returns one line (or the remaining part of the current line) as a string. A call to it takes this form:</p>
+<div class="codebox" id="p6-9-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_6_9.py</button><button class="tab" data-i="1">students.txt <em>input file</em></button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_6_9.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"students.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">part</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"read(10)   :"</span><span class="p">,</span> <span class="nb">repr</span><span class="p">(</span><span class="n">part</span><span class="p">))</span>
+    <span class="n">rest</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"readline() :"</span><span class="p">,</span> <span class="nb">repr</span><span class="p">(</span><span class="n">rest</span><span class="p">))</span>
+    <span class="n">nxt</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"readline() :"</span><span class="p">,</span> <span class="nb">repr</span><span class="p">(</span><span class="n">nxt</span><span class="p">))</span>
+</code></pre><pre class="code" hidden data-i="1"><code>Ravi Kumar,BCA,78
+Lakshmi Devi,B.Sc,85
+Suresh Babu,BCA,64
+Anjali Reddy,B.Com,91
+Mohammed Imran,B.Sc,72
+</code></pre><textarea class="src" hidden data-name="program_6_9.py" data-kind="main">with open(&quot;students.txt&quot;, &quot;r&quot;) as f:
+    part = f.read(10)
+    print(&quot;read(10)   :&quot;, repr(part))
+    rest = f.readline()
+    print(&quot;readline() :&quot;, repr(rest))
+    nxt = f.readline()
+    print(&quot;readline() :&quot;, repr(nxt))</textarea><textarea class="src" hidden data-name="students.txt" data-kind="data">Ravi Kumar,BCA,78
+Lakshmi Devi,B.Sc,85
+Suresh Babu,BCA,64
+Anjali Reddy,B.Com,91
+Mohammed Imran,B.Sc,72
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p6-9.png" alt="Output of Program 6.9" loading="lazy"><figcaption>Output of Program 6.9</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">read(10)   : &#x27;Ravi Kumar&#x27;
+readline() : &#x27;,BCA,78\n&#x27;
+readline() : &#x27;Lakshmi Devi,B.Sc,85\n&#x27;</pre></details>
+<h3>How the program works</h3><p>The function repr() is used so that the newline character is shown as \n in the output. The call f.read(10) returns the first ten characters, &#x27;Ravi Kumar&#x27;. The first readline() continues from the eleventh character and returns the rest of the first line, &#x27;,BCA,78\n&#x27;. The second readline() returns the whole second line, &#x27;Lakshmi Devi,B.Sc,85\n&#x27;.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_6_9.py</code>, and keep <code>students.txt</code> (shown in its tab) in the same folder. Open Command Prompt in that folder and type <code>python program_6_9.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p6-10">
+<p class="kicker">Program 6.10</p><h2>Program to Read All Lines into a List Using readlines()</h2>
+<p class="intro">The readlines() method is a method of the file object that reads all the remaining lines of a file and returns them as a list of strings, one string per line. Its syntax is:</p>
+<div class="codebox" id="p6-10-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_6_10.py</button><button class="tab" data-i="1">students.txt <em>input file</em></button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_6_10.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"students.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">lines</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Number of lines:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Third line:"</span><span class="p">,</span> <span class="n">lines</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+</code></pre><pre class="code" hidden data-i="1"><code>Ravi Kumar,BCA,78
+Lakshmi Devi,B.Sc,85
+Suresh Babu,BCA,64
+Anjali Reddy,B.Com,91
+Mohammed Imran,B.Sc,72
+</code></pre><textarea class="src" hidden data-name="program_6_10.py" data-kind="main">with open(&quot;students.txt&quot;, &quot;r&quot;) as f:
+    lines = f.readlines()
+print(lines)
+print(&quot;Number of lines:&quot;, len(lines))
+print(&quot;Third line:&quot;, lines[2].strip())</textarea><textarea class="src" hidden data-name="students.txt" data-kind="data">Ravi Kumar,BCA,78
+Lakshmi Devi,B.Sc,85
+Suresh Babu,BCA,64
+Anjali Reddy,B.Com,91
+Mohammed Imran,B.Sc,72
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p6-10.png" alt="Output of Program 6.10" loading="lazy"><figcaption>Output of Program 6.10</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">[&#x27;Ravi Kumar,BCA,78\n&#x27;, &#x27;Lakshmi Devi,B.Sc,85\n&#x27;, &#x27;Suresh Babu,BCA,64\n&#x27;, &#x27;Anjali Reddy,B.Com,91\n&#x27;, &#x27;Mohammed Imran,B.Sc,72\n&#x27;]
+Number of lines: 5
+Third line: Suresh Babu,BCA,64</pre></details>
+<h3>How the program works</h3><p>The call f.readlines() returns a list of five strings, and each string keeps its newline character, as the first output line shows. The function len(lines) gives 5, the number of lines in the file. Since lines is an ordinary list, lines[2] gives the third line, and strip() removes its newline character before printing.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_6_10.py</code>, and keep <code>students.txt</code> (shown in its tab) in the same folder. Open Command Prompt in that folder and type <code>python program_6_10.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p6-11">
+<p class="kicker">Program 6.11</p><h2>Program to Display a File with Line Numbers by Iterating over the File Object</h2>
+<p class="intro">A file object can also be used directly in a for loop. In each pass, the loop variable receives the next line of the file as a string, including its newline character. This method reads only one line into memory at a time, so it is the most suitable way of processing a large file line by line.</p>
+<div class="codebox" id="p6-11-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_6_11.py</button><button class="tab" data-i="1">students.txt <em>input file</em></button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_6_11.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"students.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">number</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">number</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+        <span class="n">number</span> <span class="o">=</span> <span class="n">number</span> <span class="o">+</span> <span class="mi">1</span>
+</code></pre><pre class="code" hidden data-i="1"><code>Ravi Kumar,BCA,78
+Lakshmi Devi,B.Sc,85
+Suresh Babu,BCA,64
+Anjali Reddy,B.Com,91
+Mohammed Imran,B.Sc,72
+</code></pre><textarea class="src" hidden data-name="program_6_11.py" data-kind="main">with open(&quot;students.txt&quot;, &quot;r&quot;) as f:
+    number = 1
+    for line in f:
+        print(number, line.strip())
+        number = number + 1</textarea><textarea class="src" hidden data-name="students.txt" data-kind="data">Ravi Kumar,BCA,78
+Lakshmi Devi,B.Sc,85
+Suresh Babu,BCA,64
+Anjali Reddy,B.Com,91
+Mohammed Imran,B.Sc,72
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p6-11.png" alt="Output of Program 6.11" loading="lazy"><figcaption>Output of Program 6.11</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">1 Ravi Kumar,BCA,78
+2 Lakshmi Devi,B.Sc,85
+3 Suresh Babu,BCA,64
+4 Anjali Reddy,B.Com,91
+5 Mohammed Imran,B.Sc,72</pre></details>
+<h3>How the program works</h3><p>The loop for line in f gives the five lines of students.txt one after another. In each pass, line.strip() removes the newline character so that print() does not leave an extra blank line, and the counter number is printed before the line and increased by 1. As a result, the lines are displayed with the numbers 1 to 5.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_6_11.py</code>, and keep <code>students.txt</code> (shown in its tab) in the same folder. Open Command Prompt in that folder and type <code>python program_6_11.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p6-12">
+<p class="kicker">Program 6.12</p><h2>Program to Split Each Line of a File into Words</h2>
+<p class="intro">Program 6.12 reads notice.txt line by line and splits each line into a list of words.</p>
+<div class="codebox" id="p6-12-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_6_12.py</button><button class="tab" data-i="1">notice.txt <em>input file</em></button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_6_12.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"notice.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">words</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
+</code></pre><pre class="code" hidden data-i="1"><code>Python is easy to learn.
+Python programs are short and easy to read.
+Files store data permanently.
+</code></pre><textarea class="src" hidden data-name="program_6_12.py" data-kind="main">with open(&quot;notice.txt&quot;, &quot;r&quot;) as f:
+    for line in f:
+        words = line.split()
+        print(words)</textarea><textarea class="src" hidden data-name="notice.txt" data-kind="data">Python is easy to learn.
+Python programs are short and easy to read.
+Files store data permanently.
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p6-12.png" alt="Output of Program 6.12" loading="lazy"><figcaption>Output of Program 6.12</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">[&#x27;Python&#x27;, &#x27;is&#x27;, &#x27;easy&#x27;, &#x27;to&#x27;, &#x27;learn.&#x27;]
+[&#x27;Python&#x27;, &#x27;programs&#x27;, &#x27;are&#x27;, &#x27;short&#x27;, &#x27;and&#x27;, &#x27;easy&#x27;, &#x27;to&#x27;, &#x27;read.&#x27;]
+[&#x27;Files&#x27;, &#x27;store&#x27;, &#x27;data&#x27;, &#x27;permanently.&#x27;]</pre></details>
+<h3>How the program works</h3><p>The for loop reads the three lines of notice.txt one after another. For each line, line.split() divides the text at the spaces and drops the newline character at the end, so the first line gives a list of five words, the second a list of eight words and the third a list of four words. The full stop stays attached to the last word of each line, as in &#x27;learn.&#x27;, because split() divides the text only at whitespace.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_6_12.py</code>, and keep <code>notice.txt</code> (shown in its tab) in the same folder. Open Command Prompt in that folder and type <code>python program_6_12.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p6-13">
+<p class="kicker">Program 6.13</p><h2>Program to Count the Lines, Words and Characters in a File</h2>
+<p class="intro">Counting the lines, words and characters of a file is a common application of splitting. The number of lines is the number of passes of the loop, the number of words in a line is the length of the list returned by split(), and the number of characters in a line is the length of the line itself.</p>
+<div class="codebox" id="p6-13-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_6_13.py</button><button class="tab" data-i="1">notice.txt <em>input file</em></button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_6_13.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">lines</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">words</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">characters</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"notice.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">lines</span> <span class="o">=</span> <span class="n">lines</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="n">words</span> <span class="o">=</span> <span class="n">words</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
+        <span class="n">characters</span> <span class="o">=</span> <span class="n">characters</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Lines     :"</span><span class="p">,</span> <span class="n">lines</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Words     :"</span><span class="p">,</span> <span class="n">words</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Characters:"</span><span class="p">,</span> <span class="n">characters</span><span class="p">)</span>
+</code></pre><pre class="code" hidden data-i="1"><code>Python is easy to learn.
+Python programs are short and easy to read.
+Files store data permanently.
+</code></pre><textarea class="src" hidden data-name="program_6_13.py" data-kind="main">lines = 0
+words = 0
+characters = 0
+with open(&quot;notice.txt&quot;, &quot;r&quot;) as f:
+    for line in f:
+        lines = lines + 1
+        words = words + len(line.split())
+        characters = characters + len(line)
+print(&quot;Lines     :&quot;, lines)
+print(&quot;Words     :&quot;, words)
+print(&quot;Characters:&quot;, characters)</textarea><textarea class="src" hidden data-name="notice.txt" data-kind="data">Python is easy to learn.
+Python programs are short and easy to read.
+Files store data permanently.
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p6-13.png" alt="Output of Program 6.13" loading="lazy"><figcaption>Output of Program 6.13</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Lines     : 3
+Words     : 17
+Characters: 99</pre></details>
+<h3>How the program works</h3><p>The loop runs three times, so lines becomes 3. The word lists of the three lines have 5, 8 and 4 words, giving a total of 17 words. The lines contain 25, 44 and 30 characters, each count including the newline character, so the total number of characters is 99.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_6_13.py</code>, and keep <code>notice.txt</code> (shown in its tab) in the same folder. Open Command Prompt in that folder and type <code>python program_6_13.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p6-14">
+<p class="kicker">Program 6.14</p><h2>Program to Find the Frequency of a Given Word in a File</h2>
+<p class="intro">The frequency of a word is the number of times the word occurs in a file. To find it, the program splits every line into words and compares each word with the required word. Before comparing, the punctuation at the ends of each word is removed with strip(&quot;.,&quot;), and both words are changed to lower case with lower(), so that Python, python and python. are all counted as the same word.</p>
+<div class="codebox" id="p6-14-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_6_14.py</button><button class="tab" data-i="1">notice.txt <em>input file</em></button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_6_14.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">target</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Enter the word to search: "</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+<span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"notice.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">word</span><span class="o">.</span><span class="n">strip</span><span class="p">(</span><span class="s2">".,"</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="n">target</span><span class="p">:</span>
+                <span class="n">count</span> <span class="o">=</span> <span class="n">count</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"The word"</span><span class="p">,</span> <span class="nb">repr</span><span class="p">(</span><span class="n">target</span><span class="p">),</span> <span class="s2">"occurs"</span><span class="p">,</span> <span class="n">count</span><span class="p">,</span> <span class="s2">"times"</span><span class="p">)</span>
+</code></pre><pre class="code" hidden data-i="1"><code>Python is easy to learn.
+Python programs are short and easy to read.
+Files store data permanently.
+</code></pre><textarea class="src" hidden data-name="program_6_14.py" data-kind="main">target = input(&quot;Enter the word to search: &quot;).lower()
+count = 0
+with open(&quot;notice.txt&quot;, &quot;r&quot;) as f:
+    for line in f:
+        for word in line.split():
+            if word.strip(&quot;.,&quot;).lower() == target:
+                count = count + 1
+print(&quot;The word&quot;, repr(target), &quot;occurs&quot;, count, &quot;times&quot;)</textarea><textarea class="src" hidden data-name="notice.txt" data-kind="data">Python is easy to learn.
+Python programs are short and easy to read.
+Files store data permanently.
+</textarea><textarea class="stdin-default" hidden>python</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox"><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p6-14.png" alt="Output of Program 6.14" loading="lazy"><figcaption>Output of Program 6.14</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Enter the word to search: python
+The word &#x27;python&#x27; occurs 2 times</pre></details>
+<h3>How the program works</h3><p>The word entered by the user, python, is changed to lower case and stored in target. Every word of every line is cleaned with strip(&quot;.,&quot;) and lower() and then compared with target. The first line and the second line each begin with Python, which becomes python after cleaning, so count becomes 2 and the program prints that the word occurs 2 times.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_6_14.py</code>, and keep <code>notice.txt</code> (shown in its tab) in the same folder. Open Command Prompt in that folder and type <code>python program_6_14.py</code>, or open the file in IDLE and press F5. Type each value after its prompt and press Enter.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p6-15">
+<p class="kicker">Program 6.15</p><h2>Program to Read Comma-Separated Records and Find the Average Marks</h2>
+<p class="intro">Splitting at a separator other than a space is equally useful. Each line of students.txt holds a name, a course and marks separated by commas, so split(&quot;,&quot;) gives the three fields of a record, and the marks can be converted to a number for calculation.</p>
+<div class="codebox" id="p6-15-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_6_15.py</button><button class="tab" data-i="1">students.txt <em>input file</em></button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_6_15.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"students.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">name</span><span class="p">,</span> <span class="n">course</span><span class="p">,</span> <span class="n">marks</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">&lt;16</span><span class="si">}{</span><span class="n">course</span><span class="si">:</span><span class="s2">&lt;7</span><span class="si">}{</span><span class="n">marks</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">total</span> <span class="o">=</span> <span class="n">total</span> <span class="o">+</span> <span class="nb">int</span><span class="p">(</span><span class="n">marks</span><span class="p">)</span>
+        <span class="n">count</span> <span class="o">=</span> <span class="n">count</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Average marks:"</span><span class="p">,</span> <span class="n">total</span> <span class="o">/</span> <span class="n">count</span><span class="p">)</span>
+</code></pre><pre class="code" hidden data-i="1"><code>Ravi Kumar,BCA,78
+Lakshmi Devi,B.Sc,85
+Suresh Babu,BCA,64
+Anjali Reddy,B.Com,91
+Mohammed Imran,B.Sc,72
+</code></pre><textarea class="src" hidden data-name="program_6_15.py" data-kind="main">total = 0
+count = 0
+with open(&quot;students.txt&quot;, &quot;r&quot;) as f:
+    for line in f:
+        name, course, marks = line.strip().split(&quot;,&quot;)
+        print(f&quot;{name:&lt;16}{course:&lt;7}{marks}&quot;)
+        total = total + int(marks)
+        count = count + 1
+print(&quot;Average marks:&quot;, total / count)</textarea><textarea class="src" hidden data-name="students.txt" data-kind="data">Ravi Kumar,BCA,78
+Lakshmi Devi,B.Sc,85
+Suresh Babu,BCA,64
+Anjali Reddy,B.Com,91
+Mohammed Imran,B.Sc,72
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p6-15.png" alt="Output of Program 6.15" loading="lazy"><figcaption>Output of Program 6.15</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Ravi Kumar      BCA    78
+Lakshmi Devi    B.Sc   85
+Suresh Babu     BCA    64
+Anjali Reddy    B.Com  91
+Mohammed Imran  B.Sc   72
+Average marks: 78.0</pre></details>
+<h3>How the program works</h3><p>For each line, strip() removes the newline character and split(&quot;,&quot;) returns a list of three strings, which is unpacked into name, course and marks. The formatted print() displays the name in 16 columns and the course in 7 columns, which produces the aligned table of five students. The marks are converted with int() and added to total, giving 78 + 85 + 64 + 91 + 72 = 390, and the average 390 / 5 is printed as 78.0.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_6_15.py</code>, and keep <code>students.txt</code> (shown in its tab) in the same folder. Open Command Prompt in that folder and type <code>python program_6_15.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p6-16">
+<p class="kicker">Program 6.16</p><h2>Program to Use tell() and seek() on a Text File</h2>
+<p class="intro">Program 6.16 uses both kinds of call on the file cities.txt written in Program 6.6.</p>
+<div class="codebox" id="p6-16-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_6_16.py</button><button class="tab" data-i="1">cities.txt <em>input file</em></button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_6_16.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"cities.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Position at start       :"</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">tell</span><span class="p">())</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"First line              :"</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+    <span class="n">pos</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">tell</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Position after line 1   :"</span><span class="p">,</span> <span class="n">pos</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Second line             :"</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Position after line 2   :"</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">tell</span><span class="p">())</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="n">pos</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"After seek(pos)         :"</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"After seek(0)           :"</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">readline</span><span class="p">()</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+</code></pre><pre class="code" hidden data-i="1"><code>Visakhapatnam
+Vijayawada
+Guntur
+Tirupati
+</code></pre><textarea class="src" hidden data-name="program_6_16.py" data-kind="main">with open(&quot;cities.txt&quot;, &quot;r&quot;) as f:
+    print(&quot;Position at start       :&quot;, f.tell())
+    print(&quot;First line              :&quot;, f.readline().strip())
+    pos = f.tell()
+    print(&quot;Position after line 1   :&quot;, pos)
+    print(&quot;Second line             :&quot;, f.readline().strip())
+    print(&quot;Position after line 2   :&quot;, f.tell())
+    f.seek(pos)
+    print(&quot;After seek(pos)         :&quot;, f.readline().strip())
+    f.seek(0)
+    print(&quot;After seek(0)           :&quot;, f.readline().strip())</textarea><textarea class="src" hidden data-name="cities.txt" data-kind="data">Visakhapatnam
+Vijayawada
+Guntur
+Tirupati
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p6-16.png" alt="Output of Program 6.16" loading="lazy"><figcaption>Output of Program 6.16</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Position at start       : 0
+First line              : Visakhapatnam
+Position after line 1   : 14
+Second line             : Vijayawada
+Position after line 2   : 25
+After seek(pos)         : Vijayawada
+After seek(0)           : Visakhapatnam</pre></details>
+<h3>How the program works</h3><p>At the start, tell() returns 0. After the first readline() has read Visakhapatnam and its newline character, 13 + 1 = 14 bytes, the position is 14, and this value is saved in pos. Reading Vijayawada and its newline moves the position by 11 to 25. The call f.seek(pos) returns the pointer to position 14, so the next readline() reads Vijayawada again, and f.seek(0) returns it to the beginning, so Visakhapatnam is read once more. These positions are for a system that stores a line ending as one byte; on a system that stores it as two bytes, the values returned by tell() are larger, but the program works in the same way.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_6_16.py</code>, and keep <code>cities.txt</code> (shown in its tab) in the same folder. Open Command Prompt in that folder and type <code>python program_6_16.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p6-17">
+<p class="kicker">Program 6.17</p><h2>Program to Move the File Pointer in a Binary File Using seek() with whence 0, 1 and 2</h2>
+<p class="intro">The message can&#x27;t do nonzero cur-relative seeks reports that seek(5, 1) is not supported for a text file. Movement relative to the current position or to the end with a non-zero offset is done in binary mode, where every position is an exact byte count. Program 6.17 writes ten bytes to a binary file and then moves through it with all three values of whence.</p>
+<div class="codebox" id="p6-17-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_6_17.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_6_17.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"digits.bin"</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">b</span><span class="s2">"0123456789"</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"digits.bin"</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"seek(3)     -&gt; position"</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">tell</span><span class="p">(),</span> <span class="s2">"read(2):"</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"seek(2, 1)  -&gt; position"</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">tell</span><span class="p">(),</span> <span class="s2">"read(1):"</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+    <span class="n">f</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"seek(-3, 2) -&gt; position"</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">tell</span><span class="p">(),</span> <span class="s2">"read():"</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
+</code></pre><textarea class="src" hidden data-name="program_6_17.py" data-kind="main">with open(&quot;digits.bin&quot;, &quot;wb&quot;) as f:
+    f.write(b&quot;0123456789&quot;)
+
+with open(&quot;digits.bin&quot;, &quot;rb&quot;) as f:
+    f.seek(3)
+    print(&quot;seek(3)     -&gt; position&quot;, f.tell(), &quot;read(2):&quot;, f.read(2))
+    f.seek(2, 1)
+    print(&quot;seek(2, 1)  -&gt; position&quot;, f.tell(), &quot;read(1):&quot;, f.read(1))
+    f.seek(-3, 2)
+    print(&quot;seek(-3, 2) -&gt; position&quot;, f.tell(), &quot;read():&quot;, f.read())</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p6-17.png" alt="Output of Program 6.17" loading="lazy"><figcaption>Output of Program 6.17</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">seek(3)     -&gt; position 3 read(2): b&#x27;34&#x27;
+seek(2, 1)  -&gt; position 7 read(1): b&#x27;7&#x27;
+seek(-3, 2) -&gt; position 7 read(): b&#x27;789&#x27;</pre></details>
+<h3>How the program works</h3><p>The file digits.bin is written in &quot;wb&quot; mode with the ten bytes b&quot;0123456789&quot;. After it is reopened in &quot;rb&quot; mode, seek(3) moves the pointer to position 3, and read(2) returns b&#x27;34&#x27;, leaving the pointer at 5. The call seek(2, 1) moves 2 bytes forward from 5 to 7, and read(1) returns b&#x27;7&#x27;, leaving the pointer at 8. The call seek(-3, 2) moves 3 bytes back from the end (position 10) to position 7, and read() returns the remaining bytes b&#x27;789&#x27;.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_6_17.py</code>. Open Command Prompt in that folder and type <code>python program_6_17.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p6-18">
+<p class="kicker">Program 6.18</p><h2>Program to Connect to an SQLite Database and Create a Cursor</h2>
+<p class="intro">Any change that has not been committed is discarded when the connection is closed, so commit() must be called before close(). Program 6.18 performs Steps 1, 2, 3 and 6 and confirms that connect() creates the database file.</p>
+<div class="codebox" id="p6-18-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_6_18.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_6_18.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"college.db exists before connect():"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="s2">"college.db"</span><span class="p">))</span>
+<span class="n">con</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">"college.db"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"college.db exists after connect() :"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="s2">"college.db"</span><span class="p">))</span>
+<span class="n">cur</span> <span class="o">=</span> <span class="n">con</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Connection object:"</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">con</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Cursor object    :"</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="n">cur</span><span class="p">))</span>
+<span class="n">cur</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<span class="n">con</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Cursor and connection closed"</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="program_6_18.py" data-kind="main">import os
+import sqlite3
+
+print(&quot;college.db exists before connect():&quot;, os.path.exists(&quot;college.db&quot;))
+con = sqlite3.connect(&quot;college.db&quot;)
+print(&quot;college.db exists after connect() :&quot;, os.path.exists(&quot;college.db&quot;))
+cur = con.cursor()
+print(&quot;Connection object:&quot;, type(con))
+print(&quot;Cursor object    :&quot;, type(cur))
+cur.close()
+con.close()
+print(&quot;Cursor and connection closed&quot;)</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p6-18.png" alt="Output of Program 6.18" loading="lazy"><figcaption>Output of Program 6.18</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">college.db exists before connect(): False
+college.db exists after connect() : True
+Connection object: &lt;class &#x27;sqlite3.Connection&#x27;&gt;
+Cursor object    : &lt;class &#x27;sqlite3.Cursor&#x27;&gt;
+Cursor and connection closed</pre></details>
+<h3>How the program works</h3><p>The function os.path.exists() returns True if a file with the given name exists. Before connect() is called, it returns False because college.db has not yet been made; after the call, it returns True, which shows that connect() created the database file. The function type() reports that con is a sqlite3.Connection object and cur is a sqlite3.Cursor object. Finally, the cursor and the connection are closed, and the last message is printed.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_6_18.py</code>. Open Command Prompt in that folder and type <code>python program_6_18.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p6-19">
+<p class="kicker">Program 6.19</p><h2>Program to Create the student Table in the college.db Database</h2>
+<p class="intro">Program 6.19 creates the student table with the four columns roll_no, name, course and marks in the database college.db. The SQL command is long, so it is written in a triple-quoted string that spreads over several lines.</p>
+<div class="codebox" id="p6-19-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_6_19.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_6_19.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
+
+<span class="n">con</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">"college.db"</span><span class="p">)</span>
+<span class="n">cur</span> <span class="o">=</span> <span class="n">con</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
+<span class="n">cur</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"""CREATE TABLE student (</span>
+<span class="s2">                   roll_no INTEGER PRIMARY KEY,</span>
+<span class="s2">                   name    TEXT NOT NULL,</span>
+<span class="s2">                   course  TEXT,</span>
+<span class="s2">                   marks   INTEGER</span>
+<span class="s2">               )"""</span><span class="p">)</span>
+<span class="n">con</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Table student created in college.db"</span><span class="p">)</span>
+<span class="n">con</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</code></pre><textarea class="src" hidden data-name="program_6_19.py" data-kind="main">import sqlite3
+
+con = sqlite3.connect(&quot;college.db&quot;)
+cur = con.cursor()
+cur.execute(&quot;&quot;&quot;CREATE TABLE student (
+                   roll_no INTEGER PRIMARY KEY,
+                   name    TEXT NOT NULL,
+                   course  TEXT,
+                   marks   INTEGER
+               )&quot;&quot;&quot;)
+con.commit()
+print(&quot;Table student created in college.db&quot;)
+con.close()</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p6-19.png" alt="Output of Program 6.19" loading="lazy"><figcaption>Output of Program 6.19</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Table student created in college.db</pre></details>
+<h3>How the program works</h3><p>The program connects to college.db and creates a cursor. The call cur.execute() sends the CREATE TABLE command, which defines roll_no as an INTEGER primary key, name as TEXT that cannot be empty, course as TEXT and marks as INTEGER. The call con.commit() makes sure that the change is saved in the database file, and the program prints the confirmation message before closing the connection.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_6_19.py</code>. Open Command Prompt in that folder and type <code>python program_6_19.py</code>, or open the file in IDLE and press F5.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p6-20">
+<p class="kicker">Program 6.20</p><h2>Program to Insert One Record into the student Table</h2>
+<p class="intro">In Program 6.20, saved as insert_one.py, the values of one student are written directly inside the SQL string.</p>
+<div class="codebox" id="p6-20-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">insert_one.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="insert_one.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
+
+<span class="n">con</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">"college.db"</span><span class="p">)</span>
+<span class="n">cur</span> <span class="o">=</span> <span class="n">con</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
+<span class="n">cur</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"INSERT INTO student VALUES (101, 'Ravi Kumar', 'BCA', 78)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Rows inserted:"</span><span class="p">,</span> <span class="n">cur</span><span class="o">.</span><span class="n">rowcount</span><span class="p">)</span>
+<span class="n">con</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+<span class="n">con</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</code></pre><textarea class="src" hidden data-name="insert_one.py" data-kind="main">import sqlite3
+
+con = sqlite3.connect(&quot;college.db&quot;)
+cur = con.cursor()
+cur.execute(&quot;INSERT INTO student VALUES (101, &#x27;Ravi Kumar&#x27;, &#x27;BCA&#x27;, 78)&quot;)
+print(&quot;Rows inserted:&quot;, cur.rowcount)
+con.commit()
+con.close()</textarea><textarea class="setup" hidden>import sqlite3
+con = sqlite3.connect(&quot;college.db&quot;)
+cur = con.cursor()
+cur.execute(&quot;&quot;&quot;CREATE TABLE student (roll_no INTEGER PRIMARY KEY, name TEXT NOT NULL, course TEXT, marks INTEGER)&quot;&quot;&quot;)
+con.commit(); con.close()
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p6-20.png" alt="Output of Program 6.20" loading="lazy"><figcaption>Output of Program 6.20</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Rows inserted: 1</pre></details>
+<h3>How the program works</h3><p>The INSERT command adds the row (101, &#x27;Ravi Kumar&#x27;, &#x27;BCA&#x27;, 78) to the student table. The attribute cur.rowcount gives 1, because one row was inserted, and con.commit() makes the new row permanent.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>insert_one.py</code>. Open Command Prompt in that folder and type <code>python insert_one.py</code>, or open the file in IDLE and press F5. This program works on the <code>college.db</code> database built by the earlier programs of this chapter; run those programs first, in order. On this website the database is prepared automatically before each run.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p6-21">
+<p class="kicker">Program 6.21</p><h2>Program to Insert a Record Entered by the User Using a Parameterized Query</h2>
+<p class="intro">Program 6.21 accepts the details of a student from the keyboard and inserts them with a parameterized query.</p>
+<div class="codebox" id="p6-21-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_6_21.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_6_21.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
+
+<span class="n">roll</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter roll number: "</span><span class="p">))</span>
+<span class="n">name</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Enter name: "</span><span class="p">)</span>
+<span class="n">course</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Enter course: "</span><span class="p">)</span>
+<span class="n">marks</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter marks: "</span><span class="p">))</span>
+
+<span class="n">con</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">"college.db"</span><span class="p">)</span>
+<span class="n">cur</span> <span class="o">=</span> <span class="n">con</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
+<span class="n">cur</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"INSERT INTO student VALUES (?, ?, ?, ?)"</span><span class="p">,</span> <span class="p">(</span><span class="n">roll</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">course</span><span class="p">,</span> <span class="n">marks</span><span class="p">))</span>
+<span class="n">con</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Record of"</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="s2">"saved"</span><span class="p">)</span>
+<span class="n">con</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</code></pre><textarea class="src" hidden data-name="program_6_21.py" data-kind="main">import sqlite3
+
+roll = int(input(&quot;Enter roll number: &quot;))
+name = input(&quot;Enter name: &quot;)
+course = input(&quot;Enter course: &quot;)
+marks = int(input(&quot;Enter marks: &quot;))
+
+con = sqlite3.connect(&quot;college.db&quot;)
+cur = con.cursor()
+cur.execute(&quot;INSERT INTO student VALUES (?, ?, ?, ?)&quot;, (roll, name, course, marks))
+con.commit()
+print(&quot;Record of&quot;, name, &quot;saved&quot;)
+con.close()</textarea><textarea class="stdin-default" hidden>102
+Lakshmi Devi
+B.Sc
+85</textarea><textarea class="setup" hidden>import sqlite3
+con = sqlite3.connect(&quot;college.db&quot;)
+cur = con.cursor()
+cur.execute(&quot;&quot;&quot;CREATE TABLE student (roll_no INTEGER PRIMARY KEY, name TEXT NOT NULL, course TEXT, marks INTEGER)&quot;&quot;&quot;)
+con.commit(); con.close()
+con = sqlite3.connect(&quot;college.db&quot;)
+con.executemany(&quot;INSERT INTO student VALUES (?, ?, ?, ?)&quot;, [(101, &#x27;Ravi Kumar&#x27;, &#x27;BCA&#x27;, 78)])
+con.commit(); con.close()
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox"><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p6-21.png" alt="Output of Program 6.21" loading="lazy"><figcaption>Output of Program 6.21</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Enter roll number: 102
+Enter name: Lakshmi Devi
+Enter course: B.Sc
+Enter marks: 85
+Record of Lakshmi Devi saved</pre></details>
+<h3>How the program works</h3><p>The four input() calls read the roll number 102, the name Lakshmi Devi, the course B.Sc and the marks 85; the roll number and marks are converted to integers with int(). The tuple (roll, name, course, marks) supplies the values for the four placeholders, so the row (102, &#x27;Lakshmi Devi&#x27;, &#x27;B.Sc&#x27;, 85) is inserted. After commit(), the program prints the confirmation with the name entered by the user.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_6_21.py</code>. Open Command Prompt in that folder and type <code>python program_6_21.py</code>, or open the file in IDLE and press F5. Type each value after its prompt and press Enter. This program works on the <code>college.db</code> database built by the earlier programs of this chapter; run those programs first, in order. On this website the database is prepared automatically before each run.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p6-22">
+<p class="kicker">Program 6.22</p><h2>Program to Insert Several Records at Once Using executemany()</h2>
+<p class="intro">When several records must be inserted, calling execute() in a loop works, but the method executemany() does the same work in one call. It takes an SQL command with placeholders and a list of tuples, and it executes the command once for each tuple:</p>
+<div class="codebox" id="p6-22-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_6_22.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_6_22.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
+
+<span class="n">records</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="mi">103</span><span class="p">,</span> <span class="s2">"Suresh Babu"</span><span class="p">,</span> <span class="s2">"BCA"</span><span class="p">,</span> <span class="mi">64</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">104</span><span class="p">,</span> <span class="s2">"Anjali Reddy"</span><span class="p">,</span> <span class="s2">"B.Com"</span><span class="p">,</span> <span class="mi">91</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">105</span><span class="p">,</span> <span class="s2">"Mohammed Imran"</span><span class="p">,</span> <span class="s2">"B.Sc"</span><span class="p">,</span> <span class="mi">72</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">106</span><span class="p">,</span> <span class="s2">"Priya Sharma"</span><span class="p">,</span> <span class="s2">"BCA"</span><span class="p">,</span> <span class="mi">58</span><span class="p">),</span>
+<span class="p">]</span>
+
+<span class="n">con</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">"college.db"</span><span class="p">)</span>
+<span class="n">cur</span> <span class="o">=</span> <span class="n">con</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
+<span class="n">cur</span><span class="o">.</span><span class="n">executemany</span><span class="p">(</span><span class="s2">"INSERT INTO student VALUES (?, ?, ?, ?)"</span><span class="p">,</span> <span class="n">records</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Rows inserted:"</span><span class="p">,</span> <span class="n">cur</span><span class="o">.</span><span class="n">rowcount</span><span class="p">)</span>
+<span class="n">con</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+<span class="n">con</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</code></pre><textarea class="src" hidden data-name="program_6_22.py" data-kind="main">import sqlite3
+
+records = [
+    (103, &quot;Suresh Babu&quot;, &quot;BCA&quot;, 64),
+    (104, &quot;Anjali Reddy&quot;, &quot;B.Com&quot;, 91),
+    (105, &quot;Mohammed Imran&quot;, &quot;B.Sc&quot;, 72),
+    (106, &quot;Priya Sharma&quot;, &quot;BCA&quot;, 58),
+]
+
+con = sqlite3.connect(&quot;college.db&quot;)
+cur = con.cursor()
+cur.executemany(&quot;INSERT INTO student VALUES (?, ?, ?, ?)&quot;, records)
+print(&quot;Rows inserted:&quot;, cur.rowcount)
+con.commit()
+con.close()</textarea><textarea class="setup" hidden>import sqlite3
+con = sqlite3.connect(&quot;college.db&quot;)
+cur = con.cursor()
+cur.execute(&quot;&quot;&quot;CREATE TABLE student (roll_no INTEGER PRIMARY KEY, name TEXT NOT NULL, course TEXT, marks INTEGER)&quot;&quot;&quot;)
+con.commit(); con.close()
+con = sqlite3.connect(&quot;college.db&quot;)
+con.executemany(&quot;INSERT INTO student VALUES (?, ?, ?, ?)&quot;, [(101, &#x27;Ravi Kumar&#x27;, &#x27;BCA&#x27;, 78), (102, &#x27;Lakshmi Devi&#x27;, &#x27;B.Sc&#x27;, 85)])
+con.commit(); con.close()
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p6-22.png" alt="Output of Program 6.22" loading="lazy"><figcaption>Output of Program 6.22</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Rows inserted: 4</pre></details>
+<h3>How the program works</h3><p>The list records holds four tuples, one for each student. The single call cur.executemany() runs the INSERT command four times, putting the values of one tuple into the placeholders each time. After executemany(), the attribute rowcount holds the total number of rows inserted, which is 4, and commit() saves all four rows.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_6_22.py</code>. Open Command Prompt in that folder and type <code>python program_6_22.py</code>, or open the file in IDLE and press F5. This program works on the <code>college.db</code> database built by the earlier programs of this chapter; run those programs first, in order. On this website the database is prepared automatically before each run.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p6-23">
+<p class="kicker">Program 6.23</p><h2>Program to Update the Marks of a Student</h2>
+<p class="intro">Program 6.23 changes the marks of roll number 103 from 64 to 70 after revaluation, and then tries to update a roll number that does not exist.</p>
+<div class="codebox" id="p6-23-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_6_23.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_6_23.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
+
+<span class="n">con</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">"college.db"</span><span class="p">)</span>
+<span class="n">cur</span> <span class="o">=</span> <span class="n">con</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
+
+<span class="n">cur</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"UPDATE student SET marks = ? WHERE roll_no = ?"</span><span class="p">,</span> <span class="p">(</span><span class="mi">70</span><span class="p">,</span> <span class="mi">103</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Rows updated for roll number 103:"</span><span class="p">,</span> <span class="n">cur</span><span class="o">.</span><span class="n">rowcount</span><span class="p">)</span>
+
+<span class="n">cur</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"UPDATE student SET marks = ? WHERE roll_no = ?"</span><span class="p">,</span> <span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">110</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Rows updated for roll number 110:"</span><span class="p">,</span> <span class="n">cur</span><span class="o">.</span><span class="n">rowcount</span><span class="p">)</span>
+
+<span class="n">con</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+<span class="n">con</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</code></pre><textarea class="src" hidden data-name="program_6_23.py" data-kind="main">import sqlite3
+
+con = sqlite3.connect(&quot;college.db&quot;)
+cur = con.cursor()
+
+cur.execute(&quot;UPDATE student SET marks = ? WHERE roll_no = ?&quot;, (70, 103))
+print(&quot;Rows updated for roll number 103:&quot;, cur.rowcount)
+
+cur.execute(&quot;UPDATE student SET marks = ? WHERE roll_no = ?&quot;, (80, 110))
+print(&quot;Rows updated for roll number 110:&quot;, cur.rowcount)
+
+con.commit()
+con.close()</textarea><textarea class="setup" hidden>import sqlite3
+con = sqlite3.connect(&quot;college.db&quot;)
+cur = con.cursor()
+cur.execute(&quot;&quot;&quot;CREATE TABLE student (roll_no INTEGER PRIMARY KEY, name TEXT NOT NULL, course TEXT, marks INTEGER)&quot;&quot;&quot;)
+con.commit(); con.close()
+con = sqlite3.connect(&quot;college.db&quot;)
+con.executemany(&quot;INSERT INTO student VALUES (?, ?, ?, ?)&quot;, [(101, &#x27;Ravi Kumar&#x27;, &#x27;BCA&#x27;, 78), (102, &#x27;Lakshmi Devi&#x27;, &#x27;B.Sc&#x27;, 85), (103, &#x27;Suresh Babu&#x27;, &#x27;BCA&#x27;, 64), (104, &#x27;Anjali Reddy&#x27;, &#x27;B.Com&#x27;, 91), (105, &#x27;Mohammed Imran&#x27;, &#x27;B.Sc&#x27;, 72), (106, &#x27;Priya Sharma&#x27;, &#x27;BCA&#x27;, 58)])
+con.commit(); con.close()
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p6-23.png" alt="Output of Program 6.23" loading="lazy"><figcaption>Output of Program 6.23</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Rows updated for roll number 103: 1
+Rows updated for roll number 110: 0</pre></details>
+<h3>How the program works</h3><p>The first UPDATE command sets marks to 70 in the row whose roll_no is 103, and rowcount gives 1 because one row matched the condition. The second command looks for roll number 110, which is not in the table, so no row is changed and rowcount gives 0. The command itself is not an error, which is why rowcount is the way to find out whether an update actually changed a record. The call commit() saves the new marks.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_6_23.py</code>. Open Command Prompt in that folder and type <code>python program_6_23.py</code>, or open the file in IDLE and press F5. This program works on the <code>college.db</code> database built by the earlier programs of this chapter; run those programs first, in order. On this website the database is prepared automatically before each run.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p6-24">
+<p class="kicker">Program 6.24</p><h2>Program to Delete the Record of a Student</h2>
+<p class="intro">If the WHERE clause is left out, DELETE FROM table_name removes every row of the table, although the empty table itself remains.</p>
+<div class="codebox" id="p6-24-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_6_24.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_6_24.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
+
+<span class="n">con</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">"college.db"</span><span class="p">)</span>
+<span class="n">cur</span> <span class="o">=</span> <span class="n">con</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
+<span class="n">cur</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"DELETE FROM student WHERE roll_no = ?"</span><span class="p">,</span> <span class="p">(</span><span class="mi">106</span><span class="p">,))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Rows deleted:"</span><span class="p">,</span> <span class="n">cur</span><span class="o">.</span><span class="n">rowcount</span><span class="p">)</span>
+<span class="n">con</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+<span class="n">con</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</code></pre><textarea class="src" hidden data-name="program_6_24.py" data-kind="main">import sqlite3
+
+con = sqlite3.connect(&quot;college.db&quot;)
+cur = con.cursor()
+cur.execute(&quot;DELETE FROM student WHERE roll_no = ?&quot;, (106,))
+print(&quot;Rows deleted:&quot;, cur.rowcount)
+con.commit()
+con.close()</textarea><textarea class="setup" hidden>import sqlite3
+con = sqlite3.connect(&quot;college.db&quot;)
+cur = con.cursor()
+cur.execute(&quot;&quot;&quot;CREATE TABLE student (roll_no INTEGER PRIMARY KEY, name TEXT NOT NULL, course TEXT, marks INTEGER)&quot;&quot;&quot;)
+con.commit(); con.close()
+con = sqlite3.connect(&quot;college.db&quot;)
+con.executemany(&quot;INSERT INTO student VALUES (?, ?, ?, ?)&quot;, [(101, &#x27;Ravi Kumar&#x27;, &#x27;BCA&#x27;, 78), (102, &#x27;Lakshmi Devi&#x27;, &#x27;B.Sc&#x27;, 85), (103, &#x27;Suresh Babu&#x27;, &#x27;BCA&#x27;, 70), (104, &#x27;Anjali Reddy&#x27;, &#x27;B.Com&#x27;, 91), (105, &#x27;Mohammed Imran&#x27;, &#x27;B.Sc&#x27;, 72), (106, &#x27;Priya Sharma&#x27;, &#x27;BCA&#x27;, 58)])
+con.commit(); con.close()
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p6-24.png" alt="Output of Program 6.24" loading="lazy"><figcaption>Output of Program 6.24</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Rows deleted: 1</pre></details>
+<h3>How the program works</h3><p>The DELETE command removes the row whose roll_no is 106, the record of Priya Sharma. The single value 106 is passed as the one-element tuple (106,), with the comma that makes it a tuple. The attribute rowcount gives 1, and commit() makes the deletion permanent, leaving five students in the table.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_6_24.py</code>. Open Command Prompt in that folder and type <code>python program_6_24.py</code>, or open the file in IDLE and press F5. This program works on the <code>college.db</code> database built by the earlier programs of this chapter; run those programs first, in order. On this website the database is prepared automatically before each run.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p6-25">
+<p class="kicker">Program 6.25</p><h2>Program to Cancel an Accidental Deletion Using rollback()</h2>
+<p class="intro">Rollback is useful when a change is found to be wrong before it is committed, or when an error occurs in the middle of a group of related changes. For example, when ₹5,000 is transferred between two bank accounts, the amount is subtracted from one account and added to the other. If the program fails after the first change, rollback() cancels the subtraction, so the money is not lost. Program 6.25 deletes every record by mistake and then cancels the deletion with rollback(). The last two statements count the rows with a SELECT command and the fetchone() method, which are explained in Section 6.9 and Section 6.9.1.</p>
+<div class="codebox" id="p6-25-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_6_25.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_6_25.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
+
+<span class="n">con</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">"college.db"</span><span class="p">)</span>
+<span class="n">cur</span> <span class="o">=</span> <span class="n">con</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
+
+<span class="n">cur</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"DELETE FROM student"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Rows deleted by mistake:"</span><span class="p">,</span> <span class="n">cur</span><span class="o">.</span><span class="n">rowcount</span><span class="p">)</span>
+<span class="n">con</span><span class="o">.</span><span class="n">rollback</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"rollback() called"</span><span class="p">)</span>
+
+<span class="n">cur</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT COUNT(*) FROM student"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Rows in the table now:"</span><span class="p">,</span> <span class="n">cur</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>
+<span class="n">con</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</code></pre><textarea class="src" hidden data-name="program_6_25.py" data-kind="main">import sqlite3
+
+con = sqlite3.connect(&quot;college.db&quot;)
+cur = con.cursor()
+
+cur.execute(&quot;DELETE FROM student&quot;)
+print(&quot;Rows deleted by mistake:&quot;, cur.rowcount)
+con.rollback()
+print(&quot;rollback() called&quot;)
+
+cur.execute(&quot;SELECT COUNT(*) FROM student&quot;)
+print(&quot;Rows in the table now:&quot;, cur.fetchone()[0])
+con.close()</textarea><textarea class="setup" hidden>import sqlite3
+con = sqlite3.connect(&quot;college.db&quot;)
+cur = con.cursor()
+cur.execute(&quot;&quot;&quot;CREATE TABLE student (roll_no INTEGER PRIMARY KEY, name TEXT NOT NULL, course TEXT, marks INTEGER)&quot;&quot;&quot;)
+con.commit(); con.close()
+con = sqlite3.connect(&quot;college.db&quot;)
+con.executemany(&quot;INSERT INTO student VALUES (?, ?, ?, ?)&quot;, [(101, &#x27;Ravi Kumar&#x27;, &#x27;BCA&#x27;, 78), (102, &#x27;Lakshmi Devi&#x27;, &#x27;B.Sc&#x27;, 85), (103, &#x27;Suresh Babu&#x27;, &#x27;BCA&#x27;, 70), (104, &#x27;Anjali Reddy&#x27;, &#x27;B.Com&#x27;, 91), (105, &#x27;Mohammed Imran&#x27;, &#x27;B.Sc&#x27;, 72)])
+con.commit(); con.close()
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p6-25.png" alt="Output of Program 6.25" loading="lazy"><figcaption>Output of Program 6.25</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Rows deleted by mistake: 5
+rollback() called
+Rows in the table now: 5</pre></details>
+<h3>How the program works</h3><p>The command DELETE FROM student has no WHERE clause, so it deletes all five rows, and rowcount gives 5. No commit has been made, so con.rollback() cancels the deletion. The SELECT command with COUNT(*) counts the rows of the table, and fetchone()[0] gives 5, which shows that all five records have been restored.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_6_25.py</code>. Open Command Prompt in that folder and type <code>python program_6_25.py</code>, or open the file in IDLE and press F5. This program works on the <code>college.db</code> database built by the earlier programs of this chapter; run those programs first, in order. On this website the database is prepared automatically before each run.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p6-26">
+<p class="kicker">Program 6.26</p><h2>Program to Display All Rows of the student Table by Iterating over the Cursor</h2>
+<p class="intro">The simplest way to read a result set is to use the cursor directly in a for loop, because a cursor gives one row in each pass of the loop. The table now holds the five students left after Program 6.24, with the corrected marks of roll number 103.</p>
+<div class="codebox" id="p6-26-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_6_26.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_6_26.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
+
+<span class="n">con</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">"college.db"</span><span class="p">)</span>
+<span class="n">cur</span> <span class="o">=</span> <span class="n">con</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
+<span class="n">cur</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT roll_no, name, marks FROM student"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">cur</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+<span class="n">con</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</code></pre><textarea class="src" hidden data-name="program_6_26.py" data-kind="main">import sqlite3
+
+con = sqlite3.connect(&quot;college.db&quot;)
+cur = con.cursor()
+cur.execute(&quot;SELECT roll_no, name, marks FROM student&quot;)
+for row in cur:
+    print(row)
+con.close()</textarea><textarea class="setup" hidden>import sqlite3
+con = sqlite3.connect(&quot;college.db&quot;)
+cur = con.cursor()
+cur.execute(&quot;&quot;&quot;CREATE TABLE student (roll_no INTEGER PRIMARY KEY, name TEXT NOT NULL, course TEXT, marks INTEGER)&quot;&quot;&quot;)
+con.commit(); con.close()
+con = sqlite3.connect(&quot;college.db&quot;)
+con.executemany(&quot;INSERT INTO student VALUES (?, ?, ?, ?)&quot;, [(101, &#x27;Ravi Kumar&#x27;, &#x27;BCA&#x27;, 78), (102, &#x27;Lakshmi Devi&#x27;, &#x27;B.Sc&#x27;, 85), (103, &#x27;Suresh Babu&#x27;, &#x27;BCA&#x27;, 70), (104, &#x27;Anjali Reddy&#x27;, &#x27;B.Com&#x27;, 91), (105, &#x27;Mohammed Imran&#x27;, &#x27;B.Sc&#x27;, 72)])
+con.commit(); con.close()
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p6-26.png" alt="Output of Program 6.26" loading="lazy"><figcaption>Output of Program 6.26</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">(101, &#x27;Ravi Kumar&#x27;, 78)
+(102, &#x27;Lakshmi Devi&#x27;, 85)
+(103, &#x27;Suresh Babu&#x27;, 70)
+(104, &#x27;Anjali Reddy&#x27;, 91)
+(105, &#x27;Mohammed Imran&#x27;, 72)</pre></details>
+<h3>How the program works</h3><p>The SELECT command selects three columns of every row. The loop for row in cur receives the five rows of the result set one after another, and each row is printed as a tuple of roll number, name and marks. The marks of Suresh Babu appear as 70, the value saved by Program 6.23, and the record of roll number 106 is absent because Program 6.24 deleted it.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_6_26.py</code>. Open Command Prompt in that folder and type <code>python program_6_26.py</code>, or open the file in IDLE and press F5. This program works on the <code>college.db</code> database built by the earlier programs of this chapter; run those programs first, in order. On this website the database is prepared automatically before each run.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p6-27">
+<p class="kicker">Program 6.27</p><h2>Program to Read Rows One at a Time Using fetchone()</h2>
+<p class="intro">The fetchone() method is suitable in three situations: when the query is known to return at most one row, as in a search by primary key; when only the first row is needed; and when the rows must be processed one at a time. A query with an aggregate function, such as COUNT(*) or MAX(marks), returns exactly one row, so its result is also read with fetchone().</p>
+<div class="codebox" id="p6-27-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_6_27.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_6_27.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
+
+<span class="n">con</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">"college.db"</span><span class="p">)</span>
+<span class="n">cur</span> <span class="o">=</span> <span class="n">con</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
+
+<span class="n">cur</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT * FROM student ORDER BY roll_no"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"First call :"</span><span class="p">,</span> <span class="n">cur</span><span class="o">.</span><span class="n">fetchone</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Second call:"</span><span class="p">,</span> <span class="n">cur</span><span class="o">.</span><span class="n">fetchone</span><span class="p">())</span>
+
+<span class="n">cur</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT name, marks FROM student WHERE roll_no = ?"</span><span class="p">,</span> <span class="p">(</span><span class="mi">110</span><span class="p">,))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Roll number 110:"</span><span class="p">,</span> <span class="n">cur</span><span class="o">.</span><span class="n">fetchone</span><span class="p">())</span>
+
+<span class="n">cur</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT COUNT(*), MAX(marks) FROM student"</span><span class="p">)</span>
+<span class="n">count</span><span class="p">,</span> <span class="n">highest</span> <span class="o">=</span> <span class="n">cur</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Students:"</span><span class="p">,</span> <span class="n">count</span><span class="p">,</span> <span class="s2">" Highest marks:"</span><span class="p">,</span> <span class="n">highest</span><span class="p">)</span>
+<span class="n">con</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</code></pre><textarea class="src" hidden data-name="program_6_27.py" data-kind="main">import sqlite3
+
+con = sqlite3.connect(&quot;college.db&quot;)
+cur = con.cursor()
+
+cur.execute(&quot;SELECT * FROM student ORDER BY roll_no&quot;)
+print(&quot;First call :&quot;, cur.fetchone())
+print(&quot;Second call:&quot;, cur.fetchone())
+
+cur.execute(&quot;SELECT name, marks FROM student WHERE roll_no = ?&quot;, (110,))
+print(&quot;Roll number 110:&quot;, cur.fetchone())
+
+cur.execute(&quot;SELECT COUNT(*), MAX(marks) FROM student&quot;)
+count, highest = cur.fetchone()
+print(&quot;Students:&quot;, count, &quot; Highest marks:&quot;, highest)
+con.close()</textarea><textarea class="setup" hidden>import sqlite3
+con = sqlite3.connect(&quot;college.db&quot;)
+cur = con.cursor()
+cur.execute(&quot;&quot;&quot;CREATE TABLE student (roll_no INTEGER PRIMARY KEY, name TEXT NOT NULL, course TEXT, marks INTEGER)&quot;&quot;&quot;)
+con.commit(); con.close()
+con = sqlite3.connect(&quot;college.db&quot;)
+con.executemany(&quot;INSERT INTO student VALUES (?, ?, ?, ?)&quot;, [(101, &#x27;Ravi Kumar&#x27;, &#x27;BCA&#x27;, 78), (102, &#x27;Lakshmi Devi&#x27;, &#x27;B.Sc&#x27;, 85), (103, &#x27;Suresh Babu&#x27;, &#x27;BCA&#x27;, 70), (104, &#x27;Anjali Reddy&#x27;, &#x27;B.Com&#x27;, 91), (105, &#x27;Mohammed Imran&#x27;, &#x27;B.Sc&#x27;, 72)])
+con.commit(); con.close()
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p6-27.png" alt="Output of Program 6.27" loading="lazy"><figcaption>Output of Program 6.27</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">First call : (101, &#x27;Ravi Kumar&#x27;, &#x27;BCA&#x27;, 78)
+Second call: (102, &#x27;Lakshmi Devi&#x27;, &#x27;B.Sc&#x27;, 85)
+Roll number 110: None
+Students: 5  Highest marks: 91</pre></details>
+<h3>How the program works</h3><p>The first query selects all the rows in order of roll number. The first fetchone() call returns the row of roll number 101, and the second call continues from the cursor position and returns the row of roll number 102. The second query searches for roll number 110, which does not exist, so fetchone() returns None. The third query returns one row holding the number of students and the highest marks; unpacking this tuple gives 5 and 91, which are printed in the last line.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_6_27.py</code>. Open Command Prompt in that folder and type <code>python program_6_27.py</code>, or open the file in IDLE and press F5. This program works on the <code>college.db</code> database built by the earlier programs of this chapter; run those programs first, in order. On this website the database is prepared automatically before each run.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p6-28">
+<p class="kicker">Program 6.28</p><h2>Program to Search for a Student by Roll Number</h2>
+<p class="intro">Because fetchone() returns None when no row matches, a program can test the result with if row is None to decide whether a record was found. Program 6.28 searches for a student by a roll number entered by the user.</p>
+<div class="codebox" id="p6-28-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_6_28.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_6_28.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
+
+<span class="n">roll</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">"Enter roll number to search: "</span><span class="p">))</span>
+
+<span class="n">con</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">"college.db"</span><span class="p">)</span>
+<span class="n">cur</span> <span class="o">=</span> <span class="n">con</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
+<span class="n">cur</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT name, course, marks FROM student WHERE roll_no = ?"</span><span class="p">,</span> <span class="p">(</span><span class="n">roll</span><span class="p">,))</span>
+<span class="n">row</span> <span class="o">=</span> <span class="n">cur</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
+<span class="k">if</span> <span class="n">row</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"No student has roll number"</span><span class="p">,</span> <span class="n">roll</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">name</span><span class="p">,</span> <span class="n">course</span><span class="p">,</span> <span class="n">marks</span> <span class="o">=</span> <span class="n">row</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Name  :"</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Course:"</span><span class="p">,</span> <span class="n">course</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Marks :"</span><span class="p">,</span> <span class="n">marks</span><span class="p">)</span>
+<span class="n">con</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</code></pre><textarea class="src" hidden data-name="program_6_28.py" data-kind="main">import sqlite3
+
+roll = int(input(&quot;Enter roll number to search: &quot;))
+
+con = sqlite3.connect(&quot;college.db&quot;)
+cur = con.cursor()
+cur.execute(&quot;SELECT name, course, marks FROM student WHERE roll_no = ?&quot;, (roll,))
+row = cur.fetchone()
+if row is None:
+    print(&quot;No student has roll number&quot;, roll)
+else:
+    name, course, marks = row
+    print(&quot;Name  :&quot;, name)
+    print(&quot;Course:&quot;, course)
+    print(&quot;Marks :&quot;, marks)
+con.close()</textarea><textarea class="stdin-default" hidden>104</textarea><textarea class="setup" hidden>import sqlite3
+con = sqlite3.connect(&quot;college.db&quot;)
+cur = con.cursor()
+cur.execute(&quot;&quot;&quot;CREATE TABLE student (roll_no INTEGER PRIMARY KEY, name TEXT NOT NULL, course TEXT, marks INTEGER)&quot;&quot;&quot;)
+con.commit(); con.close()
+con = sqlite3.connect(&quot;college.db&quot;)
+con.executemany(&quot;INSERT INTO student VALUES (?, ?, ?, ?)&quot;, [(101, &#x27;Ravi Kumar&#x27;, &#x27;BCA&#x27;, 78), (102, &#x27;Lakshmi Devi&#x27;, &#x27;B.Sc&#x27;, 85), (103, &#x27;Suresh Babu&#x27;, &#x27;BCA&#x27;, 70), (104, &#x27;Anjali Reddy&#x27;, &#x27;B.Com&#x27;, 91), (105, &#x27;Mohammed Imran&#x27;, &#x27;B.Sc&#x27;, 72)])
+con.commit(); con.close()
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox"><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p6-28.png" alt="Output of Program 6.28" loading="lazy"><figcaption>Output of Program 6.28</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Enter roll number to search: 104
+Name  : Anjali Reddy
+Course: B.Com
+Marks : 91</pre></details>
+<h3>How the program works</h3><p>The roll number 104 entered by the user is passed to the SELECT command through a placeholder. The query returns one row, (&#x27;Anjali Reddy&#x27;, &#x27;B.Com&#x27;, 91), which is not None, so the else block unpacks the tuple into name, course and marks and prints the three lines. Had the user entered a roll number such as 110, fetchone() would have returned None, and the program would have printed No student has roll number 110.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_6_28.py</code>. Open Command Prompt in that folder and type <code>python program_6_28.py</code>, or open the file in IDLE and press F5. Type each value after its prompt and press Enter. This program works on the <code>college.db</code> database built by the earlier programs of this chapter; run those programs first, in order. On this website the database is prepared automatically before each run.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p6-29">
+<p class="kicker">Program 6.29</p><h2>Program to Display a Merit List Using fetchall()</h2>
+<p class="intro">Since the result is an ordinary list, the program can find the number of rows with len(), reach any row by its index and go through the rows with a for loop. This method suits a result set that is small enough to be held in memory at once, such as the list of students in one class.</p>
+<div class="codebox" id="p6-29-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_6_29.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_6_29.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
+
+<span class="n">con</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">"college.db"</span><span class="p">)</span>
+<span class="n">cur</span> <span class="o">=</span> <span class="n">con</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
+<span class="n">cur</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT * FROM student ORDER BY marks DESC"</span><span class="p">)</span>
+<span class="n">rows</span> <span class="o">=</span> <span class="n">cur</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Rows returned:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">'Roll'</span><span class="si">:</span><span class="s2">&lt;6</span><span class="si">}{</span><span class="s1">'Name'</span><span class="si">:</span><span class="s2">&lt;16</span><span class="si">}{</span><span class="s1">'Course'</span><span class="si">:</span><span class="s2">&lt;8</span><span class="si">}{</span><span class="s1">'Marks'</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">roll</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">course</span><span class="p">,</span> <span class="n">marks</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">roll</span><span class="si">:</span><span class="s2">&lt;6</span><span class="si">}{</span><span class="n">name</span><span class="si">:</span><span class="s2">&lt;16</span><span class="si">}{</span><span class="n">course</span><span class="si">:</span><span class="s2">&lt;8</span><span class="si">}{</span><span class="n">marks</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">cur</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT name FROM student WHERE course = ?"</span><span class="p">,</span> <span class="p">(</span><span class="s2">"MBA"</span><span class="p">,))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"MBA students:"</span><span class="p">,</span> <span class="n">cur</span><span class="o">.</span><span class="n">fetchall</span><span class="p">())</span>
+<span class="n">con</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</code></pre><textarea class="src" hidden data-name="program_6_29.py" data-kind="main">import sqlite3
+
+con = sqlite3.connect(&quot;college.db&quot;)
+cur = con.cursor()
+cur.execute(&quot;SELECT * FROM student ORDER BY marks DESC&quot;)
+rows = cur.fetchall()
+print(&quot;Rows returned:&quot;, len(rows))
+print(f&quot;{&#x27;Roll&#x27;:&lt;6}{&#x27;Name&#x27;:&lt;16}{&#x27;Course&#x27;:&lt;8}{&#x27;Marks&#x27;}&quot;)
+for roll, name, course, marks in rows:
+    print(f&quot;{roll:&lt;6}{name:&lt;16}{course:&lt;8}{marks}&quot;)
+
+cur.execute(&quot;SELECT name FROM student WHERE course = ?&quot;, (&quot;MBA&quot;,))
+print(&quot;MBA students:&quot;, cur.fetchall())
+con.close()</textarea><textarea class="setup" hidden>import sqlite3
+con = sqlite3.connect(&quot;college.db&quot;)
+cur = con.cursor()
+cur.execute(&quot;&quot;&quot;CREATE TABLE student (roll_no INTEGER PRIMARY KEY, name TEXT NOT NULL, course TEXT, marks INTEGER)&quot;&quot;&quot;)
+con.commit(); con.close()
+con = sqlite3.connect(&quot;college.db&quot;)
+con.executemany(&quot;INSERT INTO student VALUES (?, ?, ?, ?)&quot;, [(101, &#x27;Ravi Kumar&#x27;, &#x27;BCA&#x27;, 78), (102, &#x27;Lakshmi Devi&#x27;, &#x27;B.Sc&#x27;, 85), (103, &#x27;Suresh Babu&#x27;, &#x27;BCA&#x27;, 70), (104, &#x27;Anjali Reddy&#x27;, &#x27;B.Com&#x27;, 91), (105, &#x27;Mohammed Imran&#x27;, &#x27;B.Sc&#x27;, 72)])
+con.commit(); con.close()
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p6-29.png" alt="Output of Program 6.29" loading="lazy"><figcaption>Output of Program 6.29</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Rows returned: 5
+Roll  Name            Course  Marks
+104   Anjali Reddy    B.Com   91
+102   Lakshmi Devi    B.Sc    85
+101   Ravi Kumar      BCA     78
+105   Mohammed Imran  B.Sc    72
+103   Suresh Babu     BCA     70
+MBA students: []</pre></details>
+<h3>How the program works</h3><p>The query selects all the columns of every row with ORDER BY marks DESC, so the rows are arranged from the highest marks to the lowest. The call fetchall() returns a list of five tuples, and len(rows) gives 5. The heading line is printed with fixed column widths, and the for loop unpacks each tuple into four variables and prints them in the same widths, which produces the merit list from Anjali Reddy (91) down to Suresh Babu (70). The second query looks for students of the MBA course; none exist, so fetchall() returns an empty list, printed as [].</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_6_29.py</code>. Open Command Prompt in that folder and type <code>python program_6_29.py</code>, or open the file in IDLE and press F5. This program works on the <code>college.db</code> database built by the earlier programs of this chapter; run those programs first, in order. On this website the database is prepared automatically before each run.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article><article class="prog" id="p6-30">
+<p class="kicker">Program 6.30</p><h2>Program to Read Rows in Groups of Two Using fetchmany()</h2>
+<p class="intro">If fewer rows remain than the requested size, fetchmany() returns only the remaining rows, and when no rows remain, it returns an empty list. If the size is not given, it is taken from the cursor attribute arraysize, whose default value is 1. It is useful for showing results page by page, such as ten records per screen, and for processing a large result set in groups without loading it all into memory.</p>
+<div class="codebox" id="p6-30-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">program_6_30.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="program_6_30.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
+
+<span class="n">con</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="s2">"college.db"</span><span class="p">)</span>
+<span class="n">cur</span> <span class="o">=</span> <span class="n">con</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
+<span class="n">cur</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">"SELECT roll_no, name FROM student ORDER BY roll_no"</span><span class="p">)</span>
+
+<span class="n">batch</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">rows</span> <span class="o">=</span> <span class="n">cur</span><span class="o">.</span><span class="n">fetchmany</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="k">while</span> <span class="n">rows</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Batch"</span><span class="p">,</span> <span class="n">batch</span><span class="p">,</span> <span class="s2">":"</span><span class="p">,</span> <span class="n">rows</span><span class="p">)</span>
+    <span class="n">batch</span> <span class="o">=</span> <span class="n">batch</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="n">cur</span><span class="o">.</span><span class="n">fetchmany</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Next fetchmany(2) returned:"</span><span class="p">,</span> <span class="n">rows</span><span class="p">)</span>
+<span class="n">con</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</code></pre><textarea class="src" hidden data-name="program_6_30.py" data-kind="main">import sqlite3
+
+con = sqlite3.connect(&quot;college.db&quot;)
+cur = con.cursor()
+cur.execute(&quot;SELECT roll_no, name FROM student ORDER BY roll_no&quot;)
+
+batch = 1
+rows = cur.fetchmany(2)
+while rows:
+    print(&quot;Batch&quot;, batch, &quot;:&quot;, rows)
+    batch = batch + 1
+    rows = cur.fetchmany(2)
+print(&quot;Next fetchmany(2) returned:&quot;, rows)
+con.close()</textarea><textarea class="setup" hidden>import sqlite3
+con = sqlite3.connect(&quot;college.db&quot;)
+cur = con.cursor()
+cur.execute(&quot;&quot;&quot;CREATE TABLE student (roll_no INTEGER PRIMARY KEY, name TEXT NOT NULL, course TEXT, marks INTEGER)&quot;&quot;&quot;)
+con.commit(); con.close()
+con = sqlite3.connect(&quot;college.db&quot;)
+con.executemany(&quot;INSERT INTO student VALUES (?, ?, ?, ?)&quot;, [(101, &#x27;Ravi Kumar&#x27;, &#x27;BCA&#x27;, 78), (102, &#x27;Lakshmi Devi&#x27;, &#x27;B.Sc&#x27;, 85), (103, &#x27;Suresh Babu&#x27;, &#x27;BCA&#x27;, 70), (104, &#x27;Anjali Reddy&#x27;, &#x27;B.Com&#x27;, 91), (105, &#x27;Mohammed Imran&#x27;, &#x27;B.Sc&#x27;, 72)])
+con.commit(); con.close()
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h3>Output</h3><figure class="shot"><img src="img/p6-30.png" alt="Output of Program 6.30" loading="lazy"><figcaption>Output of Program 6.30</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Batch 1 : [(101, &#x27;Ravi Kumar&#x27;), (102, &#x27;Lakshmi Devi&#x27;)]
+Batch 2 : [(103, &#x27;Suresh Babu&#x27;), (104, &#x27;Anjali Reddy&#x27;)]
+Batch 3 : [(105, &#x27;Mohammed Imran&#x27;)]
+Next fetchmany(2) returned: []</pre></details>
+<h3>How the program works</h3><p>The first fetchmany(2) call returns the first two rows as a list, and the while loop runs as long as the list is not empty. The first batch holds roll numbers 101 and 102, and the second batch holds 103 and 104. Only one row remains for the third call, so the third batch holds the single row of roll number 105. The fourth call finds no rows left and returns an empty list, which ends the loop and is printed in the last line.</p>
+<details class="local"><summary>Running it on your computer</summary><p>Save the code as <code>program_6_30.py</code>. Open Command Prompt in that folder and type <code>python program_6_30.py</code>, or open the file in IDLE and press F5. This program works on the <code>college.db</code> database built by the earlier programs of this chapter; run those programs first, in order. On this website the database is prepared automatically before each run.</p></details>
+<p class="top-link"><a href="#top">Back to list of programs</a></p>
+</article>
+<nav class="pager"><a href="ch5.html">&larr; Chapter 5</a><a href="labs.html">Lab Practicals &rarr;</a></nav></div></div></main>
+<footer class="foot"><div class="wrap">Appendix to <i>Python Programming</i> by Dr. Puneet Kumar. Programs tested with Python 3.13. The Run button uses <a href="https://pyodide.org" rel="noopener">Pyodide</a> (Python in the browser).</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

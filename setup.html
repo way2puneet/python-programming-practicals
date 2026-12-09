@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Setup · Python Programming Practicals</title>
+<meta name="description" content="Programs and lab practicals of the Python Programming textbook with code, output and an in-browser Run button.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><span class="logo" aria-hidden="true">Py</span><span><b>Python Programming</b><small>Practical Companion</small></span></a>
+<button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<nav class="nav"><a href="index.html">Home</a><a href="chapters.html">Chapter Programs</a><a href="labs.html">Lab Practicals</a><a href="setup.html" class=on>Setup</a></nav></div></header>
+<main class="wrap"><section class="hero small"><p class="kicker">Before the lab</p><h1>Setting up Python</h1>
+<p>You can run every program on this website with the Run button. To run them on your own computer, set up Python once as described below.</p></section>
+<h2>1. Install Python</h2><ol>
+<li>Download the Python installer from <a href="https://www.python.org/downloads/" rel="noopener">python.org/downloads</a> and run it (Chapter 1, Section 1.4).</li>
+<li>Allow it to add Python to the <b>PATH</b> and to enable long path support.</li>
+<li>Open Command Prompt and type <code>python --version</code>. A version such as <code>Python 3.13.x</code> confirms the installation.</li></ol>
+<h2>2. Make a folder for your programs</h2>
+<p>Create a folder such as <code>C:\PythonPrograms</code>. Save every program there with the file name given on its page, for example <code>grade.py</code>. Programs that read a file (such as <code>students.txt</code>) or import a module (such as <code>mymodule.py</code>) need that file in the same folder; the file is shown in its own tab beside the code.</p>
+<h2>3. Run a program</h2><ul>
+<li><b>IDLE:</b> open the file with File &rarr; Open and press <b>F5</b>.</li>
+<li><b>Command Prompt:</b> <code>cd C:\PythonPrograms</code> and then <code>python grade.py</code>.</li>
+<li><b>Linux / macOS:</b> use <code>python3 grade.py</code>.</li></ul>
+<h2>4. Extra packages (Lab Practical 15)</h2>
+<p>NumPy and pandas are not part of standard Python. Install them once with <code>pip install numpy pandas</code>. The database programs use <code>sqlite3</code>, which is already included with Python.</p>
+<h2>5. Database programs (Chapter 6 and Lab Practical 16)</h2>
+<p>Programs 6.18 to 6.30 build one database, <code>college.db</code>, step by step. Run them in order, once each, from the same folder. Program 6.19 creates the table, so running it a second time gives <code>table student already exists</code>; delete <code>college.db</code> to start again.</p>
+<h2>Troubleshooting</h2>
+<table class="tbl"><thead><tr><th>Problem</th><th>Cause and remedy</th></tr></thead><tbody>
+<tr><td><code>'python' is not recognized</code></td><td>Python is not on the PATH. Reinstall and tick <i>Add python.exe to PATH</i>, or use <code>py grade.py</code>.</td></tr>
+<tr><td><code>SyntaxError</code> or <code>IndentationError</code></td><td>A colon, bracket or quote is missing, or spaces and tabs are mixed. Use four spaces for each level.</td></tr>
+<tr><td><code>FileNotFoundError</code></td><td>The data file is not in the folder from which the program is run. Save it beside the program.</td></tr>
+<tr><td><code>ModuleNotFoundError</code></td><td>A module file (or numpy/pandas) is missing. Save the module beside the program, or install the package with pip.</td></tr>
+<tr><td><code>sqlite3.OperationalError: table ... already exists</code></td><td>The table was created by an earlier run. Delete the <code>.db</code> file and run the programs again in order.</td></tr>
+<tr><td>Run button keeps showing &ldquo;Loading Python&rdquo;</td><td>The first run downloads Python (about 10 MB). Check the internet connection and wait, or reload the page.</td></tr>
+</tbody></table>
+<h2>About the outputs</h2><p>Every output on this website was produced by running the program with Python 3.13 and the book&rsquo;s own input values. Where the book shows several runs (for example with different inputs), the output picture shows all of them in the same order.</p></main>
+<footer class="foot"><div class="wrap">Appendix to <i>Python Programming</i> by Dr. Puneet Kumar. Programs tested with Python 3.13. The Run button uses <a href="https://pyodide.org" rel="noopener">Pyodide</a> (Python in the browser).</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

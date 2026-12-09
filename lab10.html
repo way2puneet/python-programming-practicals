@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab Practical 10 · Python Programming Practicals</title>
+<meta name="description" content="Write a program to demonstrate variable length arguments.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head><body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><span class="logo" aria-hidden="true">Py</span><span><b>Python Programming</b><small>Practical Companion</small></span></a>
+<button class="menu" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<nav class="nav"><a href="index.html">Home</a><a href="chapters.html">Chapter Programs</a><a href="labs.html" class=on>Lab Practicals</a><a href="setup.html">Setup</a></nav></div></header>
+<main class="wrap"><div class="crumbs"><a href="index.html">Home</a> / <a href="labs.html">Lab Practicals</a> / Practical 10</div>
+<section class="hero small lab"><p class="kicker">Lab Practical 10 of 16</p><h1>Write a program to demonstrate variable length arguments.</h1>
+<p class="based">Based on Program 4.17 and Program 4.18 (Chapter 4)</p></section>
+<div class="labgrid">
+<section><h2>Aim</h2><p>To write functions that accept any number of positional arguments (*args) and keyword arguments (**kwargs).</p></section>
+<section><h2>Concepts used</h2><ul><li>*args collected into a tuple</li><li>**kwargs collected into a dictionary</li><li>Combining ordinary, default, *args and **kwargs parameters</li><li>Unpacking a list with * in a call</li></ul><p class="muted">This program needs no keyboard input.</p></section>
+<section class="wide"><h2>Logic</h2><ol><li>Define total(*numbers) that adds any number of values.</li><li>Define student_profile(name, **details) that prints any keyword details.</li><li>Define a function that uses all kinds of parameters together.</li><li>Call the functions with different numbers of arguments.</li></ol></section></div>
+<h2>Program</h2>
+<div class="codebox" id="lab10-code">
+<div class="bar"><div class="tabs"><button class="tab on" data-i="0">var_args.py</button></div><div class="tools">
+<button class="btn copy" title="Copy code">Copy</button><button class="btn dl" title="Download file">Download</button><button class="btn run" data-main="var_args.py">&#9654; Run Program</button></div></div>
+<pre class="code" data-i="0"><code><span class="c1"># Lab 10: Variable length arguments (*args and **kwargs)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">total</span><span class="p">(</span><span class="o">*</span><span class="n">numbers</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Received:"</span><span class="p">,</span> <span class="n">numbers</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">numbers</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">student_profile</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">details</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Student:"</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">details</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"  "</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="s2">":"</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">order</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">quantity</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="o">*</span><span class="n">extras</span><span class="p">,</span> <span class="o">**</span><span class="n">notes</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">,</span> <span class="n">quantity</span><span class="p">,</span> <span class="s2">"| extras:"</span><span class="p">,</span> <span class="n">extras</span><span class="p">,</span> <span class="s2">"| notes:"</span><span class="p">,</span> <span class="n">notes</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Sum ="</span><span class="p">,</span> <span class="n">total</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Sum ="</span><span class="p">,</span> <span class="n">total</span><span class="p">(</span><span class="mi">78</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">92</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">70</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Sum ="</span><span class="p">,</span> <span class="n">total</span><span class="p">())</span>
+<span class="n">marks</span> <span class="o">=</span> <span class="p">[</span><span class="mi">45</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">65</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Sum ="</span><span class="p">,</span> <span class="n">total</span><span class="p">(</span><span class="o">*</span><span class="n">marks</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="n">student_profile</span><span class="p">(</span><span class="s2">"Lakshmi"</span><span class="p">,</span> <span class="n">course</span><span class="o">=</span><span class="s2">"BCA"</span><span class="p">,</span> <span class="n">city</span><span class="o">=</span><span class="s2">"Guntur"</span><span class="p">,</span> <span class="n">marks</span><span class="o">=</span><span class="mi">86</span><span class="p">)</span>
+<span class="n">student_profile</span><span class="p">(</span><span class="s2">"Arjun"</span><span class="p">,</span> <span class="n">course</span><span class="o">=</span><span class="s2">"B.Sc"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+<span class="n">order</span><span class="p">(</span><span class="s2">"Dosa"</span><span class="p">)</span>
+<span class="n">order</span><span class="p">(</span><span class="s2">"Idli"</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"chutney"</span><span class="p">,</span> <span class="s2">"sambar"</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">spicy</span><span class="o">=</span><span class="s2">"no"</span><span class="p">)</span>
+</code></pre><textarea class="src" hidden data-name="var_args.py" data-kind="main"># Lab 10: Variable length arguments (*args and **kwargs)
+def total(*numbers):
+    print(&quot;Received:&quot;, numbers)
+    return sum(numbers)
+
+def student_profile(name, **details):
+    print(&quot;Student:&quot;, name)
+    for key, value in details.items():
+        print(&quot;  &quot;, key, &quot;:&quot;, value)
+
+def order(item, quantity=1, *extras, **notes):
+    print(item, &quot;x&quot;, quantity, &quot;| extras:&quot;, extras, &quot;| notes:&quot;, notes)
+
+print(&quot;Sum =&quot;, total(10, 20))
+print(&quot;Sum =&quot;, total(78, 85, 92, 64, 70))
+print(&quot;Sum =&quot;, total())
+marks = [45, 55, 65]
+print(&quot;Sum =&quot;, total(*marks))
+print()
+student_profile(&quot;Lakshmi&quot;, course=&quot;BCA&quot;, city=&quot;Guntur&quot;, marks=86)
+student_profile(&quot;Arjun&quot;, course=&quot;B.Sc&quot;)
+print()
+order(&quot;Dosa&quot;)
+order(&quot;Idli&quot;, 2, &quot;chutney&quot;, &quot;sambar&quot;, table=5, spicy=&quot;no&quot;)
+</textarea>
+<div class="runner" hidden>
+<div class="rhead"><b>Try it yourself</b> <span class="status"></span></div>
+<label class="lbl">Code (you can edit it)</label><textarea class="editor" spellcheck="false"></textarea>
+<div class="inbox" hidden><label class="lbl">Input &mdash; one value per line, in the order the program asks</label><textarea class="stdin" spellcheck="false" rows="3"></textarea></div>
+<div class="rbtns"><button class="btn run2">&#9654; Run again</button><button class="btn reset">Reset code</button><button class="btn addin">Add input</button></div>
+<label class="lbl">Output</label><pre class="term" aria-live="polite"></pre></div>
+</div>
+<h2>Output</h2><figure class="shot"><img src="img/lab10.png" alt="Output of Lab Practical 10" loading="lazy"><figcaption>Output of Lab Practical 10</figcaption></figure>
+<details class="astext"><summary>Show output as text</summary><pre class="term">Received: (10, 20)
+Sum = 30
+Received: (78, 85, 92, 64, 70)
+Sum = 389
+Received: ()
+Sum = 0
+Received: (45, 55, 65)
+Sum = 165
+
+Student: Lakshmi
+   course : BCA
+   city : Guntur
+   marks : 86
+Student: Arjun
+   course : B.Sc
+
+Dosa x 1 | extras: () | notes: {}
+Idli x 2 | extras: (&#x27;chutney&#x27;, &#x27;sambar&#x27;) | notes: {&#x27;table&#x27;: 5, &#x27;spicy&#x27;: &#x27;no&#x27;}</pre></details>
+<h2>How it works</h2><p>The parameter *numbers collects all positional arguments into a tuple, so total() works with two, five or no values; sum() of the empty tuple is 0. Writing total(*marks) unpacks the list into three separate arguments. The parameter **details collects keyword arguments into a dictionary, and the loop prints each pair. In order(), item takes the first value, quantity has a default of 1, *extras receives the remaining positional values as a tuple and **notes receives the keyword arguments as a dictionary.</p>
+<h2>Running it on your computer</h2><p>Save the program as <code>var_args.py</code>. Open Command Prompt in the same folder and type <code>python var_args.py</code>, or open the file in IDLE and press <b>F5</b>.</p>
+<h2>Common mistakes</h2><ul><li>Placing *args before ordinary parameters and then passing those parameters by position.</li><li>Writing **kwargs before *args in a definition; the order must be normal, default, *args, **kwargs.</li><li>Forgetting that *args is a tuple, not a list.</li></ul>
+<h2>Viva questions</h2><details class="qa"><summary>In what form does *args arrive inside the function?</summary><p>As a tuple.</p></details><details class="qa"><summary>In what form does **kwargs arrive?</summary><p>As a dictionary.</p></details><details class="qa"><summary>What does total(*marks) do in a call?</summary><p>It unpacks the list so each element becomes a separate argument.</p></details>
+<nav class="pager"><a href="lab09.html">&larr; Practical 9</a><a href="lab11.html">Practical 11 &rarr;</a></nav></main>
+<footer class="foot"><div class="wrap">Appendix to <i>Python Programming</i> by Dr. Puneet Kumar. Programs tested with Python 3.13. The Run button uses <a href="https://pyodide.org" rel="noopener">Pyodide</a> (Python in the browser).</div></footer>
+<script src="assets/app.js"></script>
+</body></html>
